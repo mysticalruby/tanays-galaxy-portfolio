@@ -23,7 +23,7 @@ export default function AwardsPage() {
         ))}
       </ul>
       <h2 className="text-xl font-semibold">Explore all honors</h2>
-      <p className="my-4">I grew up playing chess. Choose a piece to read about an honor, browse the list below the board or play a game.</p>
+      <p className="my-4">I grew up playing chess. Choose a marked piece to read about an honor, browse the list below the board or play a game.</p>
       <AwardsChessBoard />
     </PageShell>
   );

@@ -26,18 +26,11 @@ const PIECES_PER_AWARD: Record<string, number> = {};
 for (const id of Object.values(AWARD_AT_START)) PIECES_PER_AWARD[id] = (PIECES_PER_AWARD[id] ?? 0) + 1;
 
 function startPlacement(): Placement {
-  return Object.fromEntries(Object.keys(AWARD_AT_START).map((sq) => [sq, sq]));
-}
-
-/** Standard start position with the pawns that have no award yet removed. */
-function startFen(placement: Placement): string {
-  const g = new Chess();
-  for (const f of FILES) {
-    if (!placement[f + "2"]) g.remove((f + "2") as Square);
-    if (!placement[f + "7"]) g.remove((f + "7") as Square);
+  const placement: Placement = {};
+  for (const rank of ["1", "2", "7", "8"]) {
+    for (const file of FILES) placement[file + rank] = file + rank;
   }
-  const parts = g.fen().split(" ");
-  return parts.join(" ");
+  return placement;
 }
 
 const awardById = new Map((awards as Award[]).map((a) => [a.id, a]));
@@ -46,7 +39,7 @@ type Captured = { awardId: string; type: PieceType; color: "w" | "b" };
 
 export function AwardsChessBoard() {
   const initial = useMemo(startPlacement, []);
-  const initialFen = useMemo(() => startFen(initial), [initial]);
+  const initialFen = useMemo(() => new Chess().fen(), []);
   const gameRef = useRef(new Chess(initialFen));
   const [fen, setFen] = useState(initialFen);
   const [placement, setPlacement] = useState<Placement>(initial);
@@ -74,7 +67,7 @@ export function AwardsChessBoard() {
       if (m.captured) capSq = m.flags.includes("e") ? m.to[0] + m.from[1] : m.to;
       if (capSq) {
         const key = next[capSq];
-        if (key) {
+        if (key && awardById.has(AWARD_AT_START[key])) {
           const c: Captured = { awardId: AWARD_AT_START[key], type: m.captured as PieceType, color: m.color === "w" ? "b" : "w" };
           setCaptured((list) => [...list, c]);
           setToast(c);
@@ -159,7 +152,7 @@ export function AwardsChessBoard() {
   const focusAward = focus && placement[focus] ? awardById.get(AWARD_AT_START[placement[focus]]) : undefined;
 
   const status = (() => {
-    if (mode !== "play") return "Click any piece to see the award it carries.";
+    if (mode !== "play") return "Choose a marked piece to see its award.";
     if (game.isCheckmate()) return game.turn() === "w" ? "Checkmate. The awards won this one." : "Checkmate. You won.";
     if (game.isDraw() || game.isStalemate()) return "Draw.";
     if (thinking) return "Thinking…";
@@ -185,7 +178,7 @@ export function AwardsChessBoard() {
               const sq = (file + rank) as Square;
               const cell = board[ri][fi];
               const dark = (ri + fi) % 2 === 1;
-              const hasAward = Boolean(placement[sq]);
+              const hasAward = awardById.has(AWARD_AT_START[placement[sq]]);
               const isSel = selected === sq;
               const isFocus = focus === sq;
               const isTarget = legalTargets.has(sq);
@@ -204,7 +197,7 @@ export function AwardsChessBoard() {
                   {fi === 0 && <span className={styles.rankLabel}>{rank}</span>}
                   {ri === 7 && <span className={styles.fileLabel}>{file}</span>}
                   {cell && (
-                    <motion.span layoutId={hasAward ? "piece-" + placement[sq] : undefined} className={styles.piece} transition={{ type: "spring", stiffness: 380, damping: 30 }}>
+                    <motion.span layoutId={placement[sq] ? "piece-" + placement[sq] : undefined} className={styles.piece} transition={{ type: "spring", stiffness: 380, damping: 30 }}>
                       <PieceIcon type={cell.type as PieceType} color={cell.color} className={styles.pieceSvg} />
                       {hasAward && <span className={styles.medal} aria-hidden />}
                     </motion.span>
@@ -258,7 +251,7 @@ export function AwardsChessBoard() {
               )}
             </>
           ) : (
-            <p>Click a piece to see its award.</p>
+            <p>Choose a marked piece to see its award.</p>
           )}
         </div>
 
