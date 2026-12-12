@@ -1,3 +1,4 @@
+import { SweepDemo } from "./SweepDemo";
 import Image from "next/image";
 import type { Project } from "@/types/content";
 
@@ -49,6 +50,11 @@ export function HiMCM({ project }: { project: Project }) {
           {board(1, "aspect-[3/4]")}
           {board(2, "aspect-[4/3]")}
         </div>
+      </section>
+
+      <section className={section}>
+        <h2 className={heading}>Why a second check changes the route</h2>
+        <SweepDemo />
       </section>
 
       <section className={section}>
