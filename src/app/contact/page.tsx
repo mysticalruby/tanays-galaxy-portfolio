@@ -23,9 +23,9 @@ export default function ContactPage() {
         <div>
           <Card>
             <p className="text-text-muted">
-              If you are working on something in modeling, simulation,
-              robotics or aerospace and want another person on it, or you just
-              have a question about one of my projects, send me a message.
+              I’m interested in research and internship opportunities in aerospace,
+              robotics and computational modeling. If you have a question about a
+              project or would like to discuss an opportunity, please email me.
             </p>
             <div className="mt-8 flex flex-col gap-3">
               <ButtonLink
@@ -55,7 +55,7 @@ export default function ContactPage() {
 
         <div>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-xl font-semibold text-text-primary">
+            <h2 id="resume" style={{ scrollMarginTop: "6rem" }} className="font-display text-xl font-semibold text-text-primary">
               Résumé
             </h2>
             <ButtonLink
