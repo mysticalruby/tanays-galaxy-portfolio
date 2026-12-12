@@ -181,10 +181,10 @@
       ]
     },
     {
-      "slug": "flo-wrist",
-      "title": "Flo-Wrist | A wrist angle sensor and feedback prototype",
-      "subtitle": "Flo-Wrist, preventive wearable sensing for wrist health.",
-      "summary": "A wearable prototype that measures wrist angle and provides visual and tactile feedback.",
+      "slug": "ventrilo-wrist",
+      "title": "Ventrilo-wrist",
+      "subtitle": "A wrist brace that senses motion and gives feedback",
+      "summary": "I built a wearable prototype that measures how the hand moves relative to the forearm and gives feedback through vibration and small motors.",
       "status": "completed",
       "cluster": "Engineering",
       "clusterSlug": "engineering",
@@ -192,70 +192,52 @@
         "Wearables",
         "IMU",
         "Ergonomics",
-        "CTS Prevention",
-        "Sensor Fusion"
+        "Sensor fusion"
       ],
-      "opening": "I built a wrist brace with two motion sensors and tested its angle readings against physical measurements.",
-      "problem": "How can a low-cost wearable help users adopt healthier wrist posture during everyday tasks before cumulative strain becomes injury?",
-      "role": "Developed hardware prototyping, firmware, calibration, validation against physical measurements, and ergonomic evaluation of the feedback system.",
+      "opening": "If I rotate my whole arm while keeping my wrist straight, a sensor on my hand still registers movement. I wanted the brace to tell that motion apart from a bend at the wrist.",
+      "problem": "How could I measure wrist motion while letting the rest of the arm move freely?",
+      "role": "I built the brace, wrote the firmware and tested the sensor readings against angles measured from video.",
       "methods": [
-        "Inertial measurement units with sensor fusion",
-        "Dangerous wrist orientation and repetition detection",
-        "Tactile and visual user alerts",
-        "Evidence-based wrist exercise prompts",
-        "Statistical accuracy and ergonomic validation studies"
+        "I mounted one inertial measurement unit (IMU) on the back of the hand and another on the forearm. I used a neutral wrist position as the reference for both.",
+        "I compared the two orientations to estimate how far the wrist bent forward, backward or sideways.",
+        "I programmed the brace to give a vibration cue for smaller deviations and a brief directional cue from four servos for larger ones."
       ],
-      "results": "The prototype measured wrist orientation and provided tactile and visual alerts. My tests evaluated the sensor readings. They did not establish whether the brace prevents carpal tunnel syndrome.",
-      "learned": "Preventive ergonomics requires translating biomechanical risk into feedback people can actually use during real work.",
+      "results": "In the February Fair tests, the average absolute difference between the sensors and video was 0.253° for forward and backward bends, 0.263° for side-to-side bends and 0.391° during throws. The servos responded as intended in 93.33% of actuation tests. Across 30 typing trials, I found that wearing the brace slowed typing by 5.17 words per minute (7.6%) on average. The difference in typing accuracy was not statistically significant.",
+      "learned": "A sensor can track a bend accurately and still be awkward to wear. That’s why I tested typing speed and accuracy alongside angle measurements.",
       "placeholders": [],
       "papers": [
         {
           "src": "/flo-wrist-feb-fair-presentation.pdf",
-          "title": "February Fair Final Presentation: Flo-Wrist",
-          "label": "Download February Fair presentation",
+          "title": "February Fair poster · Latest results",
+          "label": "February Fair poster · Latest results (PDF)",
           "aspectRatio": "4 / 3"
         },
         {
           "src": "/cts-grant.pdf",
-          "title": "CTS Grant Proposal: Smart Ergonomic Wrist Brace",
-          "label": "Download CTS grant PDF"
+          "title": "Earlier paper · Design rationale",
+          "label": "Earlier paper · Design background only (PDF)"
         }
       ],
       "images": [
         {
-          "src": "/images/flo-wrist/IMG_0838.jpg",
-          "alt": "Flo-Wrist research poster with jumper-wire sensor harness in the foreground",
-          "caption": "Flo-Wrist poster: materials, procedure, and sensor data"
+          "src": "/images/flo-wrist/IMG_0841.jpg",
+          "alt": "Fabric sleeve with red sensor housings connected to a laptop for testing",
+          "caption": "Testing the brace with the sensors connected to a laptop."
         },
         {
           "src": "/images/flo-wrist/IMG_0839.jpg",
           "alt": "Wrist-strap prototype with red 3D-printed sensor mounts and jumper wiring",
-          "caption": "Early brace strap with 3D-printed sensor mounts"
+          "caption": "The red mounts hold the sensors on the wrist strap."
         },
         {
           "src": "/images/flo-wrist/IMG_0840.jpg",
           "alt": "Helping-hands stand holding microcontroller and IMU breakout boards during wiring",
-          "caption": "IMU and microcontroller wiring on the bench"
-        },
-        {
-          "src": "/images/flo-wrist/IMG_0841.jpg",
-          "alt": "Fabric sleeve with red sensor housings connected to a laptop for testing",
-          "caption": "Wearable sleeve sensors under live laptop testing"
-        },
-        {
-          "src": "/images/flo-wrist/IMG_1324.png",
-          "alt": "Presenting the Ventrile-Wrist fair poster and hand prototype to a judge",
-          "caption": "Fair presentation: Ventrile-Wrist poster and prototype demo"
+          "caption": "Wiring the sensors to the microcontroller on the bench."
         },
         {
           "src": "/images/IMG_3202.png",
-          "alt": "Tanay presenting Ventrilo-Wrist STEM fair poster with prototype on the table",
-          "caption": "STEM fair: Ventrilo-Wrist poster and wearable prototype"
-        },
-        {
-          "src": "/images/IMG_3207.png",
-          "alt": "Tanay with Flo-Wrist science fair board and Arduino wrist brace prototype",
-          "caption": "Earlier Flo-Wrist build: Arduino brace and data board"
+          "alt": "Tanay presenting Ventrilo-wrist STEM fair poster with prototype on the table",
+          "caption": "Presenting Ventrilo-wrist at the STEM fair."
         }
       ],
       "skills": [
@@ -272,7 +254,8 @@
         "Public Speaking",
         "Electric Circuits",
         "Wearable Technology"
-      ]
+      ],
+      "safetyNote": "These tests evaluated a prototype. They did not establish whether the brace prevents carpal tunnel syndrome."
     },
     {
       "slug": "fem-quantum-harmonic-oscillator",

@@ -180,17 +180,17 @@
       ]
     },
     {
-      "slug": "flo-wrist",
-      "title": "Flo-Wrist",
-      "href": "/experience/flo-wrist",
+      "slug": "ventrilo-wrist",
+      "title": "Ventrilo-wrist",
+      "href": "/experience/ventrilo-wrist",
       "category": "Engineering",
       "categorySlug": "engineering",
       "cells": [
-        "How can a low-cost wearable help users adopt healthier wrist posture before cumulative strain becomes injury?",
-        "Defined risky wrist orientations, ergonomic criteria, and validation positions (30°, 45°, 60°).",
-        "Built brace prototype with IMUs, sensor fusion, tactile/visual alerts, and exercise prompts.",
-        "Collected validation data against physical measurements and ergonomic test criteria.",
-        "Tightened calibration, feedback thresholds, and reporting from fit between model and measured wrist angles."
+        "How could I measure wrist motion while letting the rest of the arm move freely?",
+        "I separated movement of the whole arm from movement at the wrist by comparing two sensor orientations.",
+        "I built a brace with hand and forearm sensors, vibration feedback and servo cues.",
+        "I compared sensor readings with video. In the February Fair results, typing was 7.6% slower with the brace, with no statistically significant change in accuracy.",
+        "I considered how the feedback affected typing as well as how closely the sensors tracked wrist motion."
       ]
     },
     {

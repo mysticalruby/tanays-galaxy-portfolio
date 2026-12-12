@@ -173,7 +173,7 @@
             "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "M3C: Economic and Behavioral Impacts of Sports Gambling",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "Ventrilo-wrist",
             "HiMCM 2025: Firefighter Building Sweep Model",
             "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator",
             "FRC Team 190 | Three versions of a competition robot",
@@ -187,7 +187,7 @@
             "autonomous-vehicles-boston-emissions",
             "etosha-wildlife-optimization",
             "m3c-sports-gambling",
-            "flo-wrist",
+            "ventrilo-wrist",
             "hiemcm-evacuation-sweep",
             "fem-quantum-harmonic-oscillator",
             "frc-team-190",
@@ -339,7 +339,7 @@
             "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "M3C: Economic and Behavioral Impacts of Sports Gambling",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "Ventrilo-wrist",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure",
             "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator"
@@ -351,7 +351,7 @@
             "autonomous-vehicles-boston-emissions",
             "etosha-wildlife-optimization",
             "m3c-sports-gambling",
-            "flo-wrist",
+            "ventrilo-wrist",
             "penny-phase-out-model",
             "himcm-graph-diffusion",
             "fem-quantum-harmonic-oscillator"
@@ -604,14 +604,14 @@
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "STATERA | A wearable balance prototype",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "Ventrilo-wrist",
             "FRC Team 190 | Three versions of a competition robot"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
-            "flo-wrist",
+            "ventrilo-wrist",
             "frc-team-190"
           ]
         }
@@ -628,13 +628,13 @@
           "name": "Engineering Design",
           "meaning": "Demonstrated across 3 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "Ventrilo-wrist",
             "FRC Team 190 | Three versions of a competition robot"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
-            "flo-wrist",
+            "ventrilo-wrist",
             "frc-team-190"
           ]
         },
@@ -644,14 +644,14 @@
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "STATERA | A wearable balance prototype",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "Ventrilo-wrist",
             "FRC Team 190 | Three versions of a competition robot"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
-            "flo-wrist",
+            "ventrilo-wrist",
             "frc-team-190"
           ]
         },
@@ -661,14 +661,14 @@
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "STATERA | A wearable balance prototype",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "Ventrilo-wrist",
             "FRC Team 190 | Three versions of a competition robot"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
-            "flo-wrist",
+            "ventrilo-wrist",
             "frc-team-190"
           ]
         },
@@ -678,14 +678,14 @@
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "STATERA | A wearable balance prototype",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "Ventrilo-wrist",
             "FRC Team 190 | Three versions of a competition robot"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
-            "flo-wrist",
+            "ventrilo-wrist",
             "frc-team-190"
           ]
         },
@@ -712,14 +712,14 @@
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "STATERA | A wearable balance prototype",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "Ventrilo-wrist",
             "FRC Team 190 | Three versions of a competition robot"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
-            "flo-wrist",
+            "ventrilo-wrist",
             "frc-team-190"
           ]
         },
@@ -729,13 +729,13 @@
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "STATERA | A wearable balance prototype",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype"
+            "Ventrilo-wrist"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
-            "flo-wrist"
+            "ventrilo-wrist"
           ]
         },
         {
@@ -791,13 +791,13 @@
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "STATERA | A wearable balance prototype",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype"
+            "Ventrilo-wrist"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
-            "flo-wrist"
+            "ventrilo-wrist"
           ]
         },
         {
@@ -818,12 +818,12 @@
           "name": "Electric Circuits",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Flo-Wrist | A wrist angle sensor and feedback prototype"
+            "Ventrilo-wrist"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "flo-wrist"
+            "ventrilo-wrist"
           ]
         },
         {
@@ -832,13 +832,13 @@
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "STATERA | A wearable balance prototype",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype"
+            "Ventrilo-wrist"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
-            "flo-wrist"
+            "ventrilo-wrist"
           ]
         },
         {
@@ -988,7 +988,7 @@
           "evidence": [
             "ClaraVox",
             "STATERA | A wearable balance prototype",
-            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "Ventrilo-wrist",
             "FRC Team 190 | Three versions of a competition robot",
             "Tech Awareness Association",
             "Taekwondo | Second-degree black belt and former instructor"
@@ -998,7 +998,7 @@
           "projectSlugs": [
             "claravox",
             "gvs-balance-glasses",
-            "flo-wrist",
+            "ventrilo-wrist",
             "frc-team-190",
             "tech-awareness-association",
             "us-taekwondo-instructor"
