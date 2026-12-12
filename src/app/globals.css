@@ -276,3 +276,47 @@ html.lenis, html.lenis body { height: auto; }
 :root[data-theme="light"] .orbit-ring {
   border-color: rgb(11 16 32 / 0.18) !important;
 }
+
+/* Scope the shared header, starfield and content to the Team 190 detail page. */
+:root:has(#main-content article[data-team="190"]) {
+  --bg-deep: #070707;
+  --surface-navy: #121212;
+  --surface-raised: #251214;
+  --border-muted: #452529;
+  --silver: #bcbcbc;
+  --text-primary: #fafafa;
+  --text-muted: #c3c3c3;
+  --blue: #ff6066;
+  --gold: var(--blue);
+  --rocket-red: #ed1c2e;
+}
+
+:root[data-theme="light"]:has(#main-content article[data-team="190"]) {
+  --bg-deep: #fafafa;
+  --surface-navy: #fff;
+  --surface-raised: #ffe6e7;
+  --border-muted: #dfc9ca;
+  --silver: #555;
+  --text-primary: #101010;
+  --text-muted: #474747;
+  --blue: #b3091a;
+  --rocket-red: #cf1022;
+}
+
+article[data-team="190"] > header > figure {
+  border-bottom: 4px solid var(--rocket-red);
+}
+
+article[data-team="190"] > section {
+  position: relative;
+}
+
+article[data-team="190"] > section::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 4rem;
+  height: 3px;
+  background: var(--rocket-red);
+}

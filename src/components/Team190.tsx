@@ -40,7 +40,7 @@ export function Team190({ project }: { project: Project }) {
   }
 
   return (
-    <article className="text-text-primary">
+    <article data-team="190" className="text-text-primary">
       <header className="grid items-center gap-8 pb-12 lg:grid-cols-2">
         <div>
           <p className={label}>FRC Team 190 · {project.subtitle}</p>
