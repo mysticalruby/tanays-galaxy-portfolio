@@ -10,11 +10,11 @@ type Topic = (typeof exploring.topics)[number];
 
 /** Notebook sections, in order. Topics not listed here go in "Other". */
 const SECTIONS: { name: string; ids: string[] }[] = [
-  { name: "On my workbench", ids: ["edf"] },
+  { name: "In progress", ids: ["edf"] },
   { name: "Video projects", ids: ["breakthrough", "scudem"] },
   { name: "Modeling notes", ids: ["himcm-graph-diffusion","penny-phase-out-model","etosha-rhino-patrol-routing","m3c-sports-gambling","imc-prosperity-trading"] },
-  { name: "Simulation", ids: ["openrocket", "fem", "multiphysics"] },
-  { name: "Kitchen", ids: ["cooking"] },
+  { name: "Simulation exercises", ids: ["openrocket", "fem", "multiphysics"] },
+  { name: "In the kitchen", ids: ["cooking"] },
 ];
 
 export function ExploringNotebook() {
@@ -42,6 +42,21 @@ export function ExploringNotebook() {
 
   return (
     <div className={styles.wrap}>
+      <label className={styles.mobileContents}>
+        Jump to an entry
+        <select value="" onChange={(event) => {
+          if (event.target.value) window.location.hash = event.target.value;
+        }}>
+          <option value="" disabled>Choose a topic</option>
+          {numbered.map((group) => (
+            <optgroup key={group.name} label={group.name}>
+              {group.topics.map(({ topic, num }) => (
+                <option key={topic.id} value={topic.id}>{num}. {topic.label}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
       <nav className={styles.toc} aria-label="Notebook contents">
         <p className={styles.tocTitle}>Contents</p>
         {numbered.map((g) => (
@@ -78,7 +93,7 @@ export function ExploringNotebook() {
               >
                 <header className={styles.entryHead}>
                   <span className={styles.entryNum}>Entry {String(num).padStart(2, "0")}</span>
-                  <span className={styles.entrySection}>{g.name}</span>
+                  <span className={styles.entrySection}>{topic.nextSteps ? "Ongoing" : "Completed"}</span>
                 </header>
                 <h3 className={styles.entryTitle}>
                   {topic.label}
@@ -98,7 +113,7 @@ export function ExploringNotebook() {
                     <p>{topic.overview}</p>
                   </div>
                   <div>
-                    <h4>What I’m learning</h4>
+                    <h4>{topic.nextSteps ? "What I’m exploring" : "What I learned"}</h4>
                     <p>{topic.learning}</p>
                   </div>
                 </div>

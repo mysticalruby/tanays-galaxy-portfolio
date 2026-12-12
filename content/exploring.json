@@ -1,29 +1,29 @@
 {
-  "title": "Currently Exploring",
+  "title": "Learning Notebook",
   "subtitle": "Things I am learning",
-  "supporting": "I’m designing a hover vehicle, learning to explain simulations on video and revisiting the assumptions in my competition models.",
+  "supporting": "I’m designing a hover vehicle with an electric ducted fan. Here’s what I’m working through, along with notes from simulations, competition models and two videos.",
   "viewportHint": "Choose a topic to read the notebook entry.",
   "topics": [
     {
       "id": "edf",
-      "label": "A hover vehicle with thrust vectoring",
-      "overview": "I’m designing a hover vehicle powered by an electric ducted fan (EDF).",
-      "learning": "The question I’m working on is how to steer by redirecting the fan’s thrust while keeping the vehicle in a stable hover.",
-      "nextSteps": "I want to compare designs and see how much upward thrust remains as the direction changes."
+      "label": "Steering an EDF hover vehicle",
+      "overview": "How can I steer a hover vehicle without losing altitude?",
+      "learning": "I’m designing a vehicle powered by an electric ducted fan (EDF). Tilting the thrust gives me a sideways push, but leaves less force pointing up.",
+      "nextSteps": "I want to compare the upward force at different angles with the weight of the vehicle."
     },
     {
       "id": "breakthrough",
-      "label": "Breakthrough Junior Challenge · Explaining FEM",
-      "overview": "How do you explain the finite element method to someone who has never used it?",
-      "learning": "I used ANSYS in my video to show the method in action. Making the video gave me practice deciding what the simulation could show on its own and where I needed to explain the math.",
+      "label": "Breakthrough Junior Challenge · FEM",
+      "overview": "How can I show what the finite element method does before introducing the equations?",
+      "learning": "I used ANSYS to show the method in action. Editing the video made me decide when to let the simulation play and when to pause and explain what the viewer was seeing.",
       "href": "https://www.youtube.com/watch?v=7HQDlX0XLlo",
       "linkLabel": "Watch my FEM explanation"
     },
     {
       "id": "scudem",
-      "label": "SCUDEM · Problem B",
+      "label": "SCUDEM · Foraging (Problem B)",
       "overview": "Our challenge was to model foraging. How can a differential equation capture the way an animal searches for food?",
-      "learning": "The foraging problem gave me practice translating a behavior into quantities that change over time and explaining the model on video.",
+      "learning": "Making the video pushed me to explain what each changing quantity in a differential equation meant for an animal looking for food.",
       "href": "https://www.youtube.com/watch?v=QHLZlJL1Wwg",
       "linkLabel": "Watch the foraging presentation"
     },
@@ -31,7 +31,7 @@
       "id": "himcm-graph-diffusion",
       "label": "Air pollution as a network",
       "overview": "What happens when pollution travels across neighborhood boundaries?",
-      "learning": "I used a graph to model how pollution spreads. A change at one location can affect which interventions look useful elsewhere.",
+      "learning": "I modeled pollution across 486 connected locations. The connections mattered because a change in one neighborhood could affect the ranking of interventions elsewhere.",
       "href": "/experience/himcm-graph-diffusion",
       "linkLabel": "Read the project notes"
     },
@@ -45,9 +45,9 @@
     },
     {
       "id": "etosha-rhino-patrol-routing",
-      "label": "Rhino patrols in Etosha",
+      "label": "Etosha · A route for a limited patrol shift",
       "overview": "What should a patrol route optimize when time is limited?",
-      "learning": "I learned to distinguish a short route from one that covers more high-risk territory within the same time budget.",
+      "learning": "In this separate routing exercise, I used a road network to compare how much high-risk territory a patrol could cover in a fixed time.",
       "href": "/experience/etosha-rhino-patrol-routing",
       "linkLabel": "Read the project notes"
     },
@@ -70,15 +70,15 @@
     {
       "id": "fem",
       "label": "Finite elements for structures",
-      "overview": "I’ve used finite elements in quantum mechanics. I want to see how the same approach works on a structure.",
-      "learning": "I’m learning how the size of each element affects the predicted deflection.",
+      "overview": "How fine does a mesh need to be before I trust a prediction of how far a structure bends?",
+      "learning": "I’m applying finite elements from my quantum mechanics work to structural mechanics. I’m tracking how predicted deflection changes as I make the elements smaller.",
       "nextSteps": "I want to compare a simple structural model with a hand calculation and see how the error changes as I refine the mesh."
     },
     {
       "id": "cooking",
       "label": "Recipe experiments",
-      "overview": "When I revisit a recipe, I wonder which step made the biggest difference.",
-      "learning": "I’m learning to pay closer attention to changes in texture.",
+      "overview": "Which step in a recipe changes the texture the most?",
+      "learning": "If I change the timing and the ingredients together, I can’t tell which one made the difference.",
       "nextSteps": "I want to change one step at a time and compare the results."
     },
     {
@@ -93,7 +93,7 @@
       "label": "Thermal expansion",
       "overview": "How much does a part change shape as it heats up?",
       "learning": "I’m learning how a temperature calculation feeds into a mechanical model.",
-      "nextSteps": "I want to compare a coupled simulation with a simple expansion calculation."
+      "nextSteps": "I want to check the simulation against a hand calculation for a freely expanding bar."
     }
   ]
 }
