@@ -500,28 +500,8 @@ export function SkillsTerminal() {
                 </>
               ) : (
                 <>
-                  <p className="text-sm text-text-muted">
-                    {selectedSkill.meaning}
-                  </p>
-
-                  <h3 className="mt-5 font-display text-sm font-semibold text-blue">
-                    Evidence
-                  </h3>
-                  <ul className="mt-2 list-inside list-disc text-sm text-text-muted">
-                    {selectedSkill.evidence.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-
-                  <h3 className="mt-5 font-display text-sm font-semibold text-blue">
-                    Growing toward
-                  </h3>
-                  <p className="mt-2 text-sm text-text-muted">
-                    {selectedSkill.growing}
-                  </p>
-
                   <h3 className="mt-6 font-display text-sm font-semibold text-yellow">
-                    Projects
+                    Projects using {selectedSkill.name}
                   </h3>
                   <p className="mt-1 font-mono text-xs text-text-muted">
                     ↑ ↓ navigate · Enter to open · Backspace to go back
