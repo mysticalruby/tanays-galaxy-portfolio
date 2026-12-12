@@ -37,7 +37,7 @@ const FEATURES: Feature[] = [
     href: "/experience/wpi-computational-physics-intern",
     title: "Computational physics at WPI",
     kind: "Computational physics",
-    result: "I started with a quantum oscillator and built a model to help convert handwritten physics notes into LaTeX.",
+    result: "I reproduced known physics results with finite elements and fine-tuned an OCR-based model to convert handwritten notes into LaTeX.",
     img: "/images/quantum-research/qho-energy-spectrum-fem-vs-exact.png",
     alt: "Energy spectrum of the quantum harmonic oscillator, finite elements compared with the exact values",
   },

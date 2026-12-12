@@ -1142,7 +1142,7 @@
       "slug": "wpi-computational-physics-intern",
       "title": "Computational physics research at WPI",
       "subtitle": "Research internship with Professor L. R. Ram-Mohan",
-      "summary": "I started with a quantum oscillator, wrote reports to prepare for research and built a model to convert handwritten physics notes into LaTeX.",
+      "summary": "I used finite elements to reproduce known physics results and fine-tuned an OCR-based model to help convert handwritten equations into LaTeX.",
       "status": "ongoing",
       "kind": "experience",
       "organization": "Worcester Polytechnic Institute",
@@ -1155,14 +1155,15 @@
         "Finite elements",
         "Computational physics",
         "LaTeX",
-        "WPI"
+        "WPI",
+        "OCR"
       ],
       "opening": "I reached out to Professor Ram-Mohan at Worcester Polytechnic Institute because I wanted to learn how to use the finite element method (FEM) in physics. My first exercise was a problem where I could check every answer.",
       "problem": "The quantum harmonic oscillator has known energy levels and wavefunctions. That gave me a way to test my implementation before I moved on to the group’s research.",
-      "role": "I transcribed thousands of pages of Professor Ram-Mohan’s handwritten notes and built a model to help convert the handwriting into LaTeX.",
+      "role": "I transcribed thousands of pages of Professor Ram-Mohan’s handwritten physics notes. To help turn the handwriting into editable LaTeX, I fine-tuned a model built on optical character recognition (OCR). I used specialized physics terms and common misspellings to help the model recognize the vocabulary in the notes.",
       "methods": [
         "I compared linear and Hermite finite elements against the exact solution for the oscillator.",
-        "I wrote short reports to work through the mathematics behind the research. In one exercise, I derived a solution by hand and checked it against a numerical approximation."
+        "I wrote reports to reproduce established results and test my numerical work against solutions I could derive by hand."
       ],
       "results": "The transcription work turned handwritten equations into editable LaTeX. My research with the group is ongoing.",
       "learned": "Working through a derivation gave me a way to check what my code was computing.",
@@ -1186,7 +1187,8 @@
         "Python (Programming Language)",
         "Data Analysis",
         "Research Writing",
-        "LaTeX"
+        "LaTeX",
+        "Optical character recognition"
       ]
     },
     {
