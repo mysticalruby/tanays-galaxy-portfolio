@@ -1260,15 +1260,15 @@
     },
     {
       "slug": "us-taekwondo-instructor",
-      "title": "Taekwondo | Second-degree black belt and former instructor",
-      "subtitle": "US Taekwondo Center",
-      "summary": "Taught taekwondo part time to students ages 5 and up and competed on the demonstration team.",
+      "title": "Taekwondo | 2nd Dan Black Belt",
+      "subtitle": "Instructor and demonstration team leader",
+      "summary": "I led our demonstration team, built software to plan our routines and spent more than 400 hours teaching over 100 students.",
       "status": "completed",
       "kind": "experience",
       "organization": "US Taekwondo Center",
       "employmentType": "Part-time",
       "location": "Shrewsbury, Massachusetts",
-      "dateRange": "Mar 2017 – Oct 2025",
+      "dateRange": "Through the middle of 11th grade",
       "cluster": "Leadership & Community",
       "clusterSlug": "leadership-community",
       "tags": [
@@ -1276,21 +1276,18 @@
         "Teaching",
         "Martial Arts"
       ],
-      "opening": "2nd Dan black belt who taught at the U.S. Taekwondo Center, assisting and leading classes for students ages 5 and older, and competed on the demonstration team.",
-      "problem": "How do you teach physical discipline and confidence across a wide range of ages and skill levels?",
-      "role": "Instructor who assisted 10–20 student classes and taught the taekwondo curriculum.",
+      "opening": "During school breaks, I spent weekdays at the dojang from 9 a.m. to 7 p.m. That added up to about 50 hours a week of training and assisting with classes for roughly eight weeks each year. During the school year, I spent about 10 hours a week there.",
+      "problem": "As demonstration team leader, I had to plan where each person would stand and when everyone would move. I built software to map our formations and time the choreography for international competitions.",
+      "role": "I spent more than 400 hours teaching over 100 students, including young athletes learning acrobatics and board breaking. I received the President’s Volunteer Service Award three times for my teaching hours.",
       "methods": [
-        "Assisted and led classes of 10–20 students",
-        "Taught curriculum to students ages 5 and older",
-        "Competed on the school demonstration team",
-        "Modeled discipline, form, and public performance under pressure"
+        "Massachusetts States — first place in board breaking",
+        "Hong Ik Martial Arts Festival — first place",
+        "New York Open — three third-place finishes, two with the demonstration team and one in board breaking",
+        "Rhode Island Open — second place"
       ],
-      "results": "Eight years of teaching experience building communication, patience, and leadership in a physical instruction setting.",
-      "learned": "Teaching movement requires clear demonstration, patience, and adapting tone for different age groups.",
-      "placeholders": [
-        "Class instruction photo",
-        "Demonstration team photo"
-      ],
+      "results": "Our team placed second in Elite Team Demonstration at the World Hanmadang. I also placed third in individual board breaking.",
+      "learned": "I learned to explain the same movement in different ways depending on a student’s age and experience.",
+      "placeholders": [],
       "images": [
         {
           "src": "/images/batch-32e69881.png",
@@ -1311,11 +1308,6 @@
           "src": "/images/IMG_4030.png",
           "alt": "Taekwondo competition arena demonstration parade",
           "caption": "Competition arena"
-        },
-        {
-          "src": "/images/photo-77430970711.png",
-          "alt": "Red Taekwondo kicking target pads",
-          "caption": "Training pads"
         }
       ],
       "skills": [

@@ -316,35 +316,50 @@ export function ProjectDetail({ project }: { project: Project }) {
       )}
 
       <div className="max-w-3xl space-y-2">
-        <DetailSection title={experience ? "Focus" : "Problem"}>
-          <p>{project.problem}</p>
-        </DetailSection>
+        {project.slug === "us-taekwondo-instructor" ? (
+          <>
+            <DetailSection title="Choreographing the team"><p>{project.problem}</p></DetailSection>
+            <DetailSection title="Teaching at the dojang"><p>{project.role}</p></DetailSection>
+            <DetailSection title="World Hanmadang"><p>{project.results}</p></DetailSection>
+            <DetailSection title="Other competitions">
+              <ul className="space-y-2">
+                {project.methods.map((result) => <li key={result}>{result}</li>)}
+              </ul>
+            </DetailSection>
+          </>
+        ) : (
+          <>
+            <DetailSection title={experience ? "Focus" : "Problem"}>
+              <p>{project.problem}</p>
+            </DetailSection>
 
-        <DetailSection title="Role">
-          <p>{project.role}</p>
-        </DetailSection>
+            <DetailSection title="Role">
+              <p>{project.role}</p>
+            </DetailSection>
 
-        <DetailSection
-          title={
-            experience ? "Responsibilities & Work" : "Methods & Technical Build"
-          }
-        >
-          <ul className="space-y-2">
-            {project.methods.map((m) => (
-              <li key={m} className="flex gap-3">
-                <span
-                  aria-hidden
-                  className="mt-2 h-1 w-1 shrink-0 bg-blue"
-                />
-                <span>{m}</span>
-              </li>
-            ))}
-          </ul>
-        </DetailSection>
+            <DetailSection
+              title={
+                experience ? "Responsibilities & Work" : "Methods & Technical Build"
+              }
+            >
+              <ul className="space-y-2">
+                {project.methods.map((m) => (
+                  <li key={m} className="flex gap-3">
+                    <span
+                      aria-hidden
+                      className="mt-2 h-1 w-1 shrink-0 bg-blue"
+                    />
+                    <span>{m}</span>
+                  </li>
+                ))}
+              </ul>
+            </DetailSection>
 
-        <DetailSection title={experience ? "Impact" : "Results"}>
-          <p>{project.results}</p>
-        </DetailSection>
+            <DetailSection title={experience ? "Impact" : "Results"}>
+              <p>{project.results}</p>
+            </DetailSection>
+          </>
+        )}
 
         <DetailSection title="What I Learned">
           <p>{project.learned}</p>

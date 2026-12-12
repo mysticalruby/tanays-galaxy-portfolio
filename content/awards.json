@@ -166,10 +166,10 @@
     },
     {
       "id": "hanmadang-team-silver",
-      "name": "2nd Place: Kukkiwon World Taekwondo Hanmadang (Elite Team)",
+      "name": "World Hanmadang · 2nd place in Elite Team Demonstration",
       "organization": "Kukkiwon",
       "year": "Jul 2025",
-      "description": "Silver medalist in TDE-0501 Team Demonstration at one of the world's premier traditional Taekwondo festivals.",
+      "description": "I led our demonstration team and built software to map formations and time our choreography.",
       "constellation": "Discipline & Personal Achievement",
       "verified": true,
       "rarity": 0.86,
@@ -179,10 +179,10 @@
     },
     {
       "id": "hanmadang-individual-bronze",
-      "name": "3rd Place: Kukkiwon World Taekwondo Hanmadang (Individual)",
+      "name": "World Hanmadang · 3rd place in individual board breaking",
       "organization": "Kukkiwon",
       "year": "Jul 2025",
-      "description": "Individual Creative Breaking, 15–17 M 2.dan, original routine with unique kicks.",
+      "description": "I competed in the individual creative breaking event in the 15–17 age group as a 2nd Dan black belt.",
       "constellation": "Discipline & Personal Achievement",
       "verified": true,
       "rarity": 0.78,
@@ -280,32 +280,6 @@
       "technical": 0.4,
       "starColor": "#A9B4CF",
       "starSize": 4
-    },
-    {
-      "id": "pvsa-gold-3x",
-      "name": "3× President's Volunteer Service Award (Gold)",
-      "organization": "Youth Volunteer Corps",
-      "year": "2023–2025",
-      "description": "Three consecutive Gold Awards for 100+ service hours annually, community service and leadership.",
-      "constellation": "Leadership & Community",
-      "verified": true,
-      "rarity": 0.45,
-      "technical": 0.25,
-      "starColor": "#A9B4CF",
-      "starSize": 5
-    },
-    {
-      "id": "usmo-podium-7x",
-      "name": "7× Podium Finisher: U.S. Masters Open",
-      "organization": "U.S.M.O. Committee",
-      "year": "2022–2025",
-      "description": "Seven podium finishes in traditional forms and breaking (Grandmaster Jae H. Jeong & Master Hee Y. Kim).",
-      "constellation": "Discipline & Personal Achievement",
-      "verified": true,
-      "rarity": 0.7,
-      "technical": 0.32,
-      "starColor": "#A9B4CF",
-      "starSize": 5.5
     },
     {
       "id": "mathcon-national",
