@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { TechAwareness } from "@/components/TechAwareness";
 import { Statera } from "@/components/Statera";
 import { WpiResearch } from "@/components/WpiResearch";
 import { HiMCM } from "@/components/HiMCM";
@@ -57,6 +58,8 @@ export default async function ExperienceDetailPage({ params }: Props) {
         <WpiResearch project={project} />
       ) : slug === "gvs-balance-glasses" ? (
         <Statera project={project} />
+      ) : slug === "tech-awareness-association" ? (
+        <TechAwareness project={project} />
       ) : (
         <ProjectDetail project={detail} />
       )}

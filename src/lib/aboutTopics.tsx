@@ -21,8 +21,8 @@ export const topics: Topic[] = [
         </p>
         <p>
           I’ve also taught taekwondo and helped start the Mass Academy Math Tournament.
-          At the Tech Awareness Association, which I co-founded, I lead education
-          programs and help people get their devices working again.
+          I co-founded the Tech Awareness Association and helped develop our programs.
+          I proposed and promoted our e-waste drive.
         </p>
       </>
     ),
