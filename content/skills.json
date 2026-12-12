@@ -946,7 +946,6 @@
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
             "FRC Team 190 | Three versions of a competition robot",
             "Tech Awareness Association",
-            "Mass Academy Math Tournament",
             "Taekwondo | 2nd Dan Black Belt"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -962,7 +961,6 @@
             "penny-phase-out-model",
             "frc-team-190",
             "tech-awareness-association",
-            "mams-math-tournament",
             "us-taekwondo-instructor"
           ]
         },
@@ -971,14 +969,12 @@
           "name": "Team Leadership",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Algorithmic Trading System: IMC Prosperity Competition",
-            "Mass Academy Math Tournament"
+            "Algorithmic Trading System: IMC Prosperity Competition"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
-            "imc-prosperity-trading",
-            "mams-math-tournament"
+            "imc-prosperity-trading"
           ]
         },
         {
@@ -1045,84 +1041,6 @@
           "projectSlugs": [
             "tech-awareness-association",
             "us-taekwondo-instructor"
-          ]
-        },
-        {
-          "id": "project-management",
-          "name": "Project Management",
-          "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
-          "evidence": [
-            "Mass Academy Math Tournament"
-          ],
-          "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
-          "level": "applied",
-          "projectSlugs": [
-            "mams-math-tournament"
-          ]
-        },
-        {
-          "id": "corporate-fundraising",
-          "name": "Corporate Fundraising",
-          "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
-          "evidence": [
-            "Mass Academy Math Tournament"
-          ],
-          "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
-          "level": "applied",
-          "projectSlugs": [
-            "mams-math-tournament"
-          ]
-        },
-        {
-          "id": "proposal-writing",
-          "name": "Proposal Writing",
-          "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
-          "evidence": [
-            "Mass Academy Math Tournament"
-          ],
-          "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
-          "level": "applied",
-          "projectSlugs": [
-            "mams-math-tournament"
-          ]
-        },
-        {
-          "id": "procurement-logistics",
-          "name": "Procurement Logistics",
-          "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
-          "evidence": [
-            "Mass Academy Math Tournament"
-          ],
-          "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
-          "level": "developing",
-          "projectSlugs": [
-            "mams-math-tournament"
-          ]
-        },
-        {
-          "id": "event-planning",
-          "name": "Event Planning",
-          "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
-          "evidence": [
-            "Mass Academy Math Tournament"
-          ],
-          "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
-          "level": "applied",
-          "projectSlugs": [
-            "mams-math-tournament"
-          ]
-        },
-        {
-          "id": "microsoft-excel",
-          "name": "Microsoft Excel",
-          "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
-          "evidence": [
-            "Mass Academy Math Tournament"
-          ],
-          "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
-          "level": "applied",
-          "projectSlugs": [
-            "mams-math-tournament"
           ]
         },
         {

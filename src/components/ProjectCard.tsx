@@ -316,11 +316,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       )}
 
       <div className="max-w-3xl space-y-2">
-        {project.slug === "mams-math-tournament" ? (
-          <DetailSection title="Before the tournament">
-            {project.methods.map((item) => <p key={item}>{item}</p>)}
-          </DetailSection>
-        ) : project.slug === "us-taekwondo-instructor" ? (
+        {project.slug === "us-taekwondo-instructor" ? (
           <>
             <DetailSection title="Choreographing the team"><p>{project.problem}</p></DetailSection>
             <DetailSection title="Teaching at the dojang"><p>{project.role}</p></DetailSection>
@@ -365,11 +361,9 @@ export function ProjectDetail({ project }: { project: Project }) {
           </>
         )}
 
-        {project.learned && (
-          <DetailSection title="What I Learned">
-            <p>{project.learned}</p>
-          </DetailSection>
-        )}
+        <DetailSection title="What I Learned">
+          <p>{project.learned}</p>
+        </DetailSection>
       </div>
 
       {walkthrough && <BuildProcessTimeline walkthrough={walkthrough} />}

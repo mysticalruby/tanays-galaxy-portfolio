@@ -1316,49 +1316,6 @@
         "Teamwork",
         "Teaching"
       ]
-    },
-    {
-      "slug": "mams-math-tournament",
-      "title": "Mass Academy Math Tournament",
-      "subtitle": "Co-founder and Logistics & Communications Lead",
-      "summary": "I co-founded a math tournament for 29 students, secured four sponsors and verified every competition problem.",
-      "status": "completed",
-      "kind": "experience",
-      "organization": "Massachusetts Academy of Math and Science",
-      "location": "Massachusetts",
-      "cluster": "Leadership & Community",
-      "clusterSlug": "leadership-community",
-      "tags": [
-        "Event Planning",
-        "Fundraising",
-        "Math Competition",
-        "Project Management"
-      ],
-      "opening": "I co-founded the Mass Academy Math Tournament for middle and high school students. I planned the event from start to finish, handled communications and ran tournament day for 29 participants.",
-      "problem": "How could we organize a math competition for middle and high school students?",
-      "role": "I led logistics and communications and verified every problem before the competition.",
-      "methods": [
-        "I secured sponsorships from Art of Problem Solving (AoPS), Jane Street, the Russian School of Mathematics (RSM) and The Actuarial Foundation.",
-        "I checked every competition problem before students saw it."
-      ],
-      "results": "29 students participated.",
-      "learned": "",
-      "collaborators": [
-        {
-          "name": "Arnav Prabhudesai"
-        },
-        {
-          "name": "Ananth Krishna Gomattam"
-        }
-      ],
-      "placeholders": [],
-      "images": [],
-      "skills": [
-        "Event Planning",
-        "Team Leadership",
-        "Teamwork",
-        "Corporate Fundraising"
-      ]
     }
   ]
 }
