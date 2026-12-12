@@ -24,12 +24,15 @@ const groups = [
   { id: "C", name: "Computing & Analysis", x: 624, y: 40, topics: ["matlab", "data-viz"], labels: ["MATLAB", "Data Visualization"] },
   { id: "D", name: "Other Explorations", x: 330, y: 340, topics: ["arduino", "gis", "latex", "cooking"], labels: ["Arduino", "GIS", "LaTeX", "Cooking"] },
 ];
-const systems: System[] = groups.flatMap(g => g.topics.map((view, i) => ({ view, name: g.labels[i] }))).map((topic, i) => ({
+const systems: System[] = groups
+  .flatMap(g => g.topics.map((view, i) => ({ view, name: g.labels[i] })))
+  .filter(({ view }) => Object.hasOwn(topicDetails, view))
+  .map((topic, i) => ({
   id: String.fromCharCode(65+i), name: topic.name, x: 36+(i%3)*294, y: 40+Math.floor(i/3)*210,
   cells: [
     { label: "Overview", view: topic.view, description: topicDetails[topic.view].overview, status: "done" },
     { label: "Learning", view: topic.view, description: topicDetails[topic.view].learning, status: "update" },
-    { label: "Next Steps", view: topic.view, description: topicDetails[topic.view].nextSteps, status: "attention" },
+    { label: "Next Steps", view: topic.view, description: topicDetails[topic.view].nextSteps ?? "No next steps listed yet.", status: "attention" },
   ],
 }));
 const canvasHeight = 40+Math.ceil(systems.length/3)*210+100;

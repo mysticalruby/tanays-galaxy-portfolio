@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 import { AboutGalleries } from "@/components/AboutGalleries";
-import { BuildProcessOverview } from "@/components/BuildProcessOverview";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Reveal } from "@/components/Reveal";
 import { aboutGalleries, site } from "@/lib/content";
@@ -19,10 +18,10 @@ const NAME = site.name;
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
 const NEXT_STOPS = [
-  { href: "/experience", label: "Experience", note: "Every project, paper and team, with photos" },
-  { href: "/awards", label: "Awards", note: "A chess board you can play against" },
-  { href: "/skills", label: "Skills", note: "A terminal you can type into" },
-  { href: "/exploring", label: "Exploring", note: "My notebook of things I am learning" },
+  { href: "/experience", label: "Experience", note: "Projects, research and team roles" },
+  { href: "/awards", label: "Awards", note: "Competition results and recognition" },
+  { href: "/skills", label: "Skills", note: "Tools and methods I’ve used" },
+  { href: "/exploring", label: "Learning Notebook", note: "Modeling notes, videos and experiments" },
   { href: "/contact", label: "Contact", note: "Email, LinkedIn and my résumé" },
 ];
 
@@ -39,11 +38,11 @@ function Hero() {
       <motion.div className={styles.heroText} style={{ y: textY, opacity: fade }}>
         <motion.p
           className={styles.kicker}
-          initial={{ opacity: 0, y: 10 }}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
         >
-          Mass Academy at WPI · Shrewsbury, MA
+          Mass Academy at WPI · Class of 2027
         </motion.p>
         <h1 className={styles.name} aria-label={NAME}>
           {NAME.split(" ").map((word, wi) => (
@@ -64,20 +63,20 @@ function Hero() {
           ))}
         </h1>
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
         >
           <p className={styles.lede}>
-            Hi, I&apos;m Tanay, a senior at the Massachusetts Academy of Math and Science at WPI. Most of what I
-            work on ends up somewhere between math, engineering and aerospace, because the problems I like best
-            are the ones where the math has to turn into something that works, whether that is a model, a
-            simulation or a thing I can hold.
+            I’m a high school senior interested in aerospace engineering. I study computational physics with Professor Ram-Mohan at WPI and design robots with FRC Team 190.
+          </p>
+          <p className={styles.lede}>
+            Right now I’m designing a hover vehicle. <Link href="/exploring#edf" className="text-blue underline underline-offset-4">How can I steer it without losing altitude?</Link>
           </p>
           <div className={styles.actions}>
-            <ButtonLink href="/experience" variant="primary">See my work</ButtonLink>
-            <ButtonLink href={site.academicsUrl} variant="secondary" external>Academics site ↗</ButtonLink>
-            <ButtonLink href="/resume" variant="secondary">Résumé</ButtonLink>
+            <ButtonLink href="#selected-work" variant="primary">Selected work</ButtonLink>
+            <ButtonLink href="/experience#experience-index" variant="secondary">Project index</ButtonLink>
+            <ButtonLink href="/contact#resume" variant="secondary">Résumé</ButtonLink>
           </div>
         </motion.div>
       </motion.div>
@@ -85,7 +84,7 @@ function Hero() {
       <motion.div
         className={styles.heroPhoto}
         style={{ y: photoY }}
-        initial={{ opacity: 0, scale: 0.96 }}
+        initial={reduce ? false : { opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, delay: 0.3, ease: EASE }}
       >
@@ -109,8 +108,8 @@ function Hero() {
         />
       </motion.div>
 
-      <motion.a href="#chapters" className={styles.scrollCue} style={{ opacity: fade }} aria-label="Scroll to the next section">
-        <span>Scroll slowly for the best effect</span>
+      <motion.a href="#about" className={styles.scrollCue} style={{ opacity: fade }} aria-label="Jump to about me">
+        <span>About me</span>
         <span className={styles.cueLine} aria-hidden />
       </motion.a>
     </section>
@@ -204,9 +203,7 @@ function FlightBand({ index, title }: { index: number; title: string }) {
     <div className={styles.flight} data-flight={towardRight ? "right" : "left"}>
       <div className={styles.flightStage}>
         <div className={`${styles.flightCard} ${towardRight ? styles.revealRight : styles.revealLeft}`}>
-          <p className={styles.kicker}>
-            {String(index + 1).padStart(2, "0")} / {String(topics.length).padStart(2, "0")}
-          </p>
+
           <p className={styles.flightTitle}>{title}</p>
         </div>
       </div>
@@ -257,20 +254,16 @@ export function HomeStory() {
       <RocketFlight />
       <Hero />
       <FeaturedWork />
-      <TrajectoryRail />
+      {topics.length > 1 && <TrajectoryRail />}
 
       <div id="chapters" className={styles.chapters}>
         {topics.map((t, i) => (
           <div key={t.id}>
-            <FlightBand index={i} title={t.title} />
+            {i === 0 && <FlightBand index={i} title="About me" />}
             <Chapter topic={t} index={i} />
           </div>
         ))}
-        <div className={`${styles.flight} ${styles.launch}`} data-flight="launch">
-          <div className={styles.flightStage}>
-            <p className={`${styles.flightTitle} ${styles.revealUp}`}>That&apos;s the tour.</p>
-          </div>
-        </div>
+
       </div>
 
       <div id="outside-school" className={styles.section}>
@@ -279,14 +272,7 @@ export function HomeStory() {
         </Reveal>
       </div>
 
-      <Reveal className={styles.section}>
-        <section id="build-process">
-          <h2 className={styles.sectionTitle}>How I build things</h2>
-          <div className="mt-6">
-            <BuildProcessOverview />
-          </div>
-        </section>
-      </Reveal>
+
 
       <section className={`${styles.section} ${styles.next}`}>
         <Reveal>

@@ -125,7 +125,8 @@ function OrbitingBody({
     const body = bodyRef.current;
     if (!body) return;
     let frame = 0;
-    const started = performance.now();
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let started = performance.now();
     const animate = (now: number) => {
       // Viewed from above the orbital plane, every category travels prograde.
       const angle = ((startAngle - ((now - started) / 1000) * (360 / duration)) * Math.PI) / 180;
@@ -134,11 +135,19 @@ function OrbitingBody({
       const depth = (1 + Math.cos(angle)) / 2;
       body.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${0.76 + depth * 0.4})`;
       body.style.zIndex = String(y > 0 ? frontLayer : backLayer);
-      frame = requestAnimationFrame(animate);
+      if (!preference.matches) frame = requestAnimationFrame(animate);
     };
-
-    frame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
+    const restart = () => {
+      cancelAnimationFrame(frame);
+      started = performance.now();
+      animate(started);
+    };
+    restart();
+    preference.addEventListener("change", restart);
+    return () => {
+      preference.removeEventListener("change", restart);
+      cancelAnimationFrame(frame);
+    };
   }, [radius, tilt, duration, startAngle, frontLayer, backLayer]);
 
   return (
@@ -172,7 +181,7 @@ function OrbitRing({ radius, tilt, opacity = 0.72 }: { radius: number; tilt: num
 
 function moonConfig(planetSlug: string, index: number, total: number) {
   const anglePresets: Record<string, number[]> = {
-    "research-internships": [72, 252],
+    "research-internships": [72, 192, 312],
     "math-modeling": [20, 140, 260, 75, 195, 315, 120, 300],
     "coding-trading": [64, 238],
     engineering: [48, 168, 288],
@@ -421,43 +430,6 @@ function SolarSystemView({
   );
 }
 
-function CategoryCard({
-  planet,
-  selected,
-  onSelect,
-}: {
-  planet: Planet;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  const count = planet.projectSlugs.length;
-
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      className={`group w-full border border-white/10 p-[1px] text-left transition duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-        selected ? "border-blue/50" : "hover:border-blue/35"
-      }`}
-    >
-      <div className="bg-surface-navy p-5 sm:p-6">
-        <h3
-          className="font-display text-lg font-semibold tracking-tight transition-colors"
-          style={{ color: selected ? undefined : planet.color }}
-        >
-          <span className={selected ? "text-blue" : undefined}>{planet.name}</span>
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-text-muted">
-          {planet.description}
-        </p>
-        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-silver">
-          {count} experience{count === 1 ? "" : "s"}
-        </p>
-      </div>
-    </button>
-  );
-}
-
 function ExperienceIndex({
   focusedSlug,
   onFocusPlanet,
@@ -470,28 +442,27 @@ function ExperienceIndex({
     : null;
   const focusedProjects = focusedPlanet
     ? projectsForPlanet(focusedPlanet)
-    : [];
+    : planets.flatMap(projectsForPlanet);
 
   return (
-    <section className="mt-10">
+    <section id="experience-index" className="mt-10 scroll-mt-24">
       <h2 className="font-display text-2xl font-semibold text-text-primary">
         Experience index
       </h2>
       <p className="mt-2 text-sm text-text-muted">
         {focusedPlanet
           ? `Browsing ${focusedPlanet.name} — pick another category or open an experience below.`
-          : "Choose a category to explore experiences in that cluster."}
+          : "Open any project or filter by category."}
       </p>
 
       <div
         className="mt-5 flex flex-wrap gap-2"
-        role="tablist"
+        role="group"
         aria-label="Experience categories"
       >
         <button
           type="button"
-          role="tab"
-          aria-selected={!focusedSlug}
+          aria-pressed={!focusedSlug}
           onClick={() => onFocusPlanet(null)}
           className={`rounded-none border px-4 py-2 text-sm font-medium transition-colors ${
             !focusedSlug
@@ -499,14 +470,13 @@ function ExperienceIndex({
               : "border-white/15 bg-surface-navy text-text-muted hover:text-blue"
           }`}
         >
-          All categories
+          All projects
         </button>
         {planets.map((planet) => (
           <button
             key={planet.slug}
             type="button"
-            role="tab"
-            aria-selected={focusedSlug === planet.slug}
+            aria-pressed={focusedSlug === planet.slug}
             onClick={() => onFocusPlanet(planet.slug)}
             className={`rounded-none border px-4 py-2 text-sm font-medium transition-colors ${
               focusedSlug === planet.slug
@@ -524,25 +494,10 @@ function ExperienceIndex({
         ))}
       </div>
 
-      <div className="mt-6">
-        {!focusedPlanet ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {planets.map((planet) => (
-              <CategoryCard
-                key={planet.slug}
-                planet={planet}
-                selected={false}
-                onSelect={() => onFocusPlanet(planet.slug)}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="grid gap-5 sm:grid-cols-2">
-            {focusedProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        )}
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        {focusedProjects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
       </div>
     </section>
   );

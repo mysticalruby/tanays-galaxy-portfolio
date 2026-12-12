@@ -3,7 +3,7 @@ import { HomeStory } from "@/components/home/HomeStory";
 
 export const metadata: Metadata = {
   description:
-    "Tanay Mangal: computational physics research at WPI, math modeling, FRC Team 190, the Tech Awareness Association, chess, taekwondo and cooking.",
+    "Tanay Mangal, Mass Academy at WPI Class of 2027. Explore my robotics designs, finite element research and mathematical models.",
 };
 
 export default function HomePage() {

@@ -1,184 +1,67 @@
 {
   "galleriesSection": {
-    "title": "Things I do outside of school",
-    "intro": "I love to cook and I like to just explore functions on desmos.",
+    "title": "A few things I make for fun",
+    "intro": "Sometimes I bake for my math team. Other times I try to draw a butterfly with a single equation.",
     "galleries": [
       {
         "id": "cooking",
         "title": "Food & Cooking",
-        "description": "I like to cook, takes my mind of the endless tasks that never seem to stop.",
+        "description": "Cooking is how I take a break from schoolwork.",
         "relatedHref": null,
         "relatedLabel": null,
         "items": [
+          {
+            "id": "cooking-hi-mom-cake",
+            "caption": "I spelled out HiMCM in almonds on a chocolate cake for my team.",
+            "imageSrc": "/images/food/IMG_0618.jpg"
+          },
           {
             "id": "cooking-basbousa-tray",
             "caption": "Syrup-soaked gulab jamun cake with pistachios, almonds, and rose petals.",
             "imageSrc": "/images/food/IMG_0406.jpg"
           },
           {
-            "id": "cooking-basbousa-pan",
-            "caption": "Syrup-soaked gulab jamun but cut into squares with a pistachio, almond, and rose petal garnish.",
-            "imageSrc": "/images/food/IMG_0408.jpg"
-          },
-          {
-            "id": "cooking-hi-mom-cake",
-            "caption": "Chocolate cake with almonds spelling HIMCM, meant to motivate my HiMCM team.",
-            "imageSrc": "/images/food/IMG_0618.jpg"
-          },
-          {
-            "id": "cooking-nutella-pancake",
-            "caption": "A pancake stuffed with Nutella.",
-            "imageSrc": "/images/food/IMG_0865.jpg"
-          },
-          {
-            "id": "cooking-sweet-potato-bake",
-            "caption": "Cheesy sweet potato bake, made too much.",
-            "imageSrc": "/images/food/IMG_1049.jpg"
-          },
-          {
-            "id": "cooking-ice-cream-sundae",
-            "caption": "Vanilla ice cream sundae with chocolate and strawberry drizzle.",
-            "imageSrc": "/images/food/IMG_3031.jpg"
-          },
-          {
             "id": "cooking-nut-cookies",
-            "caption": "Thick homemade cookies studded with nuts, was one of the first things I baked.",
+            "caption": "One of my first baking projects was a batch of cookies packed with nuts.",
             "imageSrc": "/images/food/IMG_3072.jpg"
           },
           {
             "id": "cooking-creamy-rotini",
             "caption": "Creamy tomato rotini.",
             "imageSrc": "/images/food/IMG_3094.jpg"
-          },
-          {
-            "id": "cooking-veggie-egg-scramble",
-            "caption": "Vegetable egg scramble with peppers and onion. I actually messed up the steps because I was juggling other things and I salvaged it into this",
-            "imageSrc": "/images/food/IMG_3315.jpg"
           }
         ]
       },
       {
         "id": "desmos",
         "title": "Desmos Graphs",
-        "description": "These are just graphs from when I was messing around, it is just a good way to fill time.",
+        "description": "I use Desmos to see how much I can draw with a single function.",
         "relatedHref": null,
         "relatedLabel": null,
         "items": [
           {
             "id": "desmos-1",
-            "caption": "A butteryfly, I tried to make it into one function but I coudl not figure that out.",
+            "caption": "I tried to draw this butterfly with one function. I still need more than one.",
             "embedUrl": "https://www.desmos.com/calculator/6212d8199e?embed",
             "embedTitle": "Desmos graph 1"
           },
           {
-            "id": "desmos-2",
-            "caption": "There is a lot like these that are just random cool things, this looked like a spider web kind of.",
-            "embedUrl": "https://www.desmos.com/calculator/d9080e2e48?embed",
-            "embedTitle": "Desmos graph 2"
-          },
-          {
             "id": "desmos-3",
-            "caption": "This looks like a 3d landscape at that zoom in level, it breaks when you xoom in or out",
+            "caption": "At this zoom level, the graph looks like a 3D landscape. Change the scale and the illusion disappears.",
             "embedUrl": "https://www.desmos.com/calculator/bf8ce2e201?embed",
             "embedTitle": "Desmos graph 3"
           },
           {
-            "id": "desmos-4",
-            "caption": "This is a period table of elements I tried to replicate, I got decently far",
-            "embedUrl": "https://www.desmos.com/calculator/2cb10798d0?embed",
-            "embedTitle": "Desmos graph 4"
-          },
-          {
             "id": "desmos-5",
-            "caption": "Normally, you would have to have multiple functions to do this, this is only one fucntion and this level of curve sticthing was really cool",
+            "caption": "I used a single function to create a curve stitching pattern.",
             "embedUrl": "https://www.desmos.com/calculator/32fe9514e6?embed",
             "embedTitle": "Desmos graph 5"
           },
           {
-            "id": "desmos-6",
-            "caption": "I dubbed this a QR code generator, it does not really work but I found it cool that a function could do this",
-            "embedUrl": "https://www.desmos.com/calculator/5904fb5196?embed",
-            "embedTitle": "Desmos graph 6"
-          },
-          {
-            "id": "desmos-7",
-            "caption": "A cool random graph",
-            "embedUrl": "https://www.desmos.com/calculator/04d24bd12b?embed",
-            "embedTitle": "Desmos graph 7"
-          },
-          {
-            "id": "desmos-8",
-            "caption": "This is like a trignometric function took to its extreme all only in one function",
-            "embedUrl": "https://www.desmos.com/calculator/7nr2ygxl3j?embed",
-            "embedTitle": "Desmos graph 8"
-          },
-          {
             "id": "desmos-9",
-            "caption": "It is like you take the sin of sin itself but better, you have to see",
+            "caption": "An experiment with nested sine functions.",
             "embedUrl": "https://www.desmos.com/calculator/zx7ejutjft?embed",
             "embedTitle": "Desmos graph 9"
-          },
-          {
-            "id": "desmos-10",
-            "caption": "This is like the minecraft enchanment table lanaguge but in sin and cosine",
-            "embedUrl": "https://www.desmos.com/calculator/djjydjv8my?embed",
-            "embedTitle": "Desmos graph 10"
-          },
-          {
-            "id": "desmos-11",
-            "caption": "Something cool and random",
-            "embedUrl": "https://www.desmos.com/calculator/o6kihswewg?embed",
-            "embedTitle": "Desmos graph 11"
-          },
-          {
-            "id": "desmos-12",
-            "caption": "Like a wave but cooler",
-            "embedUrl": "https://www.desmos.com/calculator/hwy8yekqdy?embed",
-            "embedTitle": "Desmos graph 12"
-          },
-          {
-            "id": "desmos-13",
-            "caption": "Something random and cool",
-            "embedUrl": "https://www.desmos.com/calculator/nlhllz2ihl?embed",
-            "embedTitle": "Desmos graph 13"
-          }
-        ]
-      },
-      {
-        "id": "math-whiteboards",
-        "title": "Math for fun",
-        "description": "Number theory I end up working through on whiteboards and scratch paper.",
-        "relatedHref": null,
-        "relatedLabel": null,
-        "items": [
-          {
-            "id": "math-totient",
-            "caption": "Working out φ(105) by multiplying 105 by (1 − 1/p) for each prime factor, which knocks out every number that shares a factor with 105 and leaves 48.",
-            "imageSrc": "/images/about/totient-105-whiteboard.webp"
-          },
-          {
-            "id": "math-factorial-square",
-            "caption": "Scratch work on when n! + 1 is a perfect square, so n! = m² − 1 = (m+1)(m−1). The only known answers are n = 4, 5 and 7.",
-            "imageSrc": "/images/about/factorial-square-scratch-work.webp"
-          }
-        ]
-      },
-      {
-        "id": "builds-for-fun",
-        "title": "Builds for fun",
-        "description": "Small things I make when I want to see if they will work.",
-        "relatedHref": null,
-        "relatedLabel": null,
-        "items": [
-          {
-            "id": "fun-bridge",
-            "caption": "A popsicle-stick bridge I built for fun, which held up better than the pile of leftover sticks next to it would suggest.",
-            "imageSrc": "/images/about/popsicle-stick-bridge.webp"
-          },
-          {
-            "id": "fun-arduino",
-            "caption": "An Arduino Mega wired to a breadboard with LEDs and push buttons.",
-            "imageSrc": "/images/about/arduino-breadboard.webp"
           }
         ]
       }

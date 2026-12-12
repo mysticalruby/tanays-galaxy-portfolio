@@ -29,7 +29,7 @@
       "href": "/awards"
     },
     {
-      "label": "Exploring",
+      "label": "Notebook",
       "href": "/exploring"
     },
     {
@@ -40,7 +40,7 @@
   "rocketModules": [
     {
       "label": "About Me",
-      "href": "/about"
+      "href": "/#about"
     },
     {
       "label": "Experience",
@@ -55,7 +55,7 @@
       "href": "/awards"
     },
     {
-      "label": "Currently Exploring",
+      "label": "Notebook",
       "href": "/exploring"
     },
     {

@@ -1,0 +1,29 @@
+name: Render HiMCM walkthrough
+on:
+  push:
+    branches: [review/portfolio-content-dec12]
+    paths: ['animations/himcm.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config fonts-dejavu-core
+          python -m pip install manim==0.19.0
+          python -m manim -qm --fps 30 animations/himcm.py BuildingSweep
+      - uses: actions/upload-artifact@v4
+        with:
+          name: himcm-walkthrough
+          path: media/videos/himcm/*/BuildingSweep.mp4
+          if-no-files-found: error

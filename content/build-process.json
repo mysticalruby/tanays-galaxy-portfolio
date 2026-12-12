@@ -27,16 +27,16 @@
   "projectWalkthroughs": [
     {
       "slug": "fem-quantum-harmonic-oscillator",
-      "title": "FEM Quantum Harmonic Oscillator",
+      "title": "WPI · Quantum harmonic oscillator exercise",
       "href": "/experience/fem-quantum-harmonic-oscillator",
       "category": "Math Modeling",
       "categorySlug": "math-modeling",
       "cells": [
         "How accurately can finite element methods reproduce a quantum system with known analytical energy levels?",
-        "Reviewed the quantum harmonic oscillator, FEM theory, and linear vs. Hermite element tradeoffs.",
+        "I used the oscillator as a preliminary exercise because it has an exact solution.",
         "Implemented spatial discretization, generalized eigenvalue formulation, and both linear and cubic Hermite assemblies.",
         "Compared computed eigenvalues and wavefunctions against known analytical results across mesh sizes.",
-        "Adopted higher-order Hermite elements where fewer DOFs achieved substantially better accuracy."
+        "The cubic Hermite run had a smaller error at the sixth energy level. I documented the quintic case separately."
       ]
     },
     {
@@ -55,16 +55,16 @@
     },
     {
       "slug": "hiemcm-evacuation-sweep",
-      "title": "HiMCM Evacuation Sweep Optimization",
+      "title": "HiMCM 2025 · Modeling a building search",
       "href": "/experience/hiemcm-evacuation-sweep",
       "category": "Math Modeling",
       "categorySlug": "math-modeling",
       "cells": [
-        "What order should firefighters search rooms in, where should they enter, and how many firefighters are actually useful when the building is changing around them?",
-        "We started with the six-room office from the problem and looked into graph routing, how hazards change travel time, and what information firefighters would realistically have during a sweep.",
-        "We built three versions, first a static weighted graph, then one with changing fire and smoke costs, and finally one that could deal with uncertain information and reassign firefighters while the sweep was happening.",
-        "We tested the models on the original layout, a two-floor building, and a 24-room building spread across three floors, while requiring every room to be checked twice.",
-        "The later models avoided more dangerous routes and helped us find where extra firefighters stopped making much of a difference, but we also wrote about the limits of using simulated hazards instead of data from real fires."
+        "How can two firefighters check every room twice as conditions change?",
+        "I brainstormed on whiteboards, separating hallway travel time from the time needed to search each room.",
+        "I built the model and wrote the Python code in three stages, starting with fixed routes, adding changing hazards and then allowing reassignment.",
+        "I tested three layouts and varied the weight given to hazards when comparing routes.",
+        "I wrote the competition paper explaining the simulation results and the limits of using synthetic hazards."
       ]
     },
     {
@@ -97,16 +97,16 @@
     },
     {
       "slug": "etosha-wildlife-optimization",
-      "title": "Etosha Wildlife Protection Model",
+      "title": "Wildlife protection in Etosha National Park",
       "href": "/experience/etosha-wildlife-optimization",
       "category": "Math Modeling",
       "categorySlug": "math-modeling",
       "cells": [
-        "Where should limited ranger, drone, camera, and sensor resources go to reduce poaching, wildfire, and habitat pressure?",
-        "Mapped Etosha ecology, five guilds, seasonal vulnerability, and operational capacity constraints.",
-        "Built a 940-cell spatial grid with wet/dry seasonality and optimization for patrols, drones, cameras, and acoustic sensors.",
-        "Ran scenario forecasts and sensitivity analyses on protection capacity and risk assumptions.",
-        "Produced reproducible risk maps and operational placement recommendations under funding limits."
+        "Where could a limited number of rangers, sensors and drones make the biggest difference as conditions changed across the park?",
+        "I compared seasonal threats across 940 cells and five groups of species.",
+        "I wrote two Python models to rank conservation priorities and allocate limited resources.",
+        "I compared the effects of staffing shortages and equipment outages.",
+        "Every scenario fell short of the 0.70 protection target. I documented the results in our IMMC submission."
       ]
     },
     {
@@ -138,17 +138,17 @@
       ]
     },
     {
-      "slug": "articulate",
-      "title": "ARTICULATE",
-      "href": "/experience/articulate",
+      "slug": "claravox",
+      "title": "ClaraVox",
+      "href": "/experience/claravox",
       "category": "Coding & Trading",
       "categorySlug": "coding-trading",
       "cells": [
-        "How can speech technology support clearer communication for people with atypical speech, without changing what they mean to say?",
-        "Studied Whisper, Flan-T5, accessibility requirements, and UX needs for users, caregivers, and speech-language pathologists.",
-        "Built a browser app with speech recognition, grammar repair, TTS playback, waveform feedback, and API fallbacks.",
-        "Evaluated transcription quality, latency, and meaning preservation in real-time communication workflows.",
-        "Refined model loading, failure handling, and interface design with accessibility as a core constraint, not an add-on."
+        "How could we make atypical speech easier to understand while keeping the speaker in control of what the app says aloud?",
+        "Our first grammar model sometimes answered questions. We needed a way to detect when a correction changed the meaning.",
+        "I connected recording, transcription, grammar correction and speech playback in the browser.",
+        "On 1,500 clips from 19 speakers outside the training set, word error rate fell from 46.2% for ARTICULATE to 17.4% for ClaraVox v3.",
+        "We added checks for changes in meaning and let speakers review uncertain words before playback."
       ]
     },
     {
@@ -172,25 +172,25 @@
       "category": "Engineering",
       "categorySlug": "engineering",
       "cells": [
-        "Most devices only react once a fall has started, could we detect the problem early enough to do something before the person fell?",
-        "We looked into different ways of affecting balance and I found galvanic vestibular stimulation, then we researched how GVS, IMUs, and the vestibular system worked.",
-        "We built the prototype with three IMUs, an ESP32, electrodes, a custom PCB that I designed in EasyEDA, and a 3D-printed glasses frame.",
-        "We ran 50 controlled trials and checked both whether the system recognized a balance event and whether the participant detected the stimulation.",
-        "We kept changing the electronics, PCB, frame, and testing process until the system reached 88% classification accuracy, with detectable stimulation in every active trial."
+        "Could we distinguish fall-like motion from everyday movement and make a feedback system small enough to wear on a glasses frame?",
+        "I proposed GVS as a feedback mechanism. We compared flex sensors with one- and three-IMU designs.",
+        "I worked with Chris Xu on the schematic and PCB, and designed the side mounts for the IMUs.",
+        "We ran 50 motion classification trials and a separate 35-trial feedback study.",
+        "The classifier got 44 of 50 trials right. The tester reported a sensation in 25 of 25 active trials and 3 of 10 trials with the circuit off. We did not measure fall prevention."
       ]
     },
     {
-      "slug": "flo-wrist",
-      "title": "Flo-Wrist",
-      "href": "/experience/flo-wrist",
+      "slug": "ventrilo-wrist",
+      "title": "Ventrilo-wrist",
+      "href": "/experience/ventrilo-wrist",
       "category": "Engineering",
       "categorySlug": "engineering",
       "cells": [
-        "How can a low-cost wearable help users adopt healthier wrist posture before cumulative strain becomes injury?",
-        "Defined risky wrist orientations, ergonomic criteria, and validation positions (30°, 45°, 60°).",
-        "Built brace prototype with IMUs, sensor fusion, tactile/visual alerts, and exercise prompts.",
-        "Collected validation data against physical measurements and ergonomic test criteria.",
-        "Tightened calibration, feedback thresholds, and reporting from fit between model and measured wrist angles."
+        "How could I measure wrist motion while letting the rest of the arm move freely?",
+        "I separated movement of the whole arm from movement at the wrist by comparing two sensor orientations.",
+        "I built a brace with hand and forearm sensors, vibration feedback and servo cues.",
+        "I compared sensor readings with video. In the February Fair results, typing was 7.6% slower with the brace, with no statistically significant change in accuracy.",
+        "I considered how the feedback affected typing as well as how closely the sensors tracked wrist motion."
       ]
     },
     {
@@ -200,11 +200,11 @@
       "category": "Engineering",
       "categorySlug": "engineering",
       "cells": [
-        "How can a competition team iterate subsystem designs quickly while supporting broader FIRST community outreach?",
-        "Reviewed mechanism requirements, Onshape CAD workflows, and FLL mentorship needs.",
-        "Prototyped and CAD-designed robot subsystems; built FLL kits and practice mats; contributed to Impact and social media teams.",
-        "Gathered teammate feedback through fabrication cycles and competition-season testing.",
-        "Revised designs and outreach materials from real build feedback and community events."
+        "How should the climber hook move and support the robot?",
+        "Compare hook and linkage sketches with the team and review the loads on the claw.",
+        "Prototype the V1 over-center climber, then design separate Level 1 and Level 3 climbers for V2.",
+        "Compare hook movement and consistency, then check the weight of the complete robot.",
+        "Remove both V2 climbers to meet the weight limit. Design the drive base and bumpers for V2 and V3 and help manufacture parts."
       ]
     },
     {
@@ -218,7 +218,7 @@
         "Reviewed mechanism requirements, Onshape workflows, and knee mill, CNC, and lathe capabilities.",
         "Designed and documented CAD assemblies; prototyped and machined competition components.",
         "Assembled, tested mechanisms, and gathered feedback from iteration cycles.",
-        "Revised designs based on fabrication limits, testing results, and team input, FIRST Leadership Award recipient."
+        "Revised designs based on fabrication limits, testing results, and team input."
       ]
     }
   ]

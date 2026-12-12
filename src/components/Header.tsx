@@ -18,13 +18,21 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const closeMobileMenu = () => setMenuOpen(false);
-  const openSearch = () => window.dispatchEvent(new Event("open-search"));
+  const openSearch = () => {
+    closeMobileMenu();
+    window.dispatchEvent(new Event("open-search"));
+  };
   const current = site.nav.find((n) => isActive(pathname, n.href))?.href ?? null;
   const highlight = hovered ?? current;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-bg-deep/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header onKeyDown={(event) => {
+      if (event.key === "Escape" && menuOpen) {
+        closeMobileMenu();
+        document.getElementById("mobile-menu-button")?.focus();
+      }
+    }} className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-bg-deep/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-1 sm:gap-4 px-3 py-3 sm:px-6">
         <Link
           href="/"
           onClick={closeMobileMenu}
@@ -32,8 +40,8 @@ export function Header() {
         >
           {site.name}
         </Link>
-        <nav aria-label="Main navigation" className="flex items-center gap-2">
-          <ul className="hidden items-center md:flex" onMouseLeave={() => setHovered(null)}>
+        <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-2">
+          <ul className="hidden items-center lg:flex" onMouseLeave={() => setHovered(null)}>
             {site.nav.map((item) => {
               const active = item.href === current;
               return (
@@ -79,9 +87,10 @@ export function Header() {
             <kbd className="hidden font-mono text-[11px] sm:inline">Ctrl K</kbd>
           </button>
           <ThemeToggle />
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
               type="button"
+              id="mobile-menu-button"
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setMenuOpen((open) => !open)}
@@ -90,11 +99,12 @@ export function Header() {
               Menu
             </button>
             {menuOpen && (
-              <ul id="mobile-navigation" className="absolute inset-x-0 top-full z-50 border-b border-white/10 bg-bg-deep px-4 py-2 sm:px-6">
+              <ul id="mobile-navigation" data-lenis-prevent className="max-h-[calc(100dvh-5rem)] overflow-y-auto absolute inset-x-0 top-full z-50 border-b border-white/10 bg-bg-deep px-4 py-2 sm:px-6">
                 {site.nav.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      aria-current={item.href === current ? "page" : undefined}
                       onClick={closeMobileMenu}
                       className="block px-3 py-3 font-ui text-xs text-text-muted transition-colors hover:text-gold"
                     >

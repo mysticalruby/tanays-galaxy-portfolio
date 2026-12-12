@@ -10,10 +10,11 @@ type Topic = (typeof exploring.topics)[number];
 
 /** Notebook sections, in order. Topics not listed here go in "Other". */
 const SECTIONS: { name: string; ids: string[] }[] = [
-  { name: "Simulation", ids: ["computational-physics", "fem", "multiphysics", "openrocket"] },
-  { name: "Hardware", ids: ["cad", "circuit-design", "arduino"] },
-  { name: "Software and data", ids: ["matlab", "data-viz", "gis", "latex"] },
-  { name: "Kitchen", ids: ["cooking"] },
+  { name: "In progress", ids: ["edf"] },
+  { name: "Video projects", ids: ["breakthrough", "scudem"] },
+  { name: "Modeling notes", ids: ["himcm-graph-diffusion","penny-phase-out-model","etosha-rhino-patrol-routing","m3c-sports-gambling","imc-prosperity-trading"] },
+  { name: "Simulation exercises", ids: ["openrocket", "fem", "multiphysics"] },
+  { name: "In the kitchen", ids: ["cooking"] },
 ];
 
 export function ExploringNotebook() {
@@ -24,24 +25,51 @@ export function ExploringNotebook() {
   if (leftover.length) groups.push({ name: "Other", topics: leftover });
 
   let n = 0;
-  const numbered = groups.map((g) => ({ ...g, topics: g.topics.map((t) => ({ topic: t, num: ++n })) }));
+  const numbered = groups.filter((group) => group.topics.length > 0).map((g) => ({ ...g, topics: g.topics.map((t) => ({ topic: t, num: ++n })) }));
   const [active, setActive] = useState<string>(numbered[0]?.topics[0]?.topic.id ?? "");
 
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-entry]"));
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-      },
-      { rootMargin: "-35% 0px -55% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const marker = Math.max(100, window.innerHeight * 0.35);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd ? els[els.length - 1] :
+        els.filter((el) => el.getBoundingClientRect().top <= marker).pop() ?? els[0];
+      if (current) setActive(current.id);
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    queue();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
   }, []);
 
   return (
     <div className={styles.wrap}>
-      <nav className={styles.toc} aria-label="Notebook contents">
+      <label className={styles.mobileContents}>
+        Jump to an entry
+        <select value="" onChange={(event) => {
+          if (event.target.value) window.location.hash = event.target.value;
+        }}>
+          <option value="" disabled>Choose a topic</option>
+          {numbered.map((group) => (
+            <optgroup key={group.name} label={group.name}>
+              {group.topics.map(({ topic, num }) => (
+                <option key={topic.id} value={topic.id}>{num}. {topic.label}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      <nav data-lenis-prevent className={styles.toc} aria-label="Notebook contents">
         <p className={styles.tocTitle}>Contents</p>
         {numbered.map((g) => (
           <div key={g.name} className={styles.tocGroup}>
@@ -69,7 +97,7 @@ export function ExploringNotebook() {
                 key={topic.id}
                 id={topic.id}
                 data-entry
-                className={styles.entry}
+                className={styles.entry} style={{ scrollMarginTop: "6rem" }}
                 initial={reduce ? false : { opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -77,7 +105,7 @@ export function ExploringNotebook() {
               >
                 <header className={styles.entryHead}>
                   <span className={styles.entryNum}>Entry {String(num).padStart(2, "0")}</span>
-                  <span className={styles.entrySection}>{g.name}</span>
+                  <span className={styles.entrySection}>{topic.nextSteps ? "Ongoing" : "Completed"}</span>
                 </header>
                 <h3 className={styles.entryTitle}>
                   {topic.label}
@@ -93,28 +121,23 @@ export function ExploringNotebook() {
 
                 <div className={styles.cols}>
                   <div>
-                    <h4>Why I&apos;m looking at it</h4>
+                    <h4>The question</h4>
                     <p>{topic.overview}</p>
                   </div>
                   <div>
-                    <h4>Where I am</h4>
+                    <h4>{topic.nextSteps ? "What I’m exploring" : "What I learned"}</h4>
                     <p>{topic.learning}</p>
                   </div>
                 </div>
 
-                <ul className={styles.checklist} aria-label="Progress">
-                  <li className={styles.done}>
-                    <span className={styles.box} aria-hidden>✓</span>
-                    <span>First few tutorials</span>
-                  </li>
-                  <li>
-                    <span className={styles.box} aria-hidden />
-                    <span>
-                      <span className={styles.nextLabel}>Next</span>
-                      {topic.nextSteps}
-                    </span>
-                  </li>
-                </ul>
+                {topic.href && (
+                  <a href={topic.href} className="mt-5 inline-block text-blue underline underline-offset-4">
+                    {topic.linkLabel} →
+                  </a>
+                )}
+                {topic.nextSteps && (
+                  <p className="mt-4"><span className={styles.nextLabel}>Next</span> {topic.nextSteps}</p>
+                )}
               </motion.article>
             ))}
           </section>

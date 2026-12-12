@@ -1,5 +1,5 @@
 {
-  "note": "Which award sits on which square. Better awards go on more valuable pieces. Empty squares are open spots for future awards.",
+  "note": "Only marked pieces carry awards. The game always starts with all 32 pieces.",
   "white": {
     "label": "Math, research and STEM",
     "a1": "aime-qualifier",
@@ -7,7 +7,7 @@
     "c1": "mtfc-cra-finalist",
     "d1": "himcm-meritorious",
     "e1": "mtfc-finalist",
-    "f1": "nsri-best-environmental",
+    "f1": "claravox-app-challenge",
     "g1": "first-leadership",
     "h1": "m3c-top-20",
     "a2": "imc-prosperity-top-25",
@@ -20,8 +20,7 @@
     "h2": "jhu-cty-grand"
   },
   "black": {
-    "label": "Chess, taekwondo and community",
-    "a8": "usmo-podium-7x",
+    "label": "Chess, taekwondo and community challenges",
     "b8": "chess-uscf-td",
     "c8": "chess-ne-scholastic-1st",
     "d8": "hanmadang-individual-bronze",
@@ -29,13 +28,9 @@
     "f8": "taekwondo-2nd-dan",
     "g8": "chess-mass-state-2nd",
     "h8": "nyt-ai-top-20",
-    "a7": "usmo-podium-7x",
-    "b7": "pvsa-gold-3x",
+    "a7": "nsri-best-environmental",
     "c7": "wocomal-4th-freshman",
     "d7": "chess-nathanael-green-1st",
-    "e7": "mams-tournament",
-    "f7": "pvsa-gold-3x",
-    "g7": "chess-mass-state-2nd",
-    "h7": "pvsa-gold-3x"
+    "g7": "chess-mass-state-2nd"
   }
 }

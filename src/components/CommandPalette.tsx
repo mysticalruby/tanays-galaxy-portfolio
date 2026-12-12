@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import { AnimatePresence, motion } from "motion/react";
-import { awards, exploring, projects, site, skillCategories } from "@/lib/content";
+import { awards, exploring, planets, projects, site, skillCategories } from "@/lib/content";
 
 type Item = { id: string; label: string; hint: string; href: string; keywords: string };
 
@@ -15,9 +15,10 @@ export function CommandPalette() {
 
   const groups = useMemo(() => {
     const pages: Item[] = site.nav.map((n) => ({ id: "page-" + n.href, label: n.label, hint: "Page", href: n.href, keywords: "" }));
-    pages.push({ id: "page-resume", label: "Résumé", hint: "Page", href: "/resume", keywords: "resume cv pdf" });
+    pages.push({ id: "page-resume", label: "Résumé", hint: "Page", href: "/contact#resume", keywords: "resume cv pdf" });
     pages.push({ id: "page-academics", label: "Academics site (school coursework)", hint: "users.wpi.edu", href: site.academicsUrl, keywords: "school mams classes assignments coursework" });
-    const work: Item[] = projects.map((p) => ({
+    const listed = new Set(planets.flatMap((planet) => planet.projectSlugs));
+    const work: Item[] = projects.filter((project) => listed.has(project.slug)).map((p) => ({
       id: "exp-" + p.slug,
       label: p.title,
       hint: p.cluster,
@@ -34,13 +35,13 @@ export function CommandPalette() {
     const skills: Item[] = skillCategories.flatMap((c) =>
       c.skills.map((s) => ({ id: "skill-" + s.id, label: s.name, hint: c.name, href: "/skills", keywords: c.name }))
     );
-    const topics: Item[] = exploring.topics.map((t) => ({ id: "explore-" + t.id, label: t.label, hint: "Exploring", href: "/exploring", keywords: t.overview }));
+    const topics: Item[] = exploring.topics.map((t) => ({ id: "explore-" + t.id, label: t.label, hint: "Notebook", href: `/exploring#${t.id}`, keywords: t.overview }));
     return [
       { heading: "Pages", items: pages },
       { heading: "Experience", items: work },
       { heading: "Awards", items: honors },
       { heading: "Skills", items: skills },
-      { heading: "Exploring", items: topics },
+      { heading: "Notebook", items: topics },
     ];
   }, []);
 

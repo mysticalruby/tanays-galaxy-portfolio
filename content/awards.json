@@ -1,5 +1,5 @@
 {
-  "intro": "These milestones reflect the environments where I have tested ideas, practiced discipline, and learned to work through challenging problems.",
+  "intro": "Competition results and honors in modeling, engineering, leadership and athletics.",
   "constellations": [
     "Mathematical Modeling & Academic Challenge",
     "Engineering & Robotics",
@@ -13,6 +13,7 @@
     "Discipline & Personal Achievement": "#A9B4CF"
   },
   "featuredAwardIds": [
+    "claravox-app-challenge",
     "hanmadang-team-silver",
     "himcm-meritorious",
     "mtfc-finalist",
@@ -21,6 +22,18 @@
     "m3c-top-20"
   ],
   "awards": [
+    {
+      "id": "claravox-app-challenge",
+      "name": "Second place in the Congressional App Challenge",
+      "organization": "Congressional App Challenge",
+      "description": "My team built ClaraVox, a web app that transcribes atypical speech and can read it aloud.",
+      "constellation": "Engineering & Robotics",
+      "verified": false,
+      "rarity": 0.8,
+      "technical": 0.9,
+      "starColor": "#F4F6FB",
+      "starSize": 6
+    },
     {
       "id": "purple-comet-1st",
       "name": "1st Place: Massachusetts High School Small Team",
@@ -88,10 +101,10 @@
     },
     {
       "id": "first-leadership",
-      "name": "FIRST Leadership Award (Semi-Finalist): FRC",
+      "name": "FIRST Leadership Award semifinalist",
       "organization": "FIRST",
       "year": "Feb 2026",
-      "description": "Received the FIRST Leadership Award, one of two students picked from 54 on the team, which also made me a semi-finalist. Recognized for mechanical design, community outreach and building the team's social media.",
+      "description": "I was a FIRST Leadership Award semifinalist for FRC Team 190.",
       "constellation": "Engineering & Robotics",
       "verified": true,
       "rarity": 0.88,
@@ -153,10 +166,10 @@
     },
     {
       "id": "hanmadang-team-silver",
-      "name": "2nd Place: Kukkiwon World Taekwondo Hanmadang (Elite Team)",
+      "name": "World Hanmadang · 2nd place in Elite Team Demonstration",
       "organization": "Kukkiwon",
       "year": "Jul 2025",
-      "description": "Silver medalist in TDE-0501 Team Demonstration at one of the world's premier traditional Taekwondo festivals.",
+      "description": "I led our demonstration team and built software to map formations and time our choreography.",
       "constellation": "Discipline & Personal Achievement",
       "verified": true,
       "rarity": 0.86,
@@ -166,10 +179,10 @@
     },
     {
       "id": "hanmadang-individual-bronze",
-      "name": "3rd Place: Kukkiwon World Taekwondo Hanmadang (Individual)",
+      "name": "World Hanmadang · 3rd place in individual board breaking",
       "organization": "Kukkiwon",
       "year": "Jul 2025",
-      "description": "Individual Creative Breaking, 15–17 M 2.dan, original routine with unique kicks.",
+      "description": "I competed in the individual creative breaking event in the 15–17 age group as a 2nd Dan black belt.",
       "constellation": "Discipline & Personal Achievement",
       "verified": true,
       "rarity": 0.78,
@@ -269,32 +282,6 @@
       "starSize": 4
     },
     {
-      "id": "pvsa-gold-3x",
-      "name": "3× President's Volunteer Service Award (Gold)",
-      "organization": "Youth Volunteer Corps",
-      "year": "2023–2025",
-      "description": "Three consecutive Gold Awards for 100+ service hours annually, community service and leadership.",
-      "constellation": "Leadership & Community",
-      "verified": true,
-      "rarity": 0.45,
-      "technical": 0.25,
-      "starColor": "#A9B4CF",
-      "starSize": 5
-    },
-    {
-      "id": "usmo-podium-7x",
-      "name": "7× Podium Finisher: U.S. Masters Open",
-      "organization": "U.S.M.O. Committee",
-      "year": "2022–2025",
-      "description": "Seven podium finishes in traditional forms and breaking (Grandmaster Jae H. Jeong & Master Hee Y. Kim).",
-      "constellation": "Discipline & Personal Achievement",
-      "verified": true,
-      "rarity": 0.7,
-      "technical": 0.32,
-      "starColor": "#A9B4CF",
-      "starSize": 5.5
-    },
-    {
       "id": "mathcon-national",
       "name": "National Qualifier: MathCON",
       "organization": "MathCON",
@@ -332,19 +319,6 @@
       "technical": 0.22,
       "starColor": "#A9B4CF",
       "starSize": 4.5
-    },
-    {
-      "id": "mams-tournament",
-      "name": "Student Organizer: MAMS Math Tournament",
-      "organization": "Massachusetts Academy of Math and Science",
-      "year": "2024",
-      "description": "Co-founded a competitive math tournament for middle and high school students; raised $1,000+ from AoPS, Jane Street, RSM, and The Actuarial Foundation.",
-      "constellation": "Leadership & Community",
-      "verified": true,
-      "rarity": 0.38,
-      "technical": 0.48,
-      "starColor": "#A9B4CF",
-      "starSize": 4
     },
     {
       "id": "chess-uscf-td",

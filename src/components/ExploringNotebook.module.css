@@ -158,8 +158,20 @@
 .done { color: var(--text-muted); }
 .done .box { background: var(--gold); border-color: var(--gold); color: #0b1020; }
 
+.mobileContents { display: none; }
+
 @media (max-width: 1000px) {
-  .wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .mobileContents { display: grid; gap: .5rem; min-width: 0; color: var(--gold); }
+  .mobileContents select {
+    min-width: 0;
+    width: 100%;
+    padding: .8rem;
+    font-size: 1rem;
+    background: var(--surface-navy);
+    color: var(--text-primary);
+    border: 1px solid var(--silver);
+  }
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .toc { display: none; }
   .notebook { padding: 2rem 1.25rem 2rem 2.5rem; }
   .notebook::before { left: 1.4rem; }

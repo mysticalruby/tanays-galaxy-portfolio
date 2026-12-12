@@ -1,11 +1,11 @@
 {
   "projects": [
     {
-      "slug": "articulate",
-      "title": "ARTICULATE: AI-Powered Speech Accessibility Platform",
-      "summary": "Browser-based communication tool that transcribes atypical speech, repairs grammar while preserving meaning, and supports text-to-speech playback.",
+      "slug": "claravox",
+      "title": "ClaraVox",
+      "summary": "A web app that transcribes atypical speech and reads the text aloud. Our team placed second in the Congressional App Challenge.",
       "status": "completed",
-      "cluster": "Coding & Trading",
+      "cluster": "Accessible software",
       "clusterSlug": "coding-trading",
       "tags": [
         "AI",
@@ -14,18 +14,16 @@
         "Flan-T5",
         "Web App"
       ],
-      "opening": "ARTICULATE helps people with atypical or unclear speech express themselves more confidently in real time. The platform records speech, transcribes it with a fine-tuned Whisper-based model, applies a Flan-T5 language model to repair grammar while preserving intended meaning, and provides clear text plus optional text-to-speech playback.",
-      "problem": "How can speech technology support clearer communication for people with dysarthria, Down syndrome, and other speech-related disabilities, without changing what they mean to say?",
-      "role": "Developed the accessible browser application, integrated speech recognition and language-repair pipelines, and designed human-centered UX for users, caregivers, teachers, and speech-language pathologists.",
+      "opening": "In one test, the input was, “Is the pharmacy open?” Our first grammar model replied, “Yes, the pharmacy is open.” It had turned a question into a claim the speaker never made.",
+      "problem": "How could we make atypical speech easier to understand while keeping the speaker in control of what the app says aloud?",
+      "role": "I built the browser interface and connected the speech recognition and grammar models to the recording and playback controls.",
       "methods": [
-        "Fine-tuned Whisper-based speech recognition",
-        "Flan-T5 grammar repair with meaning preservation",
-        "Text-to-speech playback pipeline",
-        "High-contrast mode, live waveform feedback, and simplified controls",
-        "Lazy model loading and fallback API handling"
+        "We started with ARTICULATE, our Apps for Good project. For ClaraVox, we fine-tuned Whisper on recordings from the Speech Accessibility Project.",
+        "We retrained Flan-T5 to correct grammar and added checks for changes such as swapped pronouns, missing words and answers to questions.",
+        "When ClaraVox is unsure about a word, it underlines it. The speaker can tap to choose an alternative before playback."
       ],
-      "results": "Delivered an end-to-end accessible communication workflow in the browser, designed for real-time use by people with speech disabilities and the professionals who support them.",
-      "learned": "Accessibility shaped model choice, latency, feedback design and failure handling from the start, so it could not be added on at the end.",
+      "results": "On the same 1,500 recordings from 19 speakers excluded from training, the original Whisper Small model had a word error rate of 43.3%. Our first prototype scored 46.2%, and ClaraVox v3 brought that down to 17.4%. These figures measure transcription before grammar correction. Our team placed second in the Congressional App Challenge.",
+      "learned": "The pharmacy example changed how I judged a correction. Now I check whether the sentence still asks the same question, names the same person and leaves the speaker free to correct it.",
       "collaborators": [
         {
           "name": "Mohammad Kazem Golji",
@@ -41,21 +39,24 @@
       "papers": [
         {
           "src": "/articulate-cs-poster.pdf",
-          "title": "ARTICULATE: CS Poster",
-          "label": "Download CS poster"
+          "title": "Early project poster (ARTICULATE)",
+          "label": "Download the original poster"
         }
       ],
-      "websiteUrl": "https://github.com/TanayMangal/Au-text",
-      "websiteLabel": "View the project on GitHub",
+      "websiteUrl": "https://claravox-zeta.vercel.app/",
+      "websiteLabel": "Try ClaraVox",
       "links": [
         {
-          "href": "https://articulate20.vercel.app/",
-          "label": "Try live demo",
-          "note": "The live demo may not load due to occasional server issues. Send me a message and I can fix it."
+          "href": "https://www.youtube.com/watch?v=r26ZvZLGRdQ",
+          "label": "Watch the demo (2:42)"
         },
         {
-          "href": "https://github.com/TanayMangal/claravox-backend",
-          "label": "View the backend on GitHub"
+          "href": "https://github.com/TanayMangal/ClaraVox",
+          "label": "View code and test results"
+        },
+        {
+          "href": "https://huggingface.co/PINEAPPLEANANAS/ClaraVox-models",
+          "label": "Explore the speech models"
         }
       ],
       "skills": [
@@ -76,9 +77,9 @@
     },
     {
       "slug": "gvs-balance-glasses",
-      "title": "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
-      "subtitle": "A STEM II project focused on detecting and correcting balance issues before a fall happens.",
-      "summary": "For STEM II, my group built a glasses-mounted device that detects balance issues and uses galvanic vestibular stimulation to try to correct them before a fall happens.",
+      "title": "STATERA | A wearable balance prototype",
+      "subtitle": "Team ANTICx · Mass Academy STEM II · 2026",
+      "summary": "I designed sensor mounts and worked on the circuit board for a pair of glasses that classified fall-like movements. Our prototype classified 44 of 50 controlled trials correctly.",
       "status": "completed",
       "cluster": "Engineering",
       "clusterSlug": "engineering",
@@ -90,19 +91,16 @@
         "PCB",
         "3D Printing"
       ],
-      "opening": "For my STEM II class, each group was tasked with finding an issue in the community and coming up with a way to solve it. My group found that most devices meant to prevent falls only respond once the fall is already happening, there was not really anything that tried to correct someone's balance before they fell. We looked through a lot of possible technologies and I found galvanic vestibular stimulation, or GVS, which uses electrodes to apply a small current through the vestibular system and shift someone's perceived balance. From there we worked on combining GVS with a set of IMUs that could detect position and orientation, with everything connected through an ESP32.",
-      "problem": "Most fall prevention devices react when someone is already falling, so we wanted to see if a device could recognize the signs earlier and help correct the person's balance before the fall happened.",
-      "role": "I found GVS as the technology we ended up using, and a lot of my work was on the electronics behind the prototype. This included placing and connecting the IMUs, working with the ESP32, designing a PCB in EasyEDA, and helping with the testing and later iterations. The PCB especially took a lot of trial and error to get right.",
+      "opening": "A quick stand from a chair can look like a fall to a motion sensor. A slow sideways lean can slip by unnoticed. Our team wanted to see whether a pair of glasses could tell those movements apart.",
+      "problem": "Could we distinguish fall-like motion from everyday movement and make a feedback system small enough to wear on a glasses frame?",
+      "role": "I proposed exploring galvanic vestibular stimulation (GVS) for feedback. Chris Xu and I worked on the schematic and printed circuit board in EasyEDA. I also designed the side mounts for the motion sensors in CAD and helped write the design study.",
       "methods": [
-        "Three strategically placed MPU-6050 IMUs to track position and orientation",
-        "An ESP32 that collected the sensor data and controlled the system",
-        "A custom PCB designed in EasyEDA after a lot of testing and revision",
-        "Electrodes placed near the vestibular system to deliver GVS",
-        "A 3D-printed glasses frame and rechargeable battery so everything could be worn",
-        "50 controlled trials to test the balance detection and stimulation"
+        "We tried flex sensors, then a single inertial measurement unit (IMU). The single sensor was easy to mount but flagged too many ordinary movements.",
+        "Using three IMUs improved detection, but the mounts were bulky. I worked on fitting the sensors to the sides of the glasses.",
+        "We moved the electronics from a breadboard toward a custom PCB. An ESP32 processed the sensor readings. The rear enclosure and wiring still needed work."
       ],
-      "results": "By the end, the system classified balance events with 88% accuracy across 50 trials, and the stimulation was detected in every active trial. We were also able to keep the prototype within the cost goal we set at the beginning.",
-      "learned": "This project taught me a lot about how different the first version of an idea can be from the thing that eventually works. PCB design was probably the clearest example of that, because it took multiple attempts and problems that I did not expect, and the testing process ended up being just as important as actually building the device.",
+      "results": "The classifier missed four of 22 fall-like movements and flagged two of 28 non-fall movements. In a separate test, the tester reported a sensation in all 25 active trials and in three of ten trials with the circuit off.",
+      "learned": "The six errors told me more than the overall score. The misses were slow sideways leans, and the false alarms came from standing up quickly. Those are the movements I’d test more closely in another iteration.",
       "collaborators": [
         {
           "name": "Nichelle Thinagar",
@@ -123,12 +121,7 @@
       ],
       "websiteUrl": "https://users.wpi.edu/~tmangal/Classes/Stem_2.html",
       "websiteLabel": "See the full STEM II project page",
-      "links": [
-        {
-          "href": "https://en.wikipedia.org/wiki/Galvanic_vestibular_stimulation",
-          "label": "Learn more about GVS"
-        }
-      ],
+      "links": [],
       "placeholders": [],
       "papers": [
         {
@@ -154,60 +147,25 @@
         {
           "src": "/images/statera/IMG_2907.jpg",
           "alt": "Wearing the glasses-mounted STATERA prototype with rear electronics pack",
-          "caption": "On-head demo: glasses sensors and rear stimulation pack"
-        },
-        {
-          "src": "/images/statera/IMG_2906.jpg",
-          "alt": "Close-up of taped wearable electronics pack during a fair presentation",
-          "caption": "Wearable electronics pack at presentation"
-        },
-        {
-          "src": "/images/statera/esp32-s3-wiring.jpg",
-          "alt": "Hands holding an ESP32-S3 board densely wired with jumper cables",
-          "caption": "ESP32-S3 hub: sensor and stimulation wiring"
-        },
-        {
-          "src": "/images/statera/IMG_2852.jpg",
-          "alt": "Hands assembling red PCB, IMU breakouts, and LiPo on the lab bench",
-          "caption": "Bench assembly: PCB, IMUs, and battery"
-        },
-        {
-          "src": "/images/statera/IMG_2859.jpg",
-          "alt": "Top-down view of STATERA electronics with LiPo, heat-shrink joints, and sensor boards",
-          "caption": "Integrated prototype wiring on the red bench"
+          "caption": "The wearable prototype, with sensors on the glasses and an electronics pack at the back."
         },
         {
           "src": "/images/statera/arduino-mega-breadboard.jpg",
           "alt": "Elegoo Mega 2560 breadboard circuit with labeled TX and GND wires",
-          "caption": "Early Mega 2560 breadboard prototyping"
+          "caption": "Early breadboard prototype before we moved to a custom circuit board."
         },
         {
-          "src": "/images/statera/IMG_2283.jpg",
-          "alt": "Two teammates building electronics at a lab table with multimeter and parts bins",
-          "caption": "Team build session: bench tools and components"
-        },
-        {
-          "src": "/images/IMG_2904.png",
-          "alt": "Wearing the GVS balance glasses prototype with electrode wiring",
-          "caption": "Prototype on-head: glasses-mounted sensing and stimulation"
-        },
-        {
-          "src": "/images/IMG_2857.png",
-          "alt": "Workbench with microcontroller, wiring, and LiPo battery for the GVS prototype",
-          "caption": "Electronics bench: ESP32 hub, sensors, and power"
-        },
-        {
-          "src": "/images/photo-77515662664.png",
-          "alt": "Soldering a small PCB module for the wearable",
-          "caption": "PCB work: soldering the control module"
+          "src": "/images/statera/IMG_2852.jpg",
+          "alt": "Hands assembling red PCB, IMU breakouts, and LiPo on the lab bench",
+          "caption": "Testing how the circuit board, sensors and battery fit together."
         },
         {
           "src": "/images/statera/statera-team.webp",
           "alt": "Four teammates in maroon shirts carrying a fifth teammate horizontally in a brick courtyard.",
-          "caption": "Team ANTICx, the people behind STATERA, our STEM II assistive technology project."
+          "caption": "Team ANTICx at Mass Academy."
         }
       ],
-      "safetyNote": "This was a school research prototype, it is not a medical device and should not be used as a treatment or diagnosis tool.",
+      "safetyNote": "This was a school engineering prototype. We measured motion classification and whether the tester felt the feedback. We did not test whether the glasses prevented falls.",
       "skills": [
         "Structural Analysis",
         "Galvanic Vestibular Stimulation",
@@ -229,10 +187,10 @@
       ]
     },
     {
-      "slug": "flo-wrist",
-      "title": "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
-      "subtitle": "Flo-Wrist, preventive wearable sensing for wrist health.",
-      "summary": "Affordable smart wrist brace that monitors 3D wrist orientation, warns against harmful postures, and prompts evidence-based exercises.",
+      "slug": "ventrilo-wrist",
+      "title": "Ventrilo-wrist",
+      "subtitle": "A wrist brace that senses motion and gives feedback",
+      "summary": "I built a wearable prototype that measures how the hand moves relative to the forearm and gives feedback through vibration and small motors.",
       "status": "completed",
       "cluster": "Engineering",
       "clusterSlug": "engineering",
@@ -240,70 +198,52 @@
         "Wearables",
         "IMU",
         "Ergonomics",
-        "CTS Prevention",
-        "Sensor Fusion"
+        "Sensor fusion"
       ],
-      "opening": "This wrist brace targets people at risk of carpal tunnel syndrome (CTS), especially workers exposed to excessive wrist flexion, extension, or deviation. It combines IMUs, signal processing, and ergonomic design to measure wrist orientation, identify risky patterns, and deliver tactile and visual feedback plus therapeutic exercise prompts.",
-      "problem": "How can a low-cost wearable help users adopt healthier wrist posture during everyday tasks before cumulative strain becomes injury?",
-      "role": "Developed hardware prototyping, firmware, calibration, validation against physical measurements, and ergonomic evaluation of the feedback system.",
+      "opening": "If I rotate my whole arm while keeping my wrist straight, a sensor on my hand still registers movement. I wanted the brace to tell that motion apart from a bend at the wrist.",
+      "problem": "How could I measure wrist motion while letting the rest of the arm move freely?",
+      "role": "I built the brace, wrote the firmware and tested the sensor readings against angles measured from video.",
       "methods": [
-        "Inertial measurement units with sensor fusion",
-        "Dangerous wrist orientation and repetition detection",
-        "Tactile and visual user alerts",
-        "Evidence-based wrist exercise prompts",
-        "Statistical accuracy and ergonomic validation studies"
+        "I mounted one inertial measurement unit (IMU) on the back of the hand and another on the forearm. I used a neutral wrist position as the reference for both.",
+        "I compared the two orientations to estimate how far the wrist bent forward, backward or sideways.",
+        "I programmed the brace to give a vibration cue for smaller deviations and a brief directional cue from four servos for larger ones."
       ],
-      "results": "Built a preventive wearable that goes beyond passive splinting by combining continuous surveillance, user awareness, and practice, validated against physical test data and ergonomic criteria.",
-      "learned": "Preventive ergonomics requires translating biomechanical risk into feedback people can actually use during real work.",
+      "results": "In the February Fair tests, the average absolute difference between the sensors and video was 0.253° for forward and backward bends, 0.263° for side-to-side bends and 0.391° during throws. The servos responded as intended in 93.33% of actuation tests. Across 30 typing trials, I found that wearing the brace slowed typing by 5.17 words per minute (7.6%) on average. The difference in typing accuracy was not statistically significant.",
+      "learned": "A sensor can track a bend accurately and still be awkward to wear. That’s why I tested typing speed and accuracy alongside angle measurements.",
       "placeholders": [],
       "papers": [
         {
           "src": "/flo-wrist-feb-fair-presentation.pdf",
-          "title": "February Fair Final Presentation: Flo-Wrist",
-          "label": "Download February Fair presentation",
+          "title": "February Fair poster · Latest results",
+          "label": "February Fair poster · Latest results (PDF)",
           "aspectRatio": "4 / 3"
         },
         {
           "src": "/cts-grant.pdf",
-          "title": "CTS Grant Proposal: Smart Ergonomic Wrist Brace",
-          "label": "Download CTS grant PDF"
+          "title": "Earlier paper · Design rationale",
+          "label": "Earlier paper · Design background only (PDF)"
         }
       ],
       "images": [
         {
-          "src": "/images/flo-wrist/IMG_0838.jpg",
-          "alt": "Flo-Wrist research poster with jumper-wire sensor harness in the foreground",
-          "caption": "Flo-Wrist poster: materials, procedure, and sensor data"
+          "src": "/images/flo-wrist/IMG_0841.jpg",
+          "alt": "Fabric sleeve with red sensor housings connected to a laptop for testing",
+          "caption": "Testing the brace with the sensors connected to a laptop."
         },
         {
           "src": "/images/flo-wrist/IMG_0839.jpg",
           "alt": "Wrist-strap prototype with red 3D-printed sensor mounts and jumper wiring",
-          "caption": "Early brace strap with 3D-printed sensor mounts"
+          "caption": "The red mounts hold the sensors on the wrist strap."
         },
         {
           "src": "/images/flo-wrist/IMG_0840.jpg",
           "alt": "Helping-hands stand holding microcontroller and IMU breakout boards during wiring",
-          "caption": "IMU and microcontroller wiring on the bench"
-        },
-        {
-          "src": "/images/flo-wrist/IMG_0841.jpg",
-          "alt": "Fabric sleeve with red sensor housings connected to a laptop for testing",
-          "caption": "Wearable sleeve sensors under live laptop testing"
-        },
-        {
-          "src": "/images/flo-wrist/IMG_1324.png",
-          "alt": "Presenting the Ventrile-Wrist fair poster and hand prototype to a judge",
-          "caption": "Fair presentation: Ventrile-Wrist poster and prototype demo"
+          "caption": "Wiring the sensors to the microcontroller on the bench."
         },
         {
           "src": "/images/IMG_3202.png",
-          "alt": "Tanay presenting Ventrilo-Wrist STEM fair poster with prototype on the table",
-          "caption": "STEM fair: Ventrilo-Wrist poster and wearable prototype"
-        },
-        {
-          "src": "/images/IMG_3207.png",
-          "alt": "Tanay with Flo-Wrist science fair board and Arduino wrist brace prototype",
-          "caption": "Earlier Flo-Wrist build: Arduino brace and data board"
+          "alt": "Tanay presenting Ventrilo-wrist STEM fair poster with prototype on the table",
+          "caption": "Presenting Ventrilo-wrist at the STEM fair."
         }
       ],
       "skills": [
@@ -320,16 +260,17 @@
         "Public Speaking",
         "Electric Circuits",
         "Wearable Technology"
-      ]
+      ],
+      "safetyNote": "These tests evaluated a prototype. They did not establish whether the brace prevents carpal tunnel syndrome."
     },
     {
       "slug": "fem-quantum-harmonic-oscillator",
-      "title": "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator",
-      "subtitle": "Turning a quantum equation into a computable model.",
-      "summary": "Numerical physics research comparing linear and Hermite finite elements for the quantum harmonic oscillator, part of the WPI Quantum research group internship.",
+      "title": "The quantum harmonic oscillator",
+      "subtitle": "A preliminary finite element exercise at WPI",
+      "summary": "Before starting my research at WPI, I compared finite element approximations with the exact energy levels and wavefunctions of a quantum harmonic oscillator.",
       "status": "completed",
-      "cluster": "Math Modeling",
-      "clusterSlug": "math-modeling",
+      "cluster": "Research",
+      "clusterSlug": "research-internships",
       "organization": "Worcester Polytechnic Institute · Quantum Research Group",
       "tags": [
         "FEM",
@@ -338,18 +279,16 @@
         "Scientific Computing",
         "WPI"
       ],
-      "opening": "As part of the research group internship at WPI for Quantum, I used the finite element method to approximate the energy eigenvalues and wavefunctions of the one-dimensional quantum harmonic oscillator. The work compared lower-order linear elements with higher-order Hermite elements, including quintic Hermite bases, and evaluated how numerical choices affect accuracy.",
-      "problem": "How accurately can finite element methods reproduce a quantum system with known analytical energy levels?",
-      "role": "Research intern in the WPI Quantum group, developed and compared FEM implementations, validated results against analytical solutions, and documented numerical tradeoffs in a research paper.",
+      "opening": "I started with the one-dimensional quantum harmonic oscillator because its energy levels are known exactly. That let me measure the error in my code, even when two curves looked identical.",
+      "problem": "How much does the approximation change when I change the functions used to represent the wavefunction on each interval?",
+      "role": "I implemented the finite element calculations and checked the computed energies and wavefunctions against the analytical solution.",
       "methods": [
-        "Spatial discretization of the quantum harmonic oscillator domain",
-        "Generalized eigenvalue formulation",
-        "Linear finite elements (N = 300, L = 8)",
-        "Cubic Hermite finite elements (N = 60, L = 8)",
-        "Comparison with known energy eigenvalues and wavefunction behavior"
+        "I divided the domain into intervals and assembled the matrices for a generalized eigenvalue problem.",
+        "For the comparison shown here, I used linear elements with N = 300 and cubic Hermite elements with N = 60, both at L = 8.",
+        "The linked report covers quintic Hermite elements separately."
       ],
-      "results": "Both approaches reproduced the expected energy spectrum; cubic Hermite elements achieved extremely high accuracy with far fewer degrees of freedom. Linear FEM first six energies: 0.500089, 1.500444, 2.501155, 3.502221, 4.503642, 5.505417. Cubic Hermite: 0.500000, 1.500000, 2.500001, 3.500004, 4.500010, 5.500021.",
-      "learned": "A physical equation becomes a numerical model through domain choice, basis construction, matrix assembly, eigenvalue solution, and rigorous validation against theory.",
+      "results": "The exact sixth energy level is 5.5 in the units I used. My linear calculation gave 5.505417 and the cubic Hermite calculation gave 5.500021. The absolute error fell from 0.005417 to 0.000021 for these two runs.",
+      "learned": "Plotting the wavefunction showed me its shape. Comparing individual energy levels revealed differences too small to see on the plot.",
       "relatedProjects": [
         "wpi-computational-physics-intern"
       ],
@@ -357,10 +296,21 @@
         {
           "src": "/quantum-harmonic-oscillator-quintic-hermite.pdf",
           "title": "Quantum Harmonic Oscillator with Quintic Hermite Finite Elements",
-          "label": "Download QHO paper PDF"
+          "label": "Download the separate quintic Hermite report (PDF)"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/quantum-research/qho-energy-spectrum-fem-vs-exact.png",
+          "alt": "Bar chart comparing QHO dimensionless energy levels for exact, linear FEM (N=300), and Hermite FEM (N=60) across quantum numbers n=0 to 9",
+          "caption": "My preliminary exercise at WPI. The bars compare the oscillator’s exact energy levels with two finite element approximations."
+        },
+        {
+          "src": "/images/quantum-research/cubic-hermite-wavefunction-n2.png",
+          "alt": "Wavefunction ψ_n(x) vs dimensionless position for n=2, with exact (solid) and Hermite FEM (dashed) curves overlapping",
+          "caption": "For the second excited state, the dashed cubic Hermite approximation nearly overlaps the exact wavefunction."
+        }
+      ],
       "placeholders": [],
       "skills": [
         "Mathematical Modeling",
@@ -433,9 +383,9 @@
     },
     {
       "slug": "hiemcm-evacuation-sweep",
-      "title": "HiMCM 2025: Firefighter Building Sweep Model",
-      "subtitle": "A hazard-aware model for deciding where firefighters should search, and when those decisions need to change.",
-      "summary": "For HiMCM 2025, my group and I modeled how firefighters could sweep a building quickly while fire, smoke, blocked paths, and incomplete information were all changing around them.",
+      "title": "HiMCM 2025 · Modeling a building search",
+      "subtitle": "Problem A · Team 17289 · Meritorious",
+      "summary": "I built a model of a building search, wrote the Python code and wrote the competition paper. I tested how changing conditions affected the order in which firefighters checked each room.",
       "status": "completed",
       "cluster": "Math Modeling",
       "clusterSlug": "math-modeling",
@@ -445,19 +395,16 @@
         "Optimization",
         "Multi-Agent Systems"
       ],
-      "opening": "For HiMCM 2025, my group and I worked on the firefighter problem, where we had to figure out the most efficient way to sweep a building while still making sure every room was actually checked. The layout we were given was a one-floor office with six rooms, two exits, and two firefighters, which sounds fairly simple until fire, smoke, blocked paths, and incomplete information all start changing while the sweep is happening. We started with that smaller case and then kept making the model more realistic, eventually testing it on a two-floor building and a much more complicated 24-room, three-floor building.",
-      "problem": "What order should firefighters search the rooms in, where should they enter, and how many firefighters are actually useful once the conditions inside the building can change?",
-      "role": "My group and I built the model in three stages. We started with a static weighted graph, then made the travel costs change as hazards got worse, and finally added uncertain information, communication delays, congestion, and the ability to reassign firefighters while the sweep was still happening. We also had to make sure every room was verified by two different firefighters, since being fast does not really matter if a room can get missed.",
+      "opening": "Six rooms, two exits and two firefighters. Each room needed a second check by a different firefighter. What happens if the fastest route fills with smoke before the second person gets there?",
+      "problem": "Two rooms can be the same distance down a hallway and take very different amounts of time to search. On my whiteboard, I split the problem into time spent getting to a room and time spent checking it.",
+      "role": "I developed the mathematical model, wrote the Python code and wrote the paper for our team’s HiMCM submission.",
       "methods": [
-        "Represented rooms, hallways, exits, and stairs as a weighted graph",
-        "Used shortest-path calculations for the baseline model and changed edge costs as fire, smoke, debris, and visibility got worse",
-        "Assigned and reassigned firefighters based on the rooms that still needed to be checked",
-        "Estimated the likely fire origin from smoke and visibility reports when the starting location was unknown",
-        "Tested different crew sizes and entrance placements instead of assuming that adding more firefighters would always help",
-        "Required every room to be checked by two different firefighters"
+        "I turned the floor plan into a graph. Rooms and intersections became points, and each connection carried a travel time. I used the Floyd–Warshall algorithm to find the shortest paths between all pairs of points.",
+        "I let travel times change as simulated fire, smoke and debris spread. A hallway that looked like a shortcut at the start could cost more time by the second visit.",
+        "I added incomplete information and communication delays. My code tracked who had checked each room and reassigned the remaining searches as conditions changed."
       ],
-      "results": "The model produced room orders, routes, entrance assignments, and a minimum useful crew size for each layout. On the largest layout the biggest improvements happened when going from one to around five firefighters, after that the benefit kept getting smaller and eventually mostly flattened out. We also found that a hazard weight of 0.7 gave the best balance in our tests between taking a short route and avoiding dangerous parts of the building. Our paper received a Meritorious award in HiMCM, which put it in the top 13% internationally, and we advanced to IM²C.",
-      "learned": "A lot of the work was figuring out what “optimal” was even supposed to mean here, because the shortest route is not necessarily the route you would want a firefighter to take, and adding more people can create congestion instead of fixing the problem. We also had to be honest about where the model stops being realistic, especially because the hazard curves and layouts were simulated and not data from a real fire.",
+      "results": "Across three simulated layouts, the dynamic model reduced exposure to hazards compared with the fixed plan. In my tests, a hazard weight of 0.7 gave the best balance between distance and exposure. That value depends on the layouts and hazard curves I chose.",
+      "learned": "If I rewrote the paper, I’d start with the six-room office and follow one room through both checks. That would show why the timing of the second visit matters before introducing the equations.",
       "collaborators": [
         {
           "name": "Ryan Prendergast",
@@ -475,51 +422,31 @@
       "placeholders": [],
       "images": [
         {
-          "src": "/images/himcm/IMG_0649.jpg",
-          "alt": "Large whiteboard covered in travel-time equations, room variables, triage functions, and building layout graphs, with a smaller board of f(t) and s(t) curves leaning against it",
-          "caption": "Modeling session: travel times, triage functions, and layout graphs"
-        },
-        {
-          "src": "/images/himcm/IMG_0644.jpg",
-          "alt": "Small whiteboard titled Ishaan's Design with room-weightage criteria and a hand-drawn node-link graph for emergency search",
-          "caption": "Early design: room weights, nodes, and search priorities"
-        },
-        {
-          "src": "/images/himcm/IMG_0652.jpg",
-          "alt": "Whiteboard outlining Phases 0–4 of the evacuation model with risk scores, sigmoid sketches, and a hand pointing at the board",
-          "caption": "Phased model plan: nodes, triage scores, and sigmoid risk"
-        },
-        {
-          "src": "/images/himcm/IMG_0653.jpg",
-          "alt": "Close view of the Phases 0–4 whiteboard with hazard-level variables, edge times for fire and smoke, and weighted importance formulas",
-          "caption": "Hazard, edge time, and importance weighting detail"
-        },
-        {
-          "src": "/images/himcm/IMG_0654.jpg",
-          "alt": "Full whiteboard of the five-phase firefighter sweep model with centrality notes, sigmoid curves, and final scalar importance output",
-          "caption": "Full board: centrality, combined sigmoids, and final ranking"
+          "src": "/images/himcm/responder-graph-whiteboard.webp",
+          "alt": "Multicolored whiteboard with notes on emergency types, responder types, and a graph sketch of rooms connected by hallways.",
+          "caption": "Brainstorming the layout. The sketch at the bottom right turns six rooms and two exits into a graph."
         },
         {
           "src": "/images/himcm/responder-variables-whiteboard.webp",
           "alt": "Whiteboard listing variables for a building search-and-rescue model, including number of responders, layout, travel time, room search time, and responder speed.",
-          "caption": "Our list of everything that could change how long it takes responders to clear a building, from the number of responders and the floor layout to how cluttered or smoky a room is."
+          "caption": "Brainstorming search time. I listed room size, clutter and visibility separately from hallway travel time."
         },
         {
-          "src": "/images/himcm/responder-graph-whiteboard.webp",
-          "alt": "Multicolored whiteboard with notes on emergency types, responder types, and a graph sketch of rooms connected by hallways.",
-          "caption": "Figuring out how to turn a building into a graph, with rooms as nodes and hallways as weighted edges, which is the sketch in the bottom corner."
+          "src": "/images/himcm/IMG_0649.jpg",
+          "alt": "Large whiteboard covered in travel-time equations, room variables, triage functions, and building layout graphs, with a smaller board of f(t) and s(t) curves leaning against it",
+          "caption": "Brainstorming changing conditions. I sketched possible hazard curves alongside travel times and room priorities."
         }
       ],
-      "websiteUrl": "https://github.com/TanayMangal/Building-Route-Optimizing-HiMCM",
-      "websiteLabel": "View the model and code on GitHub",
+      "websiteUrl": "https://github.com/TanayMangal/Building-Route-Optimizing-HiMCM/tree/main/HiMCM-2025-Building-Sweeps/HiMCM-2025-Building-Sweeps/code",
+      "websiteLabel": "View Python code",
       "links": [
+        {
+          "href": "https://github.com/TanayMangal/Building-Route-Optimizing-HiMCM/blob/main/HiMCM-2025-Building-Sweeps/HiMCM-2025-Building-Sweeps/paper/HiMCM_2025_17289_paper.pdf",
+          "label": "Read the paper (PDF)"
+        },
         {
           "href": "https://www.contest.comap.org/highschool/contests/himcm/2025_Problems/2025_HiMCM_Problem_A.pdf",
           "label": "Read the 2025 HiMCM problem"
-        },
-        {
-          "href": "https://github.com/TanayMangal/Building-Route-Optimizing-HiMCM/blob/main/HiMCM-2025-Building-Sweeps/HiMCM-2025-Building-Sweeps/paper/HiMCM_2025_17289_paper.pdf",
-          "label": "Read our paper"
         }
       ],
       "skills": [
@@ -604,8 +531,8 @@
     },
     {
       "slug": "autonomous-vehicles-boston-emissions",
-      "title": "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
-      "summary": "Three-model actuarial and environmental analysis of AV adoption policies on congestion, PM2.5 exposure, and public spending in Boston.",
+      "title": "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
+      "summary": "For the 2026 Modeling the Future Challenge, we compared 11 policies for autonomous vehicle adoption in Boston. Which ones might reduce fine particle pollution most per dollar?",
       "status": "completed",
       "cluster": "Math Modeling",
       "clusterSlug": "math-modeling",
@@ -615,20 +542,19 @@
         "Air Quality",
         "Simulation"
       ],
-      "opening": "Developed a three-model actuarial and environmental analysis of how autonomous-vehicle adoption policies could affect traffic congestion, PM2.5 exposure, and public spending across Boston. Integrated fleet adoption dynamics, ZIP-code traffic flow, and ground-level pollution dispersion.",
-      "problem": "Which AV policy levers most cost-effectively reduce pollution and congestion without triggering rebound effects that erase gains?",
-      "role": "Built and coupled adoption, traffic, and dispersion models; evaluated 11 policy scenarios; developed equity-focused recommendations for high-exposure corridors.",
+      "opening": "Our team, Error 404: Human Not Found (Team 23915), studied a trade-off in Boston. A cleaner fleet could reduce pollution, but cheaper travel could also lead people to drive more. Our March 2026 paper compares 11 scenarios over 30 years.",
+      "problem": "How should Boston weigh cleaner air, congestion and public spending when deciding which incentives to offer?",
+      "role": "I worked with my team to connect vehicle adoption, traffic and pollution models and compare policy scenarios.",
       "methods": [
-        "Logistic state-transition model for fleet adoption",
-        "Cell transmission model for ZIP-code-level traffic flow",
-        "Convection–diffusion model for ground-level PM2.5 dispersion",
-        "11 scenarios: rebates, infrastructure, supply-side incentives, targeted deployment"
+        "A state transition model projected how quickly the vehicle fleet could change.",
+        "A cell transmission model estimated how traffic would move between Boston ZIP codes.",
+        "A convection–diffusion model estimated ground-level PM2.5 concentrations from the modeled traffic."
       ],
-      "results": "Supply-side production incentives produced the strongest pollution reduction per dollar; large consumer-rebate programs risked VMT rebound effects. Recommended prioritizing infrastructure and incentives in Boston ZIP codes 02126, 02131, and 02127.",
-      "learned": "Climate policy models must weigh equity, rebound risk, and cost-effectiveness together, not optimize emissions alone.",
+      "results": "In our simulations, manufacturer incentives produced the largest estimated PM2.5 reduction per dollar. We estimated a 30-year cost of $900 million for that scenario, compared with $10.1 billion for the most aggressive consumer rebate. Larger rebates also encouraged more driving, offsetting some of the projected gains. These are student model estimates, not observed changes in Boston.",
+      "learned": "The result that stuck with me was how much the answer depended on travel behavior. We could change the fleet and still miss what happened on the road. The original traffic model lacked real travel demand inputs. The later spatial model uses TDM23 travel demand, MOVES5 emissions factors and AERMOD. Its results are separate from the competition paper.",
       "collaborators": [
         {
-          "name": "Chris Xu",
+          "name": "Chenghao Xu",
           "href": "https://www.linkedin.com/in/chris-xu-6abb093b4/"
         },
         {
@@ -645,25 +571,22 @@
         }
       ],
       "websiteUrl": "https://github.com/TanayMangal/AV-Spatial-Modeling",
-      "websiteLabel": "View the spatial model on GitHub",
+      "websiteLabel": "Explore the revised Boston spatial model",
       "links": [
         {
           "href": "https://github.com/TanayMangal/AV-Non-Spacial-Modeling",
           "label": "View the non-spatial model"
-        }
-      ],
-      "papers": [
+        },
         {
-          "src": "/mtfc-23914.pdf",
-          "title": "A Risk Analysis of the Effects of Coral Reef Degradation in Tropical Climates: MTFC Team #23914",
-          "label": "Download MTFC symposium paper"
+          "href": "https://www.mtfchallenge.org/finalists/",
+          "label": "See our team on the MTFC finalist list"
         }
       ],
       "images": [
         {
           "src": "/images/mtfc/IMG_1903.jpg",
           "alt": "Five teammates holding blue Modeling the Future Challenge bags in front of a Massachusetts Academy of Math & Science banner",
-          "caption": "MTFC Team #23914: Modeling the Future Challenge at Mass Academy"
+          "caption": "Team 23915 at Mass Academy for the 2026 Modeling the Future Challenge."
         },
         {
           "src": "/images/mtfc/policy-heatmaps.png",
@@ -694,8 +617,8 @@
     },
     {
       "slug": "etosha-wildlife-optimization",
-      "title": "Etosha Wildlife Protection Optimization Model",
-      "summary": "Conservation optimization across 940 grid cells in Etosha National Park, prioritizing patrols, drones, cameras, and acoustic sensors.",
+      "title": "Wildlife protection in Etosha National Park",
+      "summary": "For our 2026 IMMC submission, I built two models to identify where wildlife needed protection and how far a limited budget could go.",
       "status": "completed",
       "cluster": "Math Modeling",
       "clusterSlug": "math-modeling",
@@ -706,17 +629,16 @@
         "Spatial Modeling",
         "Risk Assessment"
       ],
-      "opening": "Developed a conservation-optimization framework for Etosha National Park, Namibia, to prioritize wildlife-protection resources under limited ranger capacity, funding, and technology. The spatial and temporal model spans 940 5×5 km grid cells, five ecological guilds, and wet/dry seasonal conditions.",
-      "problem": "Where should limited protection resources be placed to reduce poaching, wildfire, habitat pressure, and slow patrol response?",
-      "role": "Built risk assessment, protection-capacity mapping, and resource-allocation planning with reproducible maps and sensitivity analyses.",
+      "opening": "If a camera spots a threat but no ranger can reach the area in time, should that part of the park count as protected? That question shaped how I modeled wildlife protection in Etosha National Park, Namibia.",
+      "problem": "Where could a limited number of rangers, sensors and drones make the biggest difference as conditions changed across the park?",
+      "role": "I designed both models, wrote the Python code, ran the scenarios and wrote the paper we submitted as IMMC Team #17289.",
       "methods": [
-        "940-cell spatial grid with seasonal vulnerability modeling",
-        "Five ecological guilds",
-        "Ranger patrol, drone base, waterhole camera, and acoustic sensor placement optimization",
-        "Scenario-based forecasts and sensitivity analysis"
+        "I divided the park into 940 grid cells and compared threats to five groups of species across wet and dry seasons. Each cell had to meet both detection and response requirements to count as protected.",
+        "I used circuit theory to identify places where few routes connected rangers to high-priority areas.",
+        "I then compared ways to allocate patrols, sensors and drones under different budgets and disruptions, including staff shortages and equipment outages."
       ],
-      "results": "Produced reproducible risk maps and data-informed recommendations for ranger patrols, drone bases, waterhole cameras, and acoustic sensors under capacity constraints. Submitted as IMMC 2026 Team #17289.",
-      "learned": "Conservation optimization must integrate ecology, seasonality, and operational limits, not treat protection as a uniform coverage problem.",
+      "results": "None of the scenarios I tested reached the target protection score of 0.70. The score fell to about 0.37 with fewer staff, compared with 0.45 during a technology outage. These are model estimates for the park, not field measurements.",
+      "learned": "I started by asking where to put equipment. The staffing scenario made me ask a second question about every proposed camera. Who could respond to its alert, and how long would it take them to get there?",
       "collaborators": [
         {
           "name": "Ryan Prendergast",
@@ -734,77 +656,14 @@
       "relatedProjects": [
         "etosha-rhino-patrol-routing"
       ],
-      "websiteUrl": "https://github.com/TanayMangal/Etosha-National-Park",
-      "websiteLabel": "View the IMMC model on GitHub",
       "papers": [
         {
           "src": "/immc-final-paper.pdf",
           "title": "IMMC 2026: Wildlife Conservation in Etosha National Park (Team #17289)",
-          "label": "Download IMMC final paper"
+          "label": "Read the IMMC submission"
         }
       ],
-      "images": [
-        {
-          "src": "/images/immc/IMG_1357.jpg",
-          "alt": "Four IMMC teammates smiling together in a close group photo on a projected display",
-          "caption": "IMMC Team #17289: the modeling squad"
-        },
-        {
-          "src": "/images/immc/IMG_1354.jpg",
-          "alt": "Empty collaborative classroom with multiple projector screens showing the same team group photo",
-          "caption": "War-room setup: team photo looping across the projectors"
-        },
-        {
-          "src": "/images/immc/IMG_1769.jpg",
-          "alt": "Three teammates at a white table with laptops in a glass-walled workspace, one smiling in the foreground",
-          "caption": "Collaborative build session in the modeling workspace"
-        },
-        {
-          "src": "/images/immc/IMG_1766.jpg",
-          "alt": "Teammate focused at a laptop with stickers, phone screen showing an IMMC group chat in the foreground",
-          "caption": "Deep work block: models open, IMMC chat nearby"
-        },
-        {
-          "src": "/images/immc/IMG_1767.jpg",
-          "alt": "Teammate in a navy hoodie resting his chin on his hand beside open laptops in a partitioned workspace",
-          "caption": "Late-afternoon focus during the competition stretch"
-        },
-        {
-          "src": "/images/immc/IMG_1755.jpg",
-          "alt": "Two teammates at a whiteboard labeled Outputs, one drawing while the other smiles",
-          "caption": "Whiteboard break: sketching outputs between model runs"
-        },
-        {
-          "src": "/images/immc/IMG_1751.jpg",
-          "alt": "Three teammates at a dining-hall table with an open laptop showing Google Drive files beside plates of food",
-          "caption": "Working lunch: reviewing shared data folders between bites"
-        },
-        {
-          "src": "/images/immc/IMG_1753.jpg",
-          "alt": "Four-person team selfie at a cafeteria table with breakfast food and an open laptop",
-          "caption": "Team selfie mid-challenge breakfast break"
-        },
-        {
-          "src": "/images/immc/IMG_1764.jpg",
-          "alt": "Four teammates in a diner booth posing with tall stacks of pancakes and whipped cream",
-          "caption": "Pancake recharge after a long modeling block"
-        },
-        {
-          "src": "/images/immc/IMG_1777.jpg",
-          "alt": "Messy overnight room with teammates asleep among laptops, energy drinks, snacks, and an open suitcase",
-          "caption": "Overnight stretch: catching sleep between paper revisions"
-        },
-        {
-          "src": "/images/immc/immc-work-session.webp",
-          "alt": "IMMC team working at a dining hall table with food and a laptop.",
-          "caption": "A working session for IMMC 2026, fueled mostly by dining hall waffles and Froot Loops."
-        },
-        {
-          "src": "/images/immc/immc-team.webp",
-          "alt": "Four teammates standing arm in arm in a brick courtyard.",
-          "caption": "Our IMMC team."
-        }
-      ],
+      "images": [],
       "placeholders": [],
       "skills": [
         "Research Writing",
@@ -821,6 +680,16 @@
         "Spatial Analysis",
         "GIS-Style Mapping",
         "Numerical Simulation"
+      ],
+      "links": [
+        {
+          "href": "https://github.com/TanayMangal/Etosha-National-Park",
+          "label": "Explore both models on GitHub"
+        },
+        {
+          "href": "https://github.com/TanayMangal/Etosha-National-Park/blob/main/figures/06_cost_protection_frontier.png",
+          "label": "Compare scenario results"
+        }
       ]
     },
     {
@@ -1088,7 +957,7 @@
         "Manufacturing",
         "Mechanical Design"
       ],
-      "opening": "Hands-on engineering through FRC Team 467 at Shrewsbury High School (Sep 2024 – Jun 2025), CAD in Onshape, prototyping, and manufacturing with knee mill, CNC, and lathe. Recognized with the FIRST Leadership Award (1 of 2 from 54 students).",
+      "opening": "I joined FRC Team 467 at Shrewsbury High School in September 2024 and worked on robot design and manufacturing through June 2025.",
       "problem": "How do design constraints, fabrication methods, and team feedback shape reliable mechanical systems?",
       "role": "Member of FRC Team 467: prototyping and CAD for subsystems, manufacturing and machining parts, and team collaboration across competition season.",
       "methods": [
@@ -1098,7 +967,7 @@
         "FRC competition-season engineering workflow",
         "Community outreach and team platform contributions"
       ],
-      "results": "Demonstrates progression from concept to manufactured components with documented iteration. FIRST Leadership Award recipient (1 of 2 from 54 students).",
+      "results": "I took parts from Onshape models to physical prototypes and practiced machining with a mill and lathe.",
       "learned": "Engineering in a team setting means balancing constraints, communicating design intent, and revising based on real fabrication and testing feedback.",
       "placeholders": [],
       "images": [],
@@ -1123,35 +992,33 @@
     },
     {
       "slug": "wpi-metal-am-research-intern",
-      "title": "Research Intern: Multiphysics Modeling for Metal Additive Manufacturing",
+      "title": "Modeling molten metal in 3D printing",
       "subtitle": "Worcester Polytechnic Institute",
-      "summary": "Refining a multiphysics simulation framework for metal additive manufacturing under faculty mentorship.",
-      "status": "ongoing",
+      "summary": "At WPI, I used COMSOL to study how metal melts and flows beneath a laser during 3D printing.",
+      "status": "completed",
       "kind": "experience",
       "organization": "Worcester Polytechnic Institute",
       "employmentType": "Internship",
       "location": "Worcester, Massachusetts · Hybrid",
-      "dateRange": "Jun 2026 – Present",
+      "dateRange": "Summer 2026",
       "cluster": "Research & Internships",
       "clusterSlug": "research-internships",
       "tags": [
         "COMSOL",
-        "Multiphysics",
-        "Additive Manufacturing",
-        "Simulation"
+        "Heat transfer",
+        "Fluid flow",
+        "Metal additive manufacturing"
       ],
-      "opening": "Conducting research in computational materials science and advanced manufacturing at WPI. The work centers on a multiphysics simulation framework for metal additive-manufacturing processes and how processing conditions influence material behavior and final-part quality.",
-      "problem": "How can simulation help predict melt-pool behavior, solidification, and defect risk across varying metal AM process parameters?",
-      "role": "Research intern under faculty mentorship, contributing to simulation development, parameter studies, and analysis of manufacturing-relevant outputs.",
+      "opening": "A laser melts a small patch of metal as it prints a part. From above, that pool of molten metal can look about the right size even when a simulation predicts that it extends too far below the surface.",
+      "problem": "How can I tell whether a simulation captures the shape of the melt pool and the way metal moves inside it?",
+      "role": "I worked with Hunter Sanford at Worcester Polytechnic Institute. I used the lab’s existing COMSOL model to examine heat transfer and fluid flow and documented the simulation in a July 2026 report.",
       "methods": [
-        "Refining multiphysics simulation models for metal additive manufacturing",
-        "Applying heat-transfer, fluid-flow, and numerical-modeling methods",
-        "Running parameter studies across processing conditions",
-        "Analyzing temperature fields, melt-pool behavior, and solidification trends",
-        "Visualizing simulation outputs to support manufacturing-reliability research"
+        "I studied a flat metal surface with a simulated 250 W laser and a beam diameter of 200 micrometers.",
+        "I examined temperature and flow speed over time in a cross section through the center of the pool.",
+        "I overlaid arrows showing flow direction on the boundary between solid and liquid metal to see where the melt circulated."
       ],
-      "results": "Contributing to research aimed at improving manufacturing reliability and reducing defect formation in metal parts.",
-      "learned": "Metal AM research requires tightly coupled physics models and careful interpretation of simulation trends, not just single-variable optimization.",
+      "results": "My report shows the flow field over the pool boundary and a separate view of surface temperature. A different run in Hunter Sanford’s presentation illustrates why those views matter. The simulated pool was 200 micrometers wide, close to the measured 201.5, but it was 90 micrometers deep compared with about 64 in the experiment.",
+      "learned": "The width alone would have convinced me that the simulation was close. Checking the depth gave me a reason to look again at how the model distributes heat below the surface.",
       "placeholders": [],
       "images": [],
       "skills": [
@@ -1163,9 +1030,9 @@
     },
     {
       "slug": "wpi-computational-physics-intern",
-      "title": "Research Intern: Computational Physics & Advanced Modeling",
-      "subtitle": "Worcester Polytechnic Institute",
-      "summary": "Computational-physics research applying mathematical modeling and scientific computing to complex physical systems.",
+      "title": "Computational physics research at WPI",
+      "subtitle": "Research internship with Professor L. R. Ram-Mohan",
+      "summary": "I used finite elements to reproduce known physics results and fine-tuned an OCR-based model to help convert handwritten equations into LaTeX.",
       "status": "ongoing",
       "kind": "experience",
       "organization": "Worcester Polytechnic Institute",
@@ -1175,82 +1042,30 @@
       "cluster": "Research & Internships",
       "clusterSlug": "research-internships",
       "tags": [
-        "Computational Physics",
-        "Scientific Computing",
+        "Finite elements",
+        "Computational physics",
+        "LaTeX",
         "WPI",
-        "Research"
+        "OCR"
       ],
-      "opening": "Conducting computational-physics research under faculty mentorship at Worcester Polytechnic Institute, building foundations in quantum mechanics, advanced materials modeling, and numerical simulation.",
-      "problem": "How can computational tools and mathematical models advance understanding of complex physical systems in early-stage research?",
-      "role": "Research intern developing computational methods, reviewing literature, and contributing to theoretical and numerical analysis with faculty and lab collaborators.",
+      "opening": "I reached out to Professor Ram-Mohan at Worcester Polytechnic Institute because I wanted to learn how to use the finite element method (FEM) in physics. My first exercise was a problem where I could check every answer.",
+      "problem": "The quantum harmonic oscillator has known energy levels and wavefunctions. That gave me a way to test my implementation before I moved on to the group’s research.",
+      "role": "I transcribed thousands of pages of Professor Ram-Mohan’s handwritten physics notes. To help turn the handwriting into editable LaTeX, I fine-tuned a model built on optical character recognition (OCR). I used specialized physics terms and common misspellings to help the model recognize the vocabulary in the notes.",
       "methods": [
-        "Applying mathematical modeling and numerical methods to physical systems",
-        "Building computational tools for simulation and analysis",
-        "Reviewing research literature and refining methods iteratively",
-        "Collaborating on interpretation of results and next research steps",
-        "Preparing foundations for future research outputs"
+        "I compared linear and Hermite finite elements against the exact solution for the oscillator.",
+        "I wrote reports to reproduce established results and test my numerical work against solutions I could derive by hand."
       ],
-      "results": "Advancing early-stage computational-physics work across modeling, simulation, and literature-informed method development.",
-      "learned": "Research progress depends as much on careful method refinement and literature grounding as on raw computation.",
+      "results": "The transcription work turned handwritten equations into editable LaTeX. My research with the group is ongoing.",
+      "learned": "Working through a derivation gave me a way to check what my code was computing.",
       "relatedProjects": [
         "fem-quantum-harmonic-oscillator"
       ],
       "placeholders": [],
       "images": [
         {
-          "src": "/images/quantum-research/research-poster-fem-qed-nanostructures.png",
-          "alt": "Research poster: Finite Element Approach to Quantum Field Theory and Feynman Loops in Nanostructures by Tanay Mangal and L. Ramdas Ram-Mohan at WPI",
-          "caption": "Research poster: FEM + QED loop corrections for electron g-factors in nanostructures (Ram-Mohan group, WPI)"
-        },
-        {
-          "src": "/images/quantum-research/g-factor-zeeman-splitting-slide.png",
-          "alt": "Diagram of Zeeman energy splitting into spin-up and spin-down levels as applied magnetic field increases, with ΔE = g μ_B B₀",
-          "caption": "g-factor / Zeeman splitting: degenerate level splits into m_s = ±1/2 under applied B"
-        },
-        {
           "src": "/images/quantum-research/qho-energy-spectrum-fem-vs-exact.png",
           "alt": "Bar chart comparing QHO dimensionless energy levels for exact, linear FEM (N=300), and Hermite FEM (N=60) across quantum numbers n=0 to 9",
-          "caption": "QHO energy spectrum: Exact vs Linear FEM vs Hermite FEM"
-        },
-        {
-          "src": "/images/quantum-research/cubic-hermite-wavefunction-n2.png",
-          "alt": "Wavefunction ψ_n(x) vs dimensionless position for n=2, with exact (solid) and Hermite FEM (dashed) curves overlapping",
-          "caption": "n=2 wavefunction: Cubic Hermite FEM matches exact solution (E=2.5)"
-        },
-        {
-          "src": "/images/quantum-research/eigenvalue-convergence-cubic-hermite.png",
-          "alt": "Log-log plot of relative energy error vs element size h for Cubic Hermite modes n=0–3, tracking O(h⁴) reference slope",
-          "caption": "Cubic Hermite convergence: relative energy error follows O(h⁴)"
-        },
-        {
-          "src": "/images/quantum-research/quintic-c2-hermite-basis-functions.png",
-          "alt": "Plot of Quintic C2 value basis functions Q1 (left value) and Q4 (right value) vs local coordinate t from 0 to 1",
-          "caption": "Quintic C² Hermite value basis functions (Q1 left, Q4 right)"
-        },
-        {
-          "src": "/images/quantum-research/relative-energy-error-vs-dof.png",
-          "alt": "Log-log energy convergence for n=4 comparing relative energy error vs free DOF for Linear P1, Cubic C1, and Quintic C2",
-          "caption": "Energy convergence (n=4): higher-order Hermite bases need far fewer DOF"
-        },
-        {
-          "src": "/images/quantum-research/ordinary-ring-vs-mobius-ring.png",
-          "alt": "3D color-mapped Möbius-ring visualization of a standing-wave / eigenfunction pattern on a twisted ring topology",
-          "caption": "Ring topology visualization: wave pattern on a Möbius-type ring"
-        },
-        {
-          "src": "/images/computational-physics/comsol-temperature-vs-time.png",
-          "alt": "COMSOL point graph of Temperature (K) vs Time (ms) with multi-point heating curves peaking near 3 ms then cooling sharply",
-          "caption": "COMSOL temperature probes: heating to ~1400 K, then rapid cool after ~3 ms"
-        },
-        {
-          "src": "/images/computational-physics/comsol-probe-vs-time.png",
-          "alt": "COMSOL line plot vs Time (ms) rising to a peak near 3 ms then dropping to zero (×10⁻⁴ scale)",
-          "caption": "COMSOL time-history probe: rises through 3 ms, then drops to zero"
-        },
-        {
-          "src": "/images/computational-physics/comsol-heat-flux-vs-arc-length.png",
-          "alt": "COMSOL heat flux (W/m²) vs Arc length (mm) comparing convective and radiative cooling components",
-          "caption": "Heat flux vs arc length: convective and radiative surface cooling components"
+          "caption": "My preliminary exercise at WPI. The bars compare the oscillator’s exact energy levels with two finite element approximations."
         }
       ],
       "skills": [
@@ -1261,14 +1076,16 @@
         "Finite Element Analysis (FEA)",
         "Python (Programming Language)",
         "Data Analysis",
-        "Research Writing"
+        "Research Writing",
+        "LaTeX",
+        "Optical character recognition"
       ]
     },
     {
       "slug": "frc-team-190",
-      "title": "FIRST Robotics Competition: Team 190",
-      "subtitle": "Mass Academy / WPI · Team Member",
-      "summary": "FRC Team 190 member, CAD, prototyping, FLL volunteering, and Impact Award / social media team work.",
+      "title": "FRC Team 190 | Three versions of a competition robot",
+      "subtitle": "Mass Academy at WPI",
+      "summary": "I designed climbers for two versions of Team 190’s robot. When V2 came in overweight, we had to cut both of its climbers.",
       "status": "ongoing",
       "kind": "experience",
       "organization": "FIRST Robotics Competition · Team 190",
@@ -1278,135 +1095,88 @@
       "cluster": "Engineering",
       "clusterSlug": "engineering",
       "tags": [
-        "FRC",
-        "CAD",
         "Onshape",
+        "Mechanical design",
         "Prototyping",
-        "FIRST"
+        "Manufacturing",
+        "FIRST Impact Award"
       ],
-      "opening": "Member of FRC Team 190 at Mass Academy/WPI, contributing CAD and prototyping for robot subsystems, including climber planning for the 2026 game, while supporting outreach through FLL kit builds and competition-season team operations.",
-      "problem": "How can a competition team iterate quickly on subsystem designs while supporting broader FIRST community outreach?",
-      "role": "CAD and prototyping contributor; FLL volunteer; member of Impact Award and Social Media teams.",
+      "opening": "I spent much of our build season designing climbers. Our second robot went to competition without either of the two I worked on. Across three versions of the robot, I did nearly all the CAD for my subsystems in Onshape, built prototypes and helped manufacture parts.",
+      "problem": "How do you get a robot to flip around a rung while it’s hanging from a hook? For our first robot, I designed an over-center climber. The idea was to catch the rung and rotate the robot up and over it.",
+      "role": "I wrote our FIRST Impact Award submission and the presentation script, then presented our team’s work. I also volunteered as a judge queuer at a FIRST LEGO League event at WPI.",
       "methods": [
-        "Prototyping and CAD for subsystems in Onshape",
-        "Whiteboard design reviews for the 2026 climber subsystem, claw, T-joint, and load requirements",
-        "Collaborative design iteration with teammates",
-        "Volunteering for FLL teams, building kits and practice mats",
-        "Brainstorming and content work on Impact Award and social media teams"
+        "I built prototypes to compare how different linkages opened and closed the hook. The V1 climber was heavy, complicated and less consistent than I wanted.",
+        "For V2, I designed two climbers with the team. One was dedicated to a Level 1 climb. The other used a flipping motion similar to V1’s to reach Level 3.",
+        "I designed the drive base and bumpers for V2 and V3. I had to leave room for the drive modules at each corner and for the wiring that connected them. I also helped manufacture parts for the team."
       ],
-      "results": "Hands-on contribution to competition-season engineering and community-facing FIRST outreach.",
-      "learned": "Strong robotics teams combine fast mechanical iteration with clear communication and outreach ownership.",
-      "placeholders": [
-        "Prototype photo",
-        "Outreach event photo"
-      ],
+      "results": "When we weighed V2, the robot was over the limit. We removed both climbers and competed without them.",
+      "learned": "At first, it felt like all the time I’d spent on those climbers had been wasted. I had to learn to let go of a design I cared about when it no longer made sense for the whole robot.",
+      "placeholders": [],
       "images": [
         {
-          "src": "/images/frc-190/IMG_1101.jpg",
-          "alt": "Blue and red whiteboard sketches of the climber hook sequence labeled Auto, Teleop, and Endgame",
-          "caption": "Early climber concept: how the hooks move through auto, teleop, and endgame"
+          "src": "/images/frc-190/designing-climber-cad.jpg",
+          "alt": "Tanay working on the climber in Onshape on a laptop in the robotics lab",
+          "caption": "Working on the climber in Onshape in the Team 190 lab.",
+          "tag": "design"
         },
         {
           "src": "/images/frc-190/IMG_1123.jpg",
           "alt": "Whiteboard sketches for FRC 2026 climber receiver, T-joint, and claw requirements",
-          "caption": "Climber planning: receiver, T-joint, and claw constraints for the 2026 game"
-        },
-        {
-          "src": "/images/frc-190/IMG_1125.jpg",
-          "alt": "Whiteboard with a second round of receiver, T-joint, and claw sketches under the Team 190 banners",
-          "caption": "Second pass on the receiver, T-joint, and claw"
-        },
-        {
-          "src": "/images/frc-190/IMG_1126.jpg",
-          "alt": "Side-profile whiteboard sketch of the robot with bumpers, wheels, and a trussed tower",
-          "caption": "Side-profile sketch for fitting the climber around the rest of the robot"
-        },
-        {
-          "src": "/images/frc-190/IMG_1127.jpg",
-          "alt": "Design review at the whiteboard covering climber claw loads and force diagrams",
-          "caption": "Climber design review: axial thrust, torsion, and free-body diagrams"
-        },
-        {
-          "src": "/images/frc-190/IMG_1132.jpg",
-          "alt": "Red whiteboard sketch of the climber receiver redrawn over earlier notes",
-          "caption": "Receiver redesign sketched over the old system-integration notes"
-        },
-        {
-          "src": "/images/frc-190/IMG_1141.jpg",
-          "alt": "Whiteboard with climber sprocket, claw, and gear-ratio calculations for Team 190",
-          "caption": "Climber analysis: sprocket layout, stress math, and gear/sprocket ratios"
-        },
-        {
-          "src": "/images/frc-190/IMG_1120.jpg",
-          "alt": "Onshape sketch of an 18-inch climber hook bar with hooks on both ends and dimensioned holes",
-          "caption": "Turning the hook into a dimensioned Onshape sketch"
-        },
-        {
-          "src": "/images/frc-190/designing-climber-cad.jpg",
-          "alt": "Tanay working on the climber in Onshape on a laptop in the robotics lab",
-          "caption": "Designing the climber in CAD"
+          "caption": "Three ideas for how a linkage could open and close the climber hook.",
+          "tag": "sketch"
         },
         {
           "src": "/images/frc-190/IMG_1384.jpg",
           "alt": "CAD layout of flat climber plates, hooks, links, and brackets with mounting holes",
-          "caption": "Climber plates laid out for cutting"
+          "caption": "The hook profiles, links and mounting plates laid out in CAD.",
+          "tag": "parts"
         },
         {
-          "src": "/images/IMG_3199.png",
-          "alt": "FRC robot or Team 190 build photo",
-          "caption": "Competition-season build"
-        },
-        {
-          "src": "/images/IMG_1317.png",
-          "alt": "Robot chassis with wiring and electronics on the workbench",
-          "caption": "Chassis wiring and electronics"
+          "src": "/images/frc-190/IMG_1141.jpg",
+          "alt": "Whiteboard with climber sprocket, claw, and gear-ratio calculations for Team 190",
+          "caption": "Our team’s design review brought the linkage sketches, sprocket ratios and load calculations onto one board.",
+          "tag": "review"
         },
         {
           "src": "/images/IMG_1316.png",
-          "alt": "Annotated FRC chassis CAD layout showing CAN loop wiring plan",
-          "caption": "CAN loop wiring plan on the chassis layout"
-        },
-        {
-          "src": "/images/IMG_3338.png",
-          "alt": "Whiteboard sketches for robot intake mechanism and rack stack-up",
-          "caption": "Intake design whiteboard: rack and plate stack-up"
+          "alt": "Top view of the drive base with a yellow line tracing the CAN wiring between the four corner modules.",
+          "caption": "The chassis plan shows where the CAN wiring runs inside the drive tubes and where it follows the frame.",
+          "tag": "base"
         },
         {
           "src": "/images/IMG_3200.png",
-          "alt": "FLL volunteering, building kits and practice mats",
-          "caption": "FLL outreach volunteering"
+          "alt": "Tanay wearing a FIRST LEGO League judge queuer badge at WPI.",
+          "caption": "Volunteering as a judge queuer at WPI’s FIRST LEGO League event.",
+          "tag": "volunteer"
         },
         {
           "src": "/images/1000009492.png",
-          "alt": "Team 190 robotics activity photo",
-          "caption": "Team 190 season moment"
+          "alt": "Team 190 teammates in red shirts celebrating together in the stands.",
+          "caption": "Celebrating with Team 190 at competition.",
+          "tag": "team"
         }
       ],
       "skills": [
-        "Prototyping",
-        "Content Idea",
-        "Engineering Drawings",
-        "Engineering Design",
-        "Public Speaking",
-        "Structural Analysis",
-        "Documentation",
         "Computer-Aided Design (CAD)",
-        "Teamwork",
-        "Milling",
         "Onshape",
-        "Experimental Design"
+        "Engineering Design",
+        "Prototyping",
+        "Manufacturing",
+        "Documentation",
+        "Public Speaking",
+        "Teamwork"
       ]
     },
     {
       "slug": "tech-awareness-association",
-      "title": "Co-Founder & Programs and Education Lead",
-      "subtitle": "Tech Awareness Association",
-      "summary": "Student-led nonprofit teaching device repair, e-waste reduction, and digital literacy, 120+ devices repaired across five towns.",
+      "title": "Tech Awareness Association",
+      "subtitle": "Co-founder · Programs & Education",
+      "summary": "I co-founded the Tech Awareness Association, helped develop our programs and proposed and promoted our e-waste drive.",
       "status": "ongoing",
       "kind": "experience",
       "organization": "Tech Awareness Association",
-      "employmentType": "Self-employed",
-      "location": "Shrewsbury, Massachusetts · Hybrid",
+      "employmentType": "Co-founder",
+      "location": "Shrewsbury, Massachusetts",
       "dateRange": "Jan 2024 – Present",
       "cluster": "Leadership & Community",
       "clusterSlug": "leadership-community",
@@ -1416,122 +1186,89 @@
         "Education",
         "Leadership"
       ],
-      "opening": "Co-founded a student-led nonprofit teaching device repair, e-waste reduction, and digital literacy to community members and seniors. Lead a team of five running library and senior-center workshops with a recurring repair bench.",
-      "problem": "How can students build durable community programs that reduce e-waste and expand digital access?",
-      "role": "Co-founder and Programs & Education Lead, team leadership, workshop design, repair operations, and partnership development.",
+      "opening": "I co-founded the Tech Awareness Association in Shrewsbury. We run free repair workshops, offer one-on-one tech support and collect electronics for reuse.",
+      "problem": "What happens to a laptop after someone drops it off?",
+      "role": "I helped develop each program with the team. I proposed the e-waste drive and promoted it locally so people knew where to bring their old electronics.",
       "methods": [
-        "Leading a team of five across workshops and repair operations",
-        "Running library and senior-center repair and literacy programs",
-        "Repairing 120+ devices through a recurring community repair bench",
-        "Expanding programming to five towns and helping each launch local programs",
-        "Developing an organizational partnership with iFixit for supplies and programming"
+        "We sort donated devices by what still works. We can sell working equipment to fund the program, refurbish it for a workshop or donation, or salvage parts. We recycle what we can’t reuse.",
+        "In our weekly workshops, participants open devices and practice repairs themselves. Our Shrewsbury chapter also runs shorter sessions at Sherwood and Oak middle schools.",
+        "At Southgate Senior Center, volunteers work one-on-one with residents on questions about their own devices.",
+        "We wipe, test and set up refurbished laptops from the drives for Worcester residents who need a computer."
       ],
-      "results": "Scaled community impact across five towns and secured iFixit partnership support for repair programming worth over $4,000 in supplies.",
-      "learned": "Sustained community impact comes from repeatable workshops, strong partnerships, and training others to run local programs.",
-      "placeholders": [
-        "Community outreach graphic"
-      ],
+      "results": "The association reports 442 devices collected, 1,545 pounds of e-waste diverted, 120+ devices repaired and 100+ people taught.",
+      "learned": "One donated laptop can give someone a chance to learn a repair and someone else a computer to take home.",
+      "placeholders": [],
       "websiteUrl": "https://www.techawarenessma.com/",
       "websiteLabel": "Visit techawarenessma.com",
       "images": [
         {
-          "src": "/images/tech-awareness/IMG_3276.jpg",
-          "alt": "Tech Awareness repair workshop with iFixit kits and disassembled phones on the table",
-          "caption": "Community repair workshop: phones open on anti-static mats with iFixit kits",
-          "tag": "Workshop"
-        },
-        {
-          "src": "/images/tech-awareness/IMG_3283.jpg",
-          "alt": "Close-up of hands using a precision screwdriver kit during device repair",
-          "caption": "Hands-on repair: precision bits and pry tools at the bench",
-          "tag": "Repair bench"
-        },
-        {
-          "src": "/images/tech-awareness/IMG_3299.jpg",
-          "alt": "Two students collaborating on a device repair at a library table",
-          "caption": "Pair repair session at a library / community repair bench",
-          "tag": "Library"
-        },
-        {
-          "src": "/images/tech-awareness/IMG_3372.jpg",
-          "alt": "Tech Awareness team with laptops, tablets, and a disassembled laptop on the worktable",
-          "caption": "Team night: devices, parts, and repair materials on the bench",
-          "tag": "Team night"
-        },
-        {
           "src": "/images/tech-awareness/outreach-booth.jpg",
           "alt": "Tech Awareness Association booth at an outdoor community event with repair tools and device parts on the table",
-          "caption": "Outreach booth at an outdoor community event",
+          "caption": "Our community outreach table, with tools and parts on display.",
           "tag": "Outreach"
         },
         {
           "src": "/images/tech-awareness/outreach-booth-laptops.jpg",
           "alt": "Volunteers working on laptops next to desktop computers at an outdoor booth",
-          "caption": "Laptops and desktops set up at the outreach booth",
+          "caption": "Volunteers working on laptops at an outdoor event.",
           "tag": "Outreach"
         },
         {
           "src": "/images/tech-awareness/workshop-kid-repair.jpg",
           "alt": "Younger student working on a device repair with a volunteer using a magnetic mat and precision tool kit",
-          "caption": "Walking a younger student through a repair at a workshop",
+          "caption": "A student and a volunteer working through a repair together.",
           "tag": "Workshop"
         },
         {
-          "src": "/images/tech-awareness/own-laptop-repair-1.jpg",
-          "alt": "Close-up of Tanay leaning over an opened laptop with a precision tool",
-          "caption": "Repairing my own laptop",
-          "tag": "My laptop"
-        },
-        {
-          "src": "/images/tech-awareness/own-laptop-repair-2.jpg",
-          "alt": "Opened laptop with the motherboard, fan, and SSD exposed while being repaired, bottom cover set aside",
-          "caption": "Repairing my own laptop: bottom cover off, board exposed",
-          "tag": "My laptop"
+          "src": "/images/tech-awareness/IMG_3276.jpg",
+          "alt": "Tech Awareness repair workshop with iFixit kits and disassembled phones on the table",
+          "caption": "Phones and iFixit toolkits at a repair workshop.",
+          "tag": "Workshop"
         }
       ],
       "skills": [
-        "Public Speaking",
-        "Documentation",
+        "Community outreach",
+        "Program development",
         "Teamwork",
         "Teaching",
-        "Tech Repair",
-        "LaTeX"
+        "Device repair"
       ],
       "impact": [
         {
+          "value": "442",
+          "label": "Devices collected"
+        },
+        {
+          "value": "1,545",
+          "label": "Pounds of e-waste diverted"
+        },
+        {
           "value": "120+",
-          "label": "Devices repaired",
-          "note": "through our recurring community repair bench"
+          "label": "Devices repaired"
         },
         {
-          "value": "5",
-          "label": "Towns",
-          "note": "each helped to launch its own local program"
-        },
-        {
-          "value": "$4K+",
-          "label": "In iFixit supplies",
-          "note": "over $4,000 in repair supplies from our partnership with iFixit"
-        },
-        {
-          "value": "5",
-          "label": "People on my team",
-          "note": "running workshops and repairs"
+          "value": "100+",
+          "label": "People taught"
         }
       ],
-      "photoWall": true
+      "links": [
+        {
+          "href": "https://www.techawarenessma.com/Programs.dc.html",
+          "label": "Explore our programs"
+        }
+      ]
     },
     {
       "slug": "us-taekwondo-instructor",
-      "title": "2nd Dan Black Belt / Former Instructor",
-      "subtitle": "US Taekwondo Center",
-      "summary": "Taught taekwondo part time to students ages 5 and up and competed on the demonstration team.",
+      "title": "Taekwondo | 2nd Dan Black Belt",
+      "subtitle": "Instructor and demonstration team leader",
+      "summary": "I led our demonstration team, built software to plan our routines and spent more than 400 hours teaching over 100 students.",
       "status": "completed",
       "kind": "experience",
       "organization": "US Taekwondo Center",
       "employmentType": "Part-time",
       "location": "Shrewsbury, Massachusetts",
-      "dateRange": "Mar 2017 – Oct 2025",
+      "dateRange": "Through the middle of 11th grade",
       "cluster": "Leadership & Community",
       "clusterSlug": "leadership-community",
       "tags": [
@@ -1539,21 +1276,18 @@
         "Teaching",
         "Martial Arts"
       ],
-      "opening": "2nd Dan black belt who taught at the U.S. Taekwondo Center, assisting and leading classes for students ages 5 and older, and competed on the demonstration team.",
-      "problem": "How do you teach physical discipline and confidence across a wide range of ages and skill levels?",
-      "role": "Instructor who assisted 10–20 student classes and taught the taekwondo curriculum.",
+      "opening": "During school breaks, I spent weekdays at the dojang from 9 a.m. to 7 p.m. That added up to about 50 hours a week of training and assisting with classes for roughly eight weeks each year. During the school year, I spent about 10 hours a week there.",
+      "problem": "As demonstration team leader, I had to plan where each person would stand and when everyone would move. I built software to map our formations and time the choreography for international competitions.",
+      "role": "I spent more than 400 hours teaching over 100 students, including young athletes learning acrobatics and board breaking. I received the President’s Volunteer Service Award three times for my teaching hours.",
       "methods": [
-        "Assisted and led classes of 10–20 students",
-        "Taught curriculum to students ages 5 and older",
-        "Competed on the school demonstration team",
-        "Modeled discipline, form, and public performance under pressure"
+        "Massachusetts States — first place in board breaking",
+        "Hong Ik Martial Arts Festival — first place",
+        "New York Open — three third-place finishes, two with the demonstration team and one in board breaking",
+        "Rhode Island Open — second place"
       ],
-      "results": "Eight years of teaching experience building communication, patience, and leadership in a physical instruction setting.",
-      "learned": "Teaching movement requires clear demonstration, patience, and adapting tone for different age groups.",
-      "placeholders": [
-        "Class instruction photo",
-        "Demonstration team photo"
-      ],
+      "results": "Our team placed second in Elite Team Demonstration at the World Hanmadang. I also placed third in individual board breaking.",
+      "learned": "I learned to explain the same movement in different ways depending on a student’s age and experience.",
+      "placeholders": [],
       "images": [
         {
           "src": "/images/batch-32e69881.png",
@@ -1574,11 +1308,6 @@
           "src": "/images/IMG_4030.png",
           "alt": "Taekwondo competition arena demonstration parade",
           "caption": "Competition arena"
-        },
-        {
-          "src": "/images/photo-77430970711.png",
-          "alt": "Red Taekwondo kicking target pads",
-          "caption": "Training pads"
         }
       ],
       "skills": [
@@ -1586,82 +1315,6 @@
         "Public Speaking",
         "Teamwork",
         "Teaching"
-      ]
-    },
-    {
-      "slug": "mams-math-tournament",
-      "title": "Co-Founder: Mass Academy Math Tournament (MAMSMT)",
-      "subtitle": "Middle & high school invitational · corporate-sponsored",
-      "summary": "Co-founded and ran a competitive math tournament for middle and high school students, raising $1,000+ from AoPS, Jane Street, RSM, and The Actuarial Foundation.",
-      "status": "completed",
-      "kind": "experience",
-      "organization": "Massachusetts Academy of Math and Science / partner schools",
-      "employmentType": "Co-Founder & Organizer",
-      "location": "Massachusetts",
-      "dateRange": "2024 – 2025",
-      "cluster": "Leadership & Community",
-      "clusterSlug": "leadership-community",
-      "tags": [
-        "Event Planning",
-        "Fundraising",
-        "Math Competition",
-        "Project Management"
-      ],
-      "opening": "Co-founded and executed the Mass Academy Math Tournament (MAMSMT) for middle and high school students. Raised over $1,000 in corporate sponsorship from Art of Problem Solving (AoPS), Jane Street, the Russian School of Mathematics (RSM), and The Actuarial Foundation, then ran end-to-end logistics so the day ran smoothly for every team.",
-      "problem": "How do you design, fund, and operate a student math tournament that schools will approve and sponsors will trust?",
-      "role": "Co-founder and organizer, sponsorship, administrative approval, competition integrity, and full event operations.",
-      "methods": [
-        "Authored a comprehensive 20-page operational proposal and secured official administrative and principal approval",
-        "Raised corporate sponsorship from AoPS, Jane Street, RSM, and The Actuarial Foundation ($1,000+)",
-        "Coordinated with teachers, structured student teams, and wrote master hosting scripts",
-        "Verified competition question integrity before the event",
-        "Managed procurement, tracking, and budgeting for food, prizes, and supplies in Microsoft Excel"
-      ],
-      "results": "Delivered a fully sponsored competitive math tournament with school approval, structured teams, and a seamless participant experience from check-in through awards.",
-      "learned": "Large student events succeed when fundraising, written proposals, and day-of logistics are treated as one project, not separate afterthoughts.",
-      "collaborators": [
-        {
-          "name": "Arnav Prabhudesai",
-          "href": "https://www.linkedin.com/in/arnav-prabhudesai-b3799b3b7/"
-        },
-        {
-          "name": "Ananth Krishna Gomattam",
-          "href": "https://www.linkedin.com/in/ananth-krishna-gomattam-683721344/"
-        }
-      ],
-      "placeholders": [
-        "Tournament day photo",
-        "Sponsorship / proposal snapshot",
-        "Budget tracking spreadsheet screenshot"
-      ],
-      "images": [
-        {
-          "src": "/images/math-tournament/trophy-1st.png",
-          "alt": "First-place trophy presentation at the Mass Academy Math Tournament",
-          "caption": "Awards: presenting a 1st-place trophy at MAMSMT"
-        },
-        {
-          "src": "/images/math-tournament/trophy-presentation.png",
-          "alt": "Organizer presenting a trophy to an Algonquin Math Team competitor",
-          "caption": "Trophy handoff with a competing math team"
-        },
-        {
-          "src": "/images/math-tournament/organizers-group.png",
-          "alt": "Organizing team group photo in front of the Mass Academy banner",
-          "caption": "Organizing crew: Mass Academy Math Tournament"
-        }
-      ],
-      "skills": [
-        "Project Management",
-        "Corporate Fundraising",
-        "Proposal Writing",
-        "Procurement Logistics",
-        "Event Planning",
-        "Microsoft Excel",
-        "Team Leadership",
-        "Teamwork",
-        "Documentation",
-        "Public Speaking"
       ]
     }
   ]

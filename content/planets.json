@@ -2,13 +2,14 @@
   "planets": [
     {
       "slug": "research-internships",
-      "name": "Research & Internships",
-      "description": "Faculty-led research at WPI",
+      "name": "Research",
+      "description": "Quantum mechanics and metal additive manufacturing at WPI",
       "color": "#A9B4CF",
       "imageSrc": "/images/celestial/Mercury.png",
       "projectSlugs": [
-        "wpi-metal-am-research-intern",
-        "wpi-computational-physics-intern"
+        "wpi-computational-physics-intern",
+        "fem-quantum-harmonic-oscillator",
+        "wpi-metal-am-research-intern"
       ],
       "orbitRadius": 90,
       "orbitDuration": 20,
@@ -22,14 +23,9 @@
       "color": "#A9B4CF",
       "imageSrc": "/images/celestial/Mars.png",
       "projectSlugs": [
-        "fem-quantum-harmonic-oscillator",
-        "himcm-graph-diffusion",
-        "hiemcm-evacuation-sweep",
-        "penny-phase-out-model",
         "autonomous-vehicles-boston-emissions",
-        "etosha-wildlife-optimization",
-        "etosha-rhino-patrol-routing",
-        "m3c-sports-gambling"
+        "hiemcm-evacuation-sweep",
+        "etosha-wildlife-optimization"
       ],
       "orbitRadius": 150,
       "orbitDuration": 23,
@@ -38,13 +34,12 @@
     },
     {
       "slug": "coding-trading",
-      "name": "Coding & Trading",
-      "description": "Software, AI systems, and algorithmic markets",
+      "name": "Accessible software",
+      "description": "Speech technology and accessibility",
       "color": "#A9B4CF",
       "imageSrc": "/images/celestial/Venus.png",
       "projectSlugs": [
-        "articulate",
-        "imc-prosperity-trading"
+        "claravox"
       ],
       "orbitRadius": 210,
       "orbitDuration": 29,
@@ -58,10 +53,9 @@
       "color": "#FFB63B",
       "imageSrc": "/images/celestial/Jupiter.png",
       "projectSlugs": [
-        "gvs-balance-glasses",
-        "flo-wrist",
         "frc-team-190",
-        "robotics-design-manufacturing"
+        "gvs-balance-glasses",
+        "ventrilo-wrist"
       ],
       "orbitRadius": 270,
       "orbitDuration": 34,
@@ -76,7 +70,6 @@
       "imageSrc": "/images/celestial/Neptune.png",
       "projectSlugs": [
         "tech-awareness-association",
-        "mams-math-tournament",
         "us-taekwondo-instructor"
       ],
       "orbitRadius": 330,
