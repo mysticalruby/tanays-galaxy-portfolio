@@ -55,16 +55,16 @@
     },
     {
       "slug": "hiemcm-evacuation-sweep",
-      "title": "HiMCM Evacuation Sweep Optimization",
+      "title": "HiMCM 2025 · Modeling a building search",
       "href": "/experience/hiemcm-evacuation-sweep",
       "category": "Math Modeling",
       "categorySlug": "math-modeling",
       "cells": [
-        "What order should firefighters search rooms in, where should they enter, and how many firefighters are actually useful when the building is changing around them?",
-        "We started with the six-room office from the problem and looked into graph routing, how hazards change travel time, and what information firefighters would realistically have during a sweep.",
-        "We built three versions, first a static weighted graph, then one with changing fire and smoke costs, and finally one that could deal with uncertain information and reassign firefighters while the sweep was happening.",
-        "We tested the models on the original layout, a two-floor building, and a 24-room building spread across three floors, while requiring every room to be checked twice.",
-        "The later models avoided more dangerous routes and helped us find where extra firefighters stopped making much of a difference, but we also wrote about the limits of using simulated hazards instead of data from real fires."
+        "How can two firefighters check every room twice as conditions change?",
+        "I brainstormed on whiteboards, separating hallway travel time from the time needed to search each room.",
+        "I built the model and wrote the Python code in three stages, starting with fixed routes, adding changing hazards and then allowing reassignment.",
+        "I tested three layouts and varied the weight given to hazards when comparing routes.",
+        "I wrote the competition paper explaining the simulation results and the limits of using synthetic hazards."
       ]
     },
     {

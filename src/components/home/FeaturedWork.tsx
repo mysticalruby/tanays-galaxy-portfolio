@@ -29,9 +29,9 @@ const FEATURES: Feature[] = [
     href: "/experience/hiemcm-evacuation-sweep",
     title: "HiMCM 2025 · Searching a building",
     kind: "Math modeling",
-    result: "Our team modeled how firefighters could check every room twice as smoke spread and routes changed.",
-    img: "/images/himcm/responder-variables-whiteboard.webp",
-    alt: "Whiteboard with variables for the building search model",
+    result: "I built the model, wrote the Python code and wrote the paper on how to check each room twice as conditions change.",
+    img: "/images/himcm/responder-graph-whiteboard.webp",
+    alt: "Brainstorming a six-room building search on a whiteboard",
   },
   {
     href: "/experience/fem-quantum-harmonic-oscillator",

@@ -428,9 +428,9 @@
     },
     {
       "slug": "hiemcm-evacuation-sweep",
-      "title": "HiMCM 2025: Firefighter Building Sweep Model",
-      "subtitle": "A hazard-aware model for deciding where firefighters should search, and when those decisions need to change.",
-      "summary": "For HiMCM 2025, my group and I modeled how firefighters could sweep a building quickly while fire, smoke, blocked paths, and incomplete information were all changing around them.",
+      "title": "HiMCM 2025 · Modeling a building search",
+      "subtitle": "Problem A · Team 17289 · Meritorious",
+      "summary": "I built a model of a building search, wrote the Python code and wrote the competition paper. I tested how changing conditions affected the order in which firefighters checked each room.",
       "status": "completed",
       "cluster": "Math Modeling",
       "clusterSlug": "math-modeling",
@@ -440,19 +440,16 @@
         "Optimization",
         "Multi-Agent Systems"
       ],
-      "opening": "For HiMCM 2025, my group and I worked on the firefighter problem, where we had to figure out the most efficient way to sweep a building while still making sure every room was actually checked. The layout we were given was a one-floor office with six rooms, two exits, and two firefighters, which sounds fairly simple until fire, smoke, blocked paths, and incomplete information all start changing while the sweep is happening. We started with that smaller case and then kept making the model more realistic, eventually testing it on a two-floor building and a much more complicated 24-room, three-floor building.",
-      "problem": "What order should firefighters search the rooms in, where should they enter, and how many firefighters are actually useful once the conditions inside the building can change?",
-      "role": "My group and I built the model in three stages. We started with a static weighted graph, then made the travel costs change as hazards got worse, and finally added uncertain information, communication delays, congestion, and the ability to reassign firefighters while the sweep was still happening. We also had to make sure every room was verified by two different firefighters, since being fast does not really matter if a room can get missed.",
+      "opening": "Six rooms, two exits and two firefighters. Each room needed a second check by a different firefighter. What happens if the fastest route fills with smoke before the second person gets there?",
+      "problem": "Two rooms can be the same distance down a hallway and take very different amounts of time to search. On my whiteboard, I split the problem into time spent getting to a room and time spent checking it.",
+      "role": "I developed the mathematical model, wrote the Python code and wrote the paper for our team’s HiMCM submission.",
       "methods": [
-        "Represented rooms, hallways, exits, and stairs as a weighted graph",
-        "Used shortest-path calculations for the baseline model and changed edge costs as fire, smoke, debris, and visibility got worse",
-        "Assigned and reassigned firefighters based on the rooms that still needed to be checked",
-        "Estimated the likely fire origin from smoke and visibility reports when the starting location was unknown",
-        "Tested different crew sizes and entrance placements instead of assuming that adding more firefighters would always help",
-        "Required every room to be checked by two different firefighters"
+        "I turned the floor plan into a graph. Rooms and intersections became points, and each connection carried a travel time. I used the Floyd–Warshall algorithm to find the shortest paths between all pairs of points.",
+        "I let travel times change as simulated fire, smoke and debris spread. A hallway that looked like a shortcut at the start could cost more time by the second visit.",
+        "I added incomplete information and communication delays. My code tracked who had checked each room and reassigned the remaining searches as conditions changed."
       ],
-      "results": "The model produced room orders, routes, entrance assignments, and a minimum useful crew size for each layout. On the largest layout the biggest improvements happened when going from one to around five firefighters, after that the benefit kept getting smaller and eventually mostly flattened out. We also found that a hazard weight of 0.7 gave the best balance in our tests between taking a short route and avoiding dangerous parts of the building. Our paper received a Meritorious award in HiMCM, which put it in the top 13% internationally, and we advanced to IM²C.",
-      "learned": "A lot of the work was figuring out what “optimal” was even supposed to mean here, because the shortest route is not necessarily the route you would want a firefighter to take, and adding more people can create congestion instead of fixing the problem. We also had to be honest about where the model stops being realistic, especially because the hazard curves and layouts were simulated and not data from a real fire.",
+      "results": "Across three simulated layouts, the dynamic model reduced exposure to hazards compared with the fixed plan. In my tests, a hazard weight of 0.7 gave the best balance between distance and exposure. That value depends on the layouts and hazard curves I chose.",
+      "learned": "If I rewrote the paper, I’d start with the six-room office and follow one room through both checks. That would show why the timing of the second visit matters before introducing the equations.",
       "collaborators": [
         {
           "name": "Ryan Prendergast",
@@ -470,51 +467,31 @@
       "placeholders": [],
       "images": [
         {
-          "src": "/images/himcm/IMG_0649.jpg",
-          "alt": "Large whiteboard covered in travel-time equations, room variables, triage functions, and building layout graphs, with a smaller board of f(t) and s(t) curves leaning against it",
-          "caption": "Modeling session: travel times, triage functions, and layout graphs"
-        },
-        {
-          "src": "/images/himcm/IMG_0644.jpg",
-          "alt": "Small whiteboard titled Ishaan's Design with room-weightage criteria and a hand-drawn node-link graph for emergency search",
-          "caption": "Early design: room weights, nodes, and search priorities"
-        },
-        {
-          "src": "/images/himcm/IMG_0652.jpg",
-          "alt": "Whiteboard outlining Phases 0–4 of the evacuation model with risk scores, sigmoid sketches, and a hand pointing at the board",
-          "caption": "Phased model plan: nodes, triage scores, and sigmoid risk"
-        },
-        {
-          "src": "/images/himcm/IMG_0653.jpg",
-          "alt": "Close view of the Phases 0–4 whiteboard with hazard-level variables, edge times for fire and smoke, and weighted importance formulas",
-          "caption": "Hazard, edge time, and importance weighting detail"
-        },
-        {
-          "src": "/images/himcm/IMG_0654.jpg",
-          "alt": "Full whiteboard of the five-phase firefighter sweep model with centrality notes, sigmoid curves, and final scalar importance output",
-          "caption": "Full board: centrality, combined sigmoids, and final ranking"
+          "src": "/images/himcm/responder-graph-whiteboard.webp",
+          "alt": "Multicolored whiteboard with notes on emergency types, responder types, and a graph sketch of rooms connected by hallways.",
+          "caption": "Brainstorming the layout. The sketch at the bottom right turns six rooms and two exits into a graph."
         },
         {
           "src": "/images/himcm/responder-variables-whiteboard.webp",
           "alt": "Whiteboard listing variables for a building search-and-rescue model, including number of responders, layout, travel time, room search time, and responder speed.",
-          "caption": "Our list of everything that could change how long it takes responders to clear a building, from the number of responders and the floor layout to how cluttered or smoky a room is."
+          "caption": "Brainstorming search time. I listed room size, clutter and visibility separately from hallway travel time."
         },
         {
-          "src": "/images/himcm/responder-graph-whiteboard.webp",
-          "alt": "Multicolored whiteboard with notes on emergency types, responder types, and a graph sketch of rooms connected by hallways.",
-          "caption": "Figuring out how to turn a building into a graph, with rooms as nodes and hallways as weighted edges, which is the sketch in the bottom corner."
+          "src": "/images/himcm/IMG_0649.jpg",
+          "alt": "Large whiteboard covered in travel-time equations, room variables, triage functions, and building layout graphs, with a smaller board of f(t) and s(t) curves leaning against it",
+          "caption": "Brainstorming changing conditions. I sketched possible hazard curves alongside travel times and room priorities."
         }
       ],
-      "websiteUrl": "https://github.com/TanayMangal/Building-Route-Optimizing-HiMCM",
-      "websiteLabel": "View the model and code on GitHub",
+      "websiteUrl": "https://github.com/TanayMangal/Building-Route-Optimizing-HiMCM/tree/main/HiMCM-2025-Building-Sweeps/HiMCM-2025-Building-Sweeps/code",
+      "websiteLabel": "View Python code",
       "links": [
+        {
+          "href": "https://github.com/TanayMangal/Building-Route-Optimizing-HiMCM/blob/main/HiMCM-2025-Building-Sweeps/HiMCM-2025-Building-Sweeps/paper/HiMCM_2025_17289_paper.pdf",
+          "label": "Read the paper (PDF)"
+        },
         {
           "href": "https://www.contest.comap.org/highschool/contests/himcm/2025_Problems/2025_HiMCM_Problem_A.pdf",
           "label": "Read the 2025 HiMCM problem"
-        },
-        {
-          "href": "https://github.com/TanayMangal/Building-Route-Optimizing-HiMCM/blob/main/HiMCM-2025-Building-Sweeps/HiMCM-2025-Building-Sweeps/paper/HiMCM_2025_17289_paper.pdf",
-          "label": "Read our paper"
         }
       ],
       "skills": [
