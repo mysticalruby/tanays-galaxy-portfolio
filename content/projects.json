@@ -72,8 +72,8 @@
     {
       "slug": "gvs-balance-glasses",
       "title": "STATERA | A wearable balance prototype",
-      "subtitle": "A STEM II project focused on detecting and correcting balance issues before a fall happens.",
-      "summary": "For STEM II, my group built a glasses-mounted device that detects balance issues and uses galvanic vestibular stimulation to try to correct them before a fall happens.",
+      "subtitle": "Team ANTICx · Mass Academy STEM II · 2026",
+      "summary": "I designed sensor mounts and worked on the circuit board for a pair of glasses that classified fall-like movements. Our prototype classified 44 of 50 controlled trials correctly.",
       "status": "completed",
       "cluster": "Engineering",
       "clusterSlug": "engineering",
@@ -85,19 +85,16 @@
         "PCB",
         "3D Printing"
       ],
-      "opening": "For my STEM II class, each group was tasked with finding an issue in the community and coming up with a way to solve it. My group found that most devices meant to prevent falls only respond once the fall is already happening, there was not really anything that tried to correct someone's balance before they fell. We looked through a lot of possible technologies and I found galvanic vestibular stimulation, or GVS, which uses electrodes to apply a small current through the vestibular system and shift someone's perceived balance. From there we worked on combining GVS with a set of IMUs that could detect position and orientation, with everything connected through an ESP32.",
-      "problem": "Most fall prevention devices react when someone is already falling, so we wanted to see if a device could recognize the signs earlier and help correct the person's balance before the fall happened.",
-      "role": "I found GVS as the technology we ended up using, and a lot of my work was on the electronics behind the prototype. This included placing and connecting the IMUs, working with the ESP32, designing a PCB in EasyEDA, and helping with the testing and later iterations. The PCB especially took a lot of trial and error to get right.",
+      "opening": "A quick stand from a chair can look like a fall to a motion sensor. A slow sideways lean can slip by unnoticed. Our team wanted to see whether a pair of glasses could tell those movements apart.",
+      "problem": "Could we distinguish fall-like motion from everyday movement and make a feedback system small enough to wear on a glasses frame?",
+      "role": "I proposed exploring galvanic vestibular stimulation (GVS) for feedback. Chris Xu and I worked on the schematic and printed circuit board in EasyEDA. I also designed the side mounts for the motion sensors in CAD and helped write the design study.",
       "methods": [
-        "Three strategically placed MPU-6050 IMUs to track position and orientation",
-        "An ESP32 that collected the sensor data and controlled the system",
-        "A custom PCB designed in EasyEDA after a lot of testing and revision",
-        "Electrodes placed near the vestibular system to deliver GVS",
-        "A 3D-printed glasses frame and rechargeable battery so everything could be worn",
-        "50 controlled trials to test the balance detection and stimulation"
+        "We tried flex sensors, then a single inertial measurement unit (IMU). The single sensor was easy to mount but flagged too many ordinary movements.",
+        "Using three IMUs improved detection, but the mounts were bulky. I worked on fitting the sensors to the sides of the glasses.",
+        "We moved the electronics from a breadboard toward a custom PCB. An ESP32 processed the sensor readings. The rear enclosure and wiring still needed work."
       ],
-      "results": "By the end, the system classified balance events with 88% accuracy across 50 trials, and the stimulation was detected in every active trial. We were also able to keep the prototype within the cost goal we set at the beginning.",
-      "learned": "This project taught me a lot about how different the first version of an idea can be from the thing that eventually works. PCB design was probably the clearest example of that, because it took multiple attempts and problems that I did not expect, and the testing process ended up being just as important as actually building the device.",
+      "results": "The classifier missed four of 22 fall-like movements and flagged two of 28 non-fall movements. In a separate test, the tester reported a sensation in all 25 active trials and in three of ten trials with the circuit off.",
+      "learned": "The six errors told me more than the overall score. The misses were slow sideways leans, and the false alarms came from standing up quickly. Those are the movements I’d test more closely in another iteration.",
       "collaborators": [
         {
           "name": "Nichelle Thinagar",
@@ -118,12 +115,7 @@
       ],
       "websiteUrl": "https://users.wpi.edu/~tmangal/Classes/Stem_2.html",
       "websiteLabel": "See the full STEM II project page",
-      "links": [
-        {
-          "href": "https://en.wikipedia.org/wiki/Galvanic_vestibular_stimulation",
-          "label": "Learn more about GVS"
-        }
-      ],
+      "links": [],
       "placeholders": [],
       "papers": [
         {
@@ -149,60 +141,25 @@
         {
           "src": "/images/statera/IMG_2907.jpg",
           "alt": "Wearing the glasses-mounted STATERA prototype with rear electronics pack",
-          "caption": "On-head demo: glasses sensors and rear stimulation pack"
-        },
-        {
-          "src": "/images/statera/IMG_2906.jpg",
-          "alt": "Close-up of taped wearable electronics pack during a fair presentation",
-          "caption": "Wearable electronics pack at presentation"
-        },
-        {
-          "src": "/images/statera/esp32-s3-wiring.jpg",
-          "alt": "Hands holding an ESP32-S3 board densely wired with jumper cables",
-          "caption": "ESP32-S3 hub: sensor and stimulation wiring"
-        },
-        {
-          "src": "/images/statera/IMG_2852.jpg",
-          "alt": "Hands assembling red PCB, IMU breakouts, and LiPo on the lab bench",
-          "caption": "Bench assembly: PCB, IMUs, and battery"
-        },
-        {
-          "src": "/images/statera/IMG_2859.jpg",
-          "alt": "Top-down view of STATERA electronics with LiPo, heat-shrink joints, and sensor boards",
-          "caption": "Integrated prototype wiring on the red bench"
+          "caption": "The wearable prototype, with sensors on the glasses and an electronics pack at the back."
         },
         {
           "src": "/images/statera/arduino-mega-breadboard.jpg",
           "alt": "Elegoo Mega 2560 breadboard circuit with labeled TX and GND wires",
-          "caption": "Early Mega 2560 breadboard prototyping"
+          "caption": "Early breadboard prototype before we moved to a custom circuit board."
         },
         {
-          "src": "/images/statera/IMG_2283.jpg",
-          "alt": "Two teammates building electronics at a lab table with multimeter and parts bins",
-          "caption": "Team build session: bench tools and components"
-        },
-        {
-          "src": "/images/IMG_2904.png",
-          "alt": "Wearing the GVS balance glasses prototype with electrode wiring",
-          "caption": "Prototype on-head: glasses-mounted sensing and stimulation"
-        },
-        {
-          "src": "/images/IMG_2857.png",
-          "alt": "Workbench with microcontroller, wiring, and LiPo battery for the GVS prototype",
-          "caption": "Electronics bench: ESP32 hub, sensors, and power"
-        },
-        {
-          "src": "/images/photo-77515662664.png",
-          "alt": "Soldering a small PCB module for the wearable",
-          "caption": "PCB work: soldering the control module"
+          "src": "/images/statera/IMG_2852.jpg",
+          "alt": "Hands assembling red PCB, IMU breakouts, and LiPo on the lab bench",
+          "caption": "Testing how the circuit board, sensors and battery fit together."
         },
         {
           "src": "/images/statera/statera-team.webp",
           "alt": "Four teammates in maroon shirts carrying a fifth teammate horizontally in a brick courtyard.",
-          "caption": "Team ANTICx, the people behind STATERA, our STEM II assistive technology project."
+          "caption": "Team ANTICx at Mass Academy."
         }
       ],
-      "safetyNote": "This was a school research prototype, it is not a medical device and should not be used as a treatment or diagnosis tool.",
+      "safetyNote": "This was a school engineering prototype. We measured motion classification and whether the tester felt the feedback. We did not test whether the glasses prevented falls.",
       "skills": [
         "Structural Analysis",
         "Galvanic Vestibular Stimulation",

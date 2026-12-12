@@ -172,11 +172,11 @@
       "category": "Engineering",
       "categorySlug": "engineering",
       "cells": [
-        "Most devices only react once a fall has started, could we detect the problem early enough to do something before the person fell?",
-        "We looked into different ways of affecting balance and I found galvanic vestibular stimulation, then we researched how GVS, IMUs, and the vestibular system worked.",
-        "We built the prototype with three IMUs, an ESP32, electrodes, a custom PCB that I designed in EasyEDA, and a 3D-printed glasses frame.",
-        "We ran 50 controlled trials and checked both whether the system recognized a balance event and whether the participant detected the stimulation.",
-        "We kept changing the electronics, PCB, frame, and testing process until the system reached 88% classification accuracy, with detectable stimulation in every active trial."
+        "Could we distinguish fall-like motion from everyday movement and make a feedback system small enough to wear on a glasses frame?",
+        "I proposed GVS as a feedback mechanism. We compared flex sensors with one- and three-IMU designs.",
+        "I worked with Chris Xu on the schematic and PCB, and designed the side mounts for the IMUs.",
+        "We ran 50 motion classification trials and a separate 35-trial feedback study.",
+        "The classifier got 44 of 50 trials right. The tester reported a sensation in 25 of 25 active trials and 3 of 10 trials with the circuit off. We did not measure fall prevention."
       ]
     },
     {

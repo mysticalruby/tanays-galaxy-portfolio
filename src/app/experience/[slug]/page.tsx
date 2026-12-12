@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { Statera } from "@/components/Statera";
 import { WpiResearch } from "@/components/WpiResearch";
 import { HiMCM } from "@/components/HiMCM";
 import { Team190 } from "@/components/Team190";
@@ -54,6 +55,8 @@ export default async function ExperienceDetailPage({ params }: Props) {
         <HiMCM project={project} />
       ) : slug === "wpi-computational-physics-intern" ? (
         <WpiResearch project={project} />
+      ) : slug === "gvs-balance-glasses" ? (
+        <Statera project={project} />
       ) : (
         <ProjectDetail project={detail} />
       )}
