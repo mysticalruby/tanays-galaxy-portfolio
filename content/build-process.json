@@ -202,9 +202,9 @@
       "cells": [
         "How should the climber hook move and support the robot?",
         "Compare hook and linkage sketches with the team and review the loads on the claw.",
-        "Model the V1 and V2 climbers in Onshape and build prototypes.",
-        "Compare how the prototype mechanisms move.",
-        "Design the drive base and bumpers for V2 and V3 and help manufacture the parts."
+        "Prototype the V1 over-center climber, then design separate Level 1 and Level 3 climbers for V2.",
+        "Compare hook movement and consistency, then check the weight of the complete robot.",
+        "Remove both V2 climbers to meet the weight limit. Design the drive base and bumpers for V2 and V3 and help manufacture parts."
       ]
     },
     {

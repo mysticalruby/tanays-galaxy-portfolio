@@ -54,8 +54,8 @@ export function Team190({ project }: { project: Project }) {
       </header>
 
       <section className={section}>
-        <p className={label}>V1 &amp; V2</p>
-        <h2 className={heading}>Designing the climbers</h2>
+        <p className={label}>V1</p>
+        <h2 className={heading}>An over-center climb</h2>
         <p className={body}>{project.problem}</p>
         <p className={`${body} mt-3`}>{project.methods[0]}</p>
         <div className="mt-7 grid items-start gap-6 md:grid-cols-[1.35fr_1fr]">
@@ -70,12 +70,23 @@ export function Team190({ project }: { project: Project }) {
         </div>
       </section>
 
+      <section className={section}>
+        <p className={label}>V2</p>
+        <h2 className={heading}>Why we took both climbers off</h2>
+        <p className={body}>{project.methods[1]}</p>
+        <p className={`${body} mt-3`}>{project.results}</p>
+        <p className={`${body} my-6 border-l-2 border-gold pl-4`}>{project.learned}</p>
+        <a className="text-gold underline underline-offset-4"
+          href="https://www.chiefdelphi.com/t/190-cad-release-2026/521432">
+          Explore Team 190’s V1 and V2 CAD models
+        </a>
+      </section>
+
       <section className={`${section} grid items-center gap-8 md:grid-cols-2`}>
         <div>
           <p className={label}>V2 &amp; V3</p>
           <h2 className={heading}>Drive base and bumpers</h2>
-          <p className={body}>{project.methods[1]}</p>
-          <p className={`${body} mt-4`}>{project.methods[2]}</p>
+          <p className={body}>{project.methods[2]}</p>
         </div>
         {photo("base", "aspect-square")}
         {views.length > 0 && (

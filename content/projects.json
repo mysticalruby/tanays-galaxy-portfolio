@@ -1259,7 +1259,7 @@
       "slug": "frc-team-190",
       "title": "FRC Team 190 | Three versions of a competition robot",
       "subtitle": "Mass Academy at WPI",
-      "summary": "I designed the climbers for V1 and V2 and the drive base and bumpers for V2 and V3. I also wrote and presented our FIRST Impact Award submission.",
+      "summary": "I designed climbers for two versions of Team 190’s robot. When V2 came in overweight, we had to cut both of its climbers.",
       "status": "ongoing",
       "kind": "experience",
       "organization": "FIRST Robotics Competition · Team 190",
@@ -1275,16 +1275,16 @@
         "Manufacturing",
         "FIRST Impact Award"
       ],
-      "opening": "I started with the climber on V1. On V2, I designed the climber, drive base and bumpers. I continued designing the drive base and bumpers for V3. I did nearly all the CAD for those subsystems in Onshape, built prototypes and helped manufacture the parts.",
-      "problem": "How would the hook reach the bar, rotate around it and carry the robot’s weight? Our whiteboard sketches show several ways the hook and linkage could move together.",
+      "opening": "I spent much of our build season designing climbers. Our second robot went to competition without either of the two I worked on. Across three versions of the robot, I did nearly all the CAD for my subsystems in Onshape, built prototypes and helped manufacture parts.",
+      "problem": "How do you get a robot to flip around a rung while it’s hanging from a hook? For our first robot, I designed an over-center climber. The idea was to catch the rung and rotate the robot up and over it.",
       "role": "I wrote our FIRST Impact Award submission and the presentation script, then presented our team’s work. I also volunteered as a judge queuer at a FIRST LEGO League event at WPI.",
       "methods": [
-        "I modeled both climbers in Onshape and built prototypes to compare how different linkages moved the hooks.",
-        "On V2 and V3, I worked on the drive base and the bumpers that surround it. That meant thinking about the whole layout, including the space around the drive modules and the paths for wiring.",
-        "I helped manufacture parts for the robot. The team used my designs on the competition builds."
+        "I built prototypes to compare how different linkages opened and closed the hook. The V1 climber was heavy, complicated and less consistent than I wanted.",
+        "For V2, I designed two climbers with the team. One was dedicated to a Level 1 climb. The other used a flipping motion similar to V1’s to reach Level 3.",
+        "I designed the drive base and bumpers for V2 and V3. I had to leave room for the drive modules at each corner and for the wiring that connected them. I also helped manufacture parts for the team."
       ],
-      "results": "My designs went onto the competition robots. I was also a FIRST Leadership Award semifinalist for Team 190.",
-      "learned": "The climber made me think about how individual parts move together. The drive base made me look at the space other people needed for their parts, too.",
+      "results": "When we weighed V2, the robot was over the limit. We removed both climbers and competed without them.",
+      "learned": "At first, it felt like all the time I’d spent on those climbers had been wasted. I had to learn to let go of a design I cared about when it no longer made sense for the whole robot.",
       "placeholders": [],
       "images": [
         {
