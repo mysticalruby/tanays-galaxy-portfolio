@@ -321,19 +321,6 @@
       "starSize": 4.5
     },
     {
-      "id": "mams-tournament",
-      "name": "Student Organizer: MAMS Math Tournament",
-      "organization": "Massachusetts Academy of Math and Science",
-      "year": "2024",
-      "description": "Co-founded a competitive math tournament for middle and high school students; raised $1,000+ from AoPS, Jane Street, RSM, and The Actuarial Foundation.",
-      "constellation": "Leadership & Community",
-      "verified": true,
-      "rarity": 0.38,
-      "technical": 0.48,
-      "starColor": "#A9B4CF",
-      "starSize": 4
-    },
-    {
       "id": "chess-uscf-td",
       "name": "USCF Tournament Director",
       "organization": "U.S. Chess Federation",

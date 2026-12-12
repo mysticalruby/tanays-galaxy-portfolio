@@ -1320,14 +1320,12 @@
     {
       "slug": "mams-math-tournament",
       "title": "Mass Academy Math Tournament",
-      "subtitle": "Middle & high school invitational · corporate-sponsored",
-      "summary": "Co-founded and ran a competitive math tournament for middle and high school students, raising $1,000+ from AoPS, Jane Street, RSM, and The Actuarial Foundation.",
+      "subtitle": "Co-founder and Logistics & Communications Lead",
+      "summary": "I co-founded a math tournament for 29 students, secured four sponsors and verified every competition problem.",
       "status": "completed",
       "kind": "experience",
-      "organization": "Massachusetts Academy of Math and Science / partner schools",
-      "employmentType": "Co-Founder & Organizer",
+      "organization": "Massachusetts Academy of Math and Science",
       "location": "Massachusetts",
-      "dateRange": "2024 – 2025",
       "cluster": "Leadership & Community",
       "clusterSlug": "leadership-community",
       "tags": [
@@ -1336,61 +1334,30 @@
         "Math Competition",
         "Project Management"
       ],
-      "opening": "Co-founded and executed the Mass Academy Math Tournament (MAMSMT) for middle and high school students. Raised over $1,000 in corporate sponsorship from Art of Problem Solving (AoPS), Jane Street, the Russian School of Mathematics (RSM), and The Actuarial Foundation, then ran end-to-end logistics so the day ran smoothly for every team.",
-      "problem": "How do you design, fund, and operate a student math tournament that schools will approve and sponsors will trust?",
-      "role": "Co-founder and organizer, sponsorship, administrative approval, competition integrity, and full event operations.",
+      "opening": "I co-founded the Mass Academy Math Tournament for middle and high school students. I planned the event from start to finish, handled communications and ran tournament day for 29 participants.",
+      "problem": "How could we organize a math competition for middle and high school students?",
+      "role": "I led logistics and communications and verified every problem before the competition.",
       "methods": [
-        "Authored a comprehensive 20-page operational proposal and secured official administrative and principal approval",
-        "Raised corporate sponsorship from AoPS, Jane Street, RSM, and The Actuarial Foundation ($1,000+)",
-        "Coordinated with teachers, structured student teams, and wrote master hosting scripts",
-        "Verified competition question integrity before the event",
-        "Managed procurement, tracking, and budgeting for food, prizes, and supplies in Microsoft Excel"
+        "I secured sponsorships from Art of Problem Solving (AoPS), Jane Street, the Russian School of Mathematics (RSM) and The Actuarial Foundation.",
+        "I checked every competition problem before students saw it."
       ],
-      "results": "Delivered a fully sponsored competitive math tournament with school approval, structured teams, and a seamless participant experience from check-in through awards.",
-      "learned": "Large student events succeed when fundraising, written proposals, and day-of logistics are treated as one project, not separate afterthoughts.",
+      "results": "29 students participated.",
+      "learned": "",
       "collaborators": [
         {
-          "name": "Arnav Prabhudesai",
-          "href": "https://www.linkedin.com/in/arnav-prabhudesai-b3799b3b7/"
+          "name": "Arnav Prabhudesai"
         },
         {
-          "name": "Ananth Krishna Gomattam",
-          "href": "https://www.linkedin.com/in/ananth-krishna-gomattam-683721344/"
+          "name": "Ananth Krishna Gomattam"
         }
       ],
-      "placeholders": [
-        "Tournament day photo",
-        "Sponsorship / proposal snapshot",
-        "Budget tracking spreadsheet screenshot"
-      ],
-      "images": [
-        {
-          "src": "/images/math-tournament/trophy-1st.png",
-          "alt": "First-place trophy presentation at the Mass Academy Math Tournament",
-          "caption": "Awards: presenting a 1st-place trophy at MAMSMT"
-        },
-        {
-          "src": "/images/math-tournament/trophy-presentation.png",
-          "alt": "Organizer presenting a trophy to an Algonquin Math Team competitor",
-          "caption": "Trophy handoff with a competing math team"
-        },
-        {
-          "src": "/images/math-tournament/organizers-group.png",
-          "alt": "Organizing team group photo in front of the Mass Academy banner",
-          "caption": "Organizing crew: Mass Academy Math Tournament"
-        }
-      ],
+      "placeholders": [],
+      "images": [],
       "skills": [
-        "Project Management",
-        "Corporate Fundraising",
-        "Proposal Writing",
-        "Procurement Logistics",
         "Event Planning",
-        "Microsoft Excel",
         "Team Leadership",
         "Teamwork",
-        "Documentation",
-        "Public Speaking"
+        "Corporate Fundraising"
       ]
     }
   ]
