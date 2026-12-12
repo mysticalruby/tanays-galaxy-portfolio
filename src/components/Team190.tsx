@@ -1,3 +1,4 @@
+import { ProjectIllustration } from "./ProjectIllustration";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
@@ -52,6 +53,8 @@ export function Team190({ project }: { project: Project }) {
         </div>
         {photo("design", "aspect-video")}
       </header>
+
+      <ProjectIllustration slug={project.slug} />
 
       <section className={section}>
         <p className={label}>V1</p>

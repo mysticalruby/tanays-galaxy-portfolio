@@ -1,3 +1,4 @@
+import { ProjectIllustration } from "./ProjectIllustration";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { HelmholtzError } from "./HelmholtzError";
@@ -27,6 +28,8 @@ export function WpiResearch({ project }: { project: Project }) {
         <p className="text-lg leading-8">{project.opening}</p>
         <p className="mt-4 text-sm text-text-muted">{project.dateRange}</p>
       </header>
+
+      <ProjectIllustration slug={project.slug} />
       <section className={`${section} grid items-center gap-8 lg:grid-cols-2`}>
         <div>
           <h2 className={heading}>Starting with a known solution</h2>

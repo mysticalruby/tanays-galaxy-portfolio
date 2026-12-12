@@ -1,3 +1,4 @@
+import { ProjectIllustration } from "./ProjectIllustration";
 import Image from "next/image";
 import { ImpactLedger } from "@/components/community/ImpactLedger";
 import { PhotoWall } from "@/components/community/PhotoWall";
@@ -238,6 +239,8 @@ export function ProjectDetail({ project }: { project: Project }) {
           )}
         </div>
       </header>
+
+      <ProjectIllustration slug={project.slug} />
 
       {project.impact && project.impact.length > 0 && <ImpactLedger stats={project.impact} />}
 
