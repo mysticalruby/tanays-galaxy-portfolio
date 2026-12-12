@@ -144,11 +144,11 @@
       "category": "Coding & Trading",
       "categorySlug": "coding-trading",
       "cells": [
-        "How can speech technology support clearer communication for people with atypical speech, without changing what they mean to say?",
-        "Studied Whisper, Flan-T5, accessibility requirements, and UX needs for users, caregivers, and speech-language pathologists.",
-        "Built a browser app with speech recognition, grammar repair, TTS playback, waveform feedback, and API fallbacks.",
-        "Evaluated transcription quality, latency, and meaning preservation in real-time communication workflows.",
-        "Refined model loading, failure handling, and interface design with accessibility as a core constraint, not an add-on."
+        "How could we make atypical speech easier to understand while keeping the speaker in control of what the app says aloud?",
+        "Our first grammar model sometimes answered questions. We needed a way to detect when a correction changed the meaning.",
+        "I connected recording, transcription, grammar correction and speech playback in the browser.",
+        "On 1,500 clips from 19 speakers outside the training set, word error rate fell from 46.2% for ARTICULATE to 17.4% for ClaraVox v3.",
+        "We added checks for changes in meaning and let speakers review uncertain words before playback."
       ]
     },
     {

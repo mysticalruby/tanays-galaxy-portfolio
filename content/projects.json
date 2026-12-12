@@ -14,18 +14,16 @@
         "Flan-T5",
         "Web App"
       ],
-      "opening": "We built ClaraVox to help people with atypical speech communicate. The app turns a recording into text, suggests grammatical corrections and can read the result aloud.",
-      "problem": "How can speech technology support clearer communication for people with dysarthria, Down syndrome, and other speech-related disabilities, without changing what they mean to say?",
-      "role": "Developed the accessible browser application, integrated speech recognition and language-repair pipelines, and designed human-centered UX for users, caregivers, teachers, and speech-language pathologists.",
+      "opening": "In one test, the input was, “Is the pharmacy open?” Our first grammar model replied, “Yes, the pharmacy is open.” It had turned a question into a claim the speaker never made.",
+      "problem": "How could we make atypical speech easier to understand while keeping the speaker in control of what the app says aloud?",
+      "role": "I built the browser interface and connected the speech recognition and grammar models to the recording and playback controls.",
       "methods": [
-        "Fine-tuned Whisper-based speech recognition",
-        "Flan-T5 for suggested grammar corrections",
-        "Text-to-speech playback pipeline",
-        "High-contrast mode, live waveform feedback, and simplified controls",
-        "Lazy model loading and fallback API handling"
+        "We started with ARTICULATE, our Apps for Good project. For ClaraVox, we fine-tuned Whisper on recordings from the Speech Accessibility Project.",
+        "We retrained Flan-T5 to correct grammar and added checks for changes such as swapped pronouns, missing words and answers to questions.",
+        "When ClaraVox is unsure about a word, it underlines it. The speaker can tap to choose an alternative before playback."
       ],
-      "results": "Our team earned second place in the Congressional App Challenge with ClaraVox.",
-      "learned": "A smoother sentence can still be a worse transcript if it changes what the speaker meant. That made preserving the speaker’s words a central design question for us.",
+      "results": "On the same 1,500 recordings from 19 speakers excluded from training, the original Whisper Small model had a word error rate of 43.3%. Our first prototype scored 46.2%, and ClaraVox v3 brought that down to 17.4%. These figures measure transcription before grammar correction. Our team placed second in the Congressional App Challenge.",
+      "learned": "The pharmacy example changed how I judged a correction. Now I check whether the sentence still asks the same question, names the same person and leaves the speaker free to correct it.",
       "collaborators": [
         {
           "name": "Mohammad Kazem Golji",
@@ -45,9 +43,17 @@
           "label": "Download the original poster"
         }
       ],
-      "websiteUrl": "https://github.com/TanayMangal/Au-text",
-      "websiteLabel": "View the project on GitHub",
+      "websiteUrl": "https://claravox-zeta.vercel.app/",
+      "websiteLabel": "Try ClaraVox",
       "links": [
+        {
+          "href": "https://www.youtube.com/watch?v=r26ZvZLGRdQ",
+          "label": "Watch the demo (2:42)"
+        },
+        {
+          "href": "https://github.com/TanayMangal/ClaraVox",
+          "label": "View code and test results"
+        },
         {
           "href": "https://huggingface.co/PINEAPPLEANANAS/ClaraVox-models",
           "label": "Explore the speech models"
