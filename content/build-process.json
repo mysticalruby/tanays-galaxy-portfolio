@@ -27,16 +27,16 @@
   "projectWalkthroughs": [
     {
       "slug": "fem-quantum-harmonic-oscillator",
-      "title": "FEM Quantum Harmonic Oscillator",
+      "title": "WPI · Quantum harmonic oscillator exercise",
       "href": "/experience/fem-quantum-harmonic-oscillator",
       "category": "Math Modeling",
       "categorySlug": "math-modeling",
       "cells": [
         "How accurately can finite element methods reproduce a quantum system with known analytical energy levels?",
-        "Reviewed the quantum harmonic oscillator, FEM theory, and linear vs. Hermite element tradeoffs.",
+        "I used the oscillator as a preliminary exercise because it has an exact solution.",
         "Implemented spatial discretization, generalized eigenvalue formulation, and both linear and cubic Hermite assemblies.",
         "Compared computed eigenvalues and wavefunctions against known analytical results across mesh sizes.",
-        "Adopted higher-order Hermite elements where fewer DOFs achieved substantially better accuracy."
+        "The cubic Hermite run had a smaller error at the sixth energy level. I documented the quintic case separately."
       ]
     },
     {

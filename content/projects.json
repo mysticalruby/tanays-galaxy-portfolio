@@ -319,9 +319,9 @@
     },
     {
       "slug": "fem-quantum-harmonic-oscillator",
-      "title": "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator",
-      "subtitle": "Turning a quantum equation into a computable model.",
-      "summary": "Numerical physics research comparing linear and Hermite finite elements for the quantum harmonic oscillator, part of the WPI Quantum research group internship.",
+      "title": "The quantum harmonic oscillator",
+      "subtitle": "A preliminary finite element exercise at WPI",
+      "summary": "Before starting my research at WPI, I compared finite element approximations with the exact energy levels and wavefunctions of a quantum harmonic oscillator.",
       "status": "completed",
       "cluster": "Research",
       "clusterSlug": "research-internships",
@@ -333,18 +333,16 @@
         "Scientific Computing",
         "WPI"
       ],
-      "opening": "As part of the research group internship at WPI for Quantum, I used the finite element method to approximate the energy eigenvalues and wavefunctions of the one-dimensional quantum harmonic oscillator. The work compared lower-order linear elements with higher-order Hermite elements, including quintic Hermite bases, and evaluated how numerical choices affect accuracy.",
-      "problem": "How accurately can finite element methods reproduce a quantum system with known analytical energy levels?",
-      "role": "Research intern in the WPI Quantum group, developed and compared FEM implementations, validated results against analytical solutions, and documented numerical tradeoffs in a research paper.",
+      "opening": "I started with the one-dimensional quantum harmonic oscillator because its energy levels are known exactly. That let me measure the error in my code, even when two curves looked identical.",
+      "problem": "How much does the approximation change when I change the functions used to represent the wavefunction on each interval?",
+      "role": "I implemented the finite element calculations and checked the computed energies and wavefunctions against the analytical solution.",
       "methods": [
-        "Spatial discretization of the quantum harmonic oscillator domain",
-        "Generalized eigenvalue formulation",
-        "Linear finite elements (N = 300, L = 8)",
-        "Cubic Hermite finite elements (N = 60, L = 8)",
-        "Comparison with known energy eigenvalues and wavefunction behavior"
+        "I divided the domain into intervals and assembled the matrices for a generalized eigenvalue problem.",
+        "For the comparison shown here, I used linear elements with N = 300 and cubic Hermite elements with N = 60, both at L = 8.",
+        "The linked report covers quintic Hermite elements separately."
       ],
-      "results": "Both approaches reproduced the expected energy spectrum; cubic Hermite elements achieved extremely high accuracy with far fewer degrees of freedom. Linear FEM first six energies: 0.500089, 1.500444, 2.501155, 3.502221, 4.503642, 5.505417. Cubic Hermite: 0.500000, 1.500000, 2.500001, 3.500004, 4.500010, 5.500021.",
-      "learned": "A physical equation becomes a numerical model through domain choice, basis construction, matrix assembly, eigenvalue solution, and rigorous validation against theory.",
+      "results": "The exact sixth energy level is 5.5 in the units I used. My linear calculation gave 5.505417 and the cubic Hermite calculation gave 5.500021. The absolute error fell from 0.005417 to 0.000021 for these two runs.",
+      "learned": "Plotting the wavefunction showed me its shape. Comparing individual energy levels revealed differences too small to see on the plot.",
       "relatedProjects": [
         "wpi-computational-physics-intern"
       ],
@@ -352,10 +350,21 @@
         {
           "src": "/quantum-harmonic-oscillator-quintic-hermite.pdf",
           "title": "Quantum Harmonic Oscillator with Quintic Hermite Finite Elements",
-          "label": "Download QHO paper PDF"
+          "label": "Download the separate quintic Hermite report (PDF)"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/quantum-research/qho-energy-spectrum-fem-vs-exact.png",
+          "alt": "Bar chart comparing QHO dimensionless energy levels for exact, linear FEM (N=300), and Hermite FEM (N=60) across quantum numbers n=0 to 9",
+          "caption": "My preliminary exercise at WPI. The bars compare the oscillator’s exact energy levels with two finite element approximations."
+        },
+        {
+          "src": "/images/quantum-research/cubic-hermite-wavefunction-n2.png",
+          "alt": "Wavefunction ψ_n(x) vs dimensionless position for n=2, with exact (solid) and Hermite FEM (dashed) curves overlapping",
+          "caption": "For the second excited state, the dashed cubic Hermite approximation nearly overlaps the exact wavefunction."
+        }
+      ],
       "placeholders": [],
       "skills": [
         "Mathematical Modeling",
@@ -1131,9 +1140,9 @@
     },
     {
       "slug": "wpi-computational-physics-intern",
-      "title": "Research Intern: Computational Physics & Advanced Modeling",
-      "subtitle": "Worcester Polytechnic Institute",
-      "summary": "Computational-physics research applying mathematical modeling and scientific computing to complex physical systems.",
+      "title": "Computational physics research at WPI",
+      "subtitle": "Research internship with Professor L. R. Ram-Mohan",
+      "summary": "I started with a quantum oscillator, wrote reports to prepare for research and built a model to convert handwritten physics notes into LaTeX.",
       "status": "ongoing",
       "kind": "experience",
       "organization": "Worcester Polytechnic Institute",
@@ -1143,82 +1152,29 @@
       "cluster": "Research & Internships",
       "clusterSlug": "research-internships",
       "tags": [
-        "Computational Physics",
-        "Scientific Computing",
-        "WPI",
-        "Research"
+        "Finite elements",
+        "Computational physics",
+        "LaTeX",
+        "WPI"
       ],
-      "opening": "Conducting computational-physics research under faculty mentorship at Worcester Polytechnic Institute, building foundations in quantum mechanics, advanced materials modeling, and numerical simulation.",
-      "problem": "How can computational tools and mathematical models advance understanding of complex physical systems in early-stage research?",
-      "role": "Research intern developing computational methods, reviewing literature, and contributing to theoretical and numerical analysis with faculty and lab collaborators.",
+      "opening": "I reached out to Professor Ram-Mohan at Worcester Polytechnic Institute because I wanted to learn how to use the finite element method (FEM) in physics. My first exercise was a problem where I could check every answer.",
+      "problem": "The quantum harmonic oscillator has known energy levels and wavefunctions. That gave me a way to test my implementation before I moved on to the group’s research.",
+      "role": "I transcribed thousands of pages of Professor Ram-Mohan’s handwritten notes and built a model to help convert the handwriting into LaTeX.",
       "methods": [
-        "Applying mathematical modeling and numerical methods to physical systems",
-        "Building computational tools for simulation and analysis",
-        "Reviewing research literature and refining methods iteratively",
-        "Collaborating on interpretation of results and next research steps",
-        "Preparing foundations for future research outputs"
+        "I compared linear and Hermite finite elements against the exact solution for the oscillator.",
+        "I wrote short reports to work through the mathematics behind the research. In one exercise, I derived a solution by hand and checked it against a numerical approximation."
       ],
-      "results": "Advancing early-stage computational-physics work across modeling, simulation, and literature-informed method development.",
-      "learned": "Research progress depends as much on careful method refinement and literature grounding as on raw computation.",
+      "results": "The transcription work turned handwritten equations into editable LaTeX. My research with the group is ongoing.",
+      "learned": "Working through a derivation gave me a way to check what my code was computing.",
       "relatedProjects": [
         "fem-quantum-harmonic-oscillator"
       ],
       "placeholders": [],
       "images": [
         {
-          "src": "/images/quantum-research/research-poster-fem-qed-nanostructures.png",
-          "alt": "Research poster: Finite Element Approach to Quantum Field Theory and Feynman Loops in Nanostructures by Tanay Mangal and L. Ramdas Ram-Mohan at WPI",
-          "caption": "Research poster: FEM + QED loop corrections for electron g-factors in nanostructures (Ram-Mohan group, WPI)"
-        },
-        {
-          "src": "/images/quantum-research/g-factor-zeeman-splitting-slide.png",
-          "alt": "Diagram of Zeeman energy splitting into spin-up and spin-down levels as applied magnetic field increases, with ΔE = g μ_B B₀",
-          "caption": "g-factor / Zeeman splitting: degenerate level splits into m_s = ±1/2 under applied B"
-        },
-        {
           "src": "/images/quantum-research/qho-energy-spectrum-fem-vs-exact.png",
           "alt": "Bar chart comparing QHO dimensionless energy levels for exact, linear FEM (N=300), and Hermite FEM (N=60) across quantum numbers n=0 to 9",
-          "caption": "QHO energy spectrum: Exact vs Linear FEM vs Hermite FEM"
-        },
-        {
-          "src": "/images/quantum-research/cubic-hermite-wavefunction-n2.png",
-          "alt": "Wavefunction ψ_n(x) vs dimensionless position for n=2, with exact (solid) and Hermite FEM (dashed) curves overlapping",
-          "caption": "n=2 wavefunction: Cubic Hermite FEM matches exact solution (E=2.5)"
-        },
-        {
-          "src": "/images/quantum-research/eigenvalue-convergence-cubic-hermite.png",
-          "alt": "Log-log plot of relative energy error vs element size h for Cubic Hermite modes n=0–3, tracking O(h⁴) reference slope",
-          "caption": "Cubic Hermite convergence: relative energy error follows O(h⁴)"
-        },
-        {
-          "src": "/images/quantum-research/quintic-c2-hermite-basis-functions.png",
-          "alt": "Plot of Quintic C2 value basis functions Q1 (left value) and Q4 (right value) vs local coordinate t from 0 to 1",
-          "caption": "Quintic C² Hermite value basis functions (Q1 left, Q4 right)"
-        },
-        {
-          "src": "/images/quantum-research/relative-energy-error-vs-dof.png",
-          "alt": "Log-log energy convergence for n=4 comparing relative energy error vs free DOF for Linear P1, Cubic C1, and Quintic C2",
-          "caption": "Energy convergence (n=4): higher-order Hermite bases need far fewer DOF"
-        },
-        {
-          "src": "/images/quantum-research/ordinary-ring-vs-mobius-ring.png",
-          "alt": "3D color-mapped Möbius-ring visualization of a standing-wave / eigenfunction pattern on a twisted ring topology",
-          "caption": "Ring topology visualization: wave pattern on a Möbius-type ring"
-        },
-        {
-          "src": "/images/computational-physics/comsol-temperature-vs-time.png",
-          "alt": "COMSOL point graph of Temperature (K) vs Time (ms) with multi-point heating curves peaking near 3 ms then cooling sharply",
-          "caption": "COMSOL temperature probes: heating to ~1400 K, then rapid cool after ~3 ms"
-        },
-        {
-          "src": "/images/computational-physics/comsol-probe-vs-time.png",
-          "alt": "COMSOL line plot vs Time (ms) rising to a peak near 3 ms then dropping to zero (×10⁻⁴ scale)",
-          "caption": "COMSOL time-history probe: rises through 3 ms, then drops to zero"
-        },
-        {
-          "src": "/images/computational-physics/comsol-heat-flux-vs-arc-length.png",
-          "alt": "COMSOL heat flux (W/m²) vs Arc length (mm) comparing convective and radiative cooling components",
-          "caption": "Heat flux vs arc length: convective and radiative surface cooling components"
+          "caption": "My preliminary exercise at WPI. The bars compare the oscillator’s exact energy levels with two finite element approximations."
         }
       ],
       "skills": [
@@ -1229,7 +1185,8 @@
         "Finite Element Analysis (FEA)",
         "Python (Programming Language)",
         "Data Analysis",
-        "Research Writing"
+        "Research Writing",
+        "LaTeX"
       ]
     },
     {

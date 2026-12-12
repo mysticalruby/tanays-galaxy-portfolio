@@ -34,10 +34,10 @@ const FEATURES: Feature[] = [
     alt: "Brainstorming a six-room building search on a whiteboard",
   },
   {
-    href: "/experience/fem-quantum-harmonic-oscillator",
-    title: "The quantum harmonic oscillator at WPI",
+    href: "/experience/wpi-computational-physics-intern",
+    title: "Computational physics at WPI",
     kind: "Computational physics",
-    result: "I tested linear and cubic Hermite finite elements by comparing the first six energy levels with their exact values.",
+    result: "I started with a quantum oscillator and built a model to help convert handwritten physics notes into LaTeX.",
     img: "/images/quantum-research/qho-energy-spectrum-fem-vs-exact.png",
     alt: "Energy spectrum of the quantum harmonic oscillator, finite elements compared with the exact values",
   },

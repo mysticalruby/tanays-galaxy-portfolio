@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { WpiResearch } from "@/components/WpiResearch";
 import { HiMCM } from "@/components/HiMCM";
 import { Team190 } from "@/components/Team190";
 import { ProjectDetail } from "@/components/ProjectCard";
@@ -51,6 +52,8 @@ export default async function ExperienceDetailPage({ params }: Props) {
         <Team190 project={project} />
       ) : slug === "hiemcm-evacuation-sweep" ? (
         <HiMCM project={project} />
+      ) : slug === "wpi-computational-physics-intern" ? (
+        <WpiResearch project={project} />
       ) : (
         <ProjectDetail project={detail} />
       )}

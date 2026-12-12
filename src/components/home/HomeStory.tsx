@@ -72,8 +72,7 @@ function Hero() {
             I&apos;m interested in aerospace engineering, computational physics and mathematical modeling.
           </p>
           <p className={styles.lede}>
-            I like seeing where the math meets the hardware. At WPI, I compare numerical methods
-            for a quantum oscillator. On FRC Team 190, I designed an over-center climber for our first robot and the drive base and bumpers for the next two.
+            I like seeing where the math meets the hardware. At WPI, I study computational physics with Professor Ram-Mohan. On FRC Team 190, I designed an over-center climber for our first robot and the drive base and bumpers for the next two.
           </p>
           <div className={styles.actions}>
             <ButtonLink href="#selected-work" variant="primary">Selected work</ButtonLink>
