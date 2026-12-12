@@ -617,8 +617,8 @@
     },
     {
       "slug": "etosha-wildlife-optimization",
-      "title": "Etosha Wildlife Protection Optimization Model",
-      "summary": "Conservation optimization across 940 grid cells in Etosha National Park, prioritizing patrols, drones, cameras, and acoustic sensors.",
+      "title": "Wildlife protection in Etosha National Park",
+      "summary": "For our 2026 IMMC submission, I built two models to identify where wildlife needed protection and how far a limited budget could go.",
       "status": "completed",
       "cluster": "Math Modeling",
       "clusterSlug": "math-modeling",
@@ -629,17 +629,16 @@
         "Spatial Modeling",
         "Risk Assessment"
       ],
-      "opening": "Developed a conservation-optimization framework for Etosha National Park, Namibia, to prioritize wildlife-protection resources under limited ranger capacity, funding, and technology. The spatial and temporal model spans 940 5×5 km grid cells, five ecological guilds, and wet/dry seasonal conditions.",
-      "problem": "Where should limited protection resources be placed to reduce poaching, wildfire, habitat pressure, and slow patrol response?",
-      "role": "Built risk assessment, protection-capacity mapping, and resource-allocation planning with reproducible maps and sensitivity analyses.",
+      "opening": "If a camera spots a threat but no ranger can reach the area in time, should that part of the park count as protected? That question shaped how I modeled wildlife protection in Etosha National Park, Namibia.",
+      "problem": "Where could a limited number of rangers, sensors and drones make the biggest difference as conditions changed across the park?",
+      "role": "I designed both models, wrote the Python code, ran the scenarios and wrote the paper we submitted as IMMC Team #17289.",
       "methods": [
-        "940-cell spatial grid with seasonal vulnerability modeling",
-        "Five ecological guilds",
-        "Ranger patrol, drone base, waterhole camera, and acoustic sensor placement optimization",
-        "Scenario-based forecasts and sensitivity analysis"
+        "I divided the park into 940 grid cells and compared threats to five groups of species across wet and dry seasons. Each cell had to meet both detection and response requirements to count as protected.",
+        "I used circuit theory to identify places where few routes connected rangers to high-priority areas.",
+        "I then compared ways to allocate patrols, sensors and drones under different budgets and disruptions, including staff shortages and equipment outages."
       ],
-      "results": "Produced reproducible risk maps and data-informed recommendations for ranger patrols, drone bases, waterhole cameras, and acoustic sensors under capacity constraints. Submitted as IMMC 2026 Team #17289.",
-      "learned": "Conservation optimization must integrate ecology, seasonality, and operational limits, not treat protection as a uniform coverage problem.",
+      "results": "None of the scenarios I tested reached the target protection score of 0.70. The score fell to about 0.37 with fewer staff, compared with 0.45 during a technology outage. These are model estimates for the park, not field measurements.",
+      "learned": "I started by asking where to put equipment. The staffing scenario made me ask a second question about every proposed camera. Who could respond to its alert, and how long would it take them to get there?",
       "collaborators": [
         {
           "name": "Ryan Prendergast",
@@ -657,77 +656,14 @@
       "relatedProjects": [
         "etosha-rhino-patrol-routing"
       ],
-      "websiteUrl": "https://github.com/TanayMangal/Etosha-National-Park",
-      "websiteLabel": "View the IMMC model on GitHub",
       "papers": [
         {
           "src": "/immc-final-paper.pdf",
           "title": "IMMC 2026: Wildlife Conservation in Etosha National Park (Team #17289)",
-          "label": "Download IMMC final paper"
+          "label": "Read the IMMC submission"
         }
       ],
-      "images": [
-        {
-          "src": "/images/immc/IMG_1357.jpg",
-          "alt": "Four IMMC teammates smiling together in a close group photo on a projected display",
-          "caption": "IMMC Team #17289: the modeling squad"
-        },
-        {
-          "src": "/images/immc/IMG_1354.jpg",
-          "alt": "Empty collaborative classroom with multiple projector screens showing the same team group photo",
-          "caption": "War-room setup: team photo looping across the projectors"
-        },
-        {
-          "src": "/images/immc/IMG_1769.jpg",
-          "alt": "Three teammates at a white table with laptops in a glass-walled workspace, one smiling in the foreground",
-          "caption": "Collaborative build session in the modeling workspace"
-        },
-        {
-          "src": "/images/immc/IMG_1766.jpg",
-          "alt": "Teammate focused at a laptop with stickers, phone screen showing an IMMC group chat in the foreground",
-          "caption": "Deep work block: models open, IMMC chat nearby"
-        },
-        {
-          "src": "/images/immc/IMG_1767.jpg",
-          "alt": "Teammate in a navy hoodie resting his chin on his hand beside open laptops in a partitioned workspace",
-          "caption": "Late-afternoon focus during the competition stretch"
-        },
-        {
-          "src": "/images/immc/IMG_1755.jpg",
-          "alt": "Two teammates at a whiteboard labeled Outputs, one drawing while the other smiles",
-          "caption": "Whiteboard break: sketching outputs between model runs"
-        },
-        {
-          "src": "/images/immc/IMG_1751.jpg",
-          "alt": "Three teammates at a dining-hall table with an open laptop showing Google Drive files beside plates of food",
-          "caption": "Working lunch: reviewing shared data folders between bites"
-        },
-        {
-          "src": "/images/immc/IMG_1753.jpg",
-          "alt": "Four-person team selfie at a cafeteria table with breakfast food and an open laptop",
-          "caption": "Team selfie mid-challenge breakfast break"
-        },
-        {
-          "src": "/images/immc/IMG_1764.jpg",
-          "alt": "Four teammates in a diner booth posing with tall stacks of pancakes and whipped cream",
-          "caption": "Pancake recharge after a long modeling block"
-        },
-        {
-          "src": "/images/immc/IMG_1777.jpg",
-          "alt": "Messy overnight room with teammates asleep among laptops, energy drinks, snacks, and an open suitcase",
-          "caption": "Overnight stretch: catching sleep between paper revisions"
-        },
-        {
-          "src": "/images/immc/immc-work-session.webp",
-          "alt": "IMMC team working at a dining hall table with food and a laptop.",
-          "caption": "A working session for IMMC 2026, fueled mostly by dining hall waffles and Froot Loops."
-        },
-        {
-          "src": "/images/immc/immc-team.webp",
-          "alt": "Four teammates standing arm in arm in a brick courtyard.",
-          "caption": "Our IMMC team."
-        }
-      ],
+      "images": [],
       "placeholders": [],
       "skills": [
         "Research Writing",
@@ -744,6 +680,16 @@
         "Spatial Analysis",
         "GIS-Style Mapping",
         "Numerical Simulation"
+      ],
+      "links": [
+        {
+          "href": "https://github.com/TanayMangal/Etosha-National-Park",
+          "label": "Explore both models on GitHub"
+        },
+        {
+          "href": "https://github.com/TanayMangal/Etosha-National-Park/blob/main/figures/06_cost_protection_frontier.png",
+          "label": "Compare scenario results"
+        }
       ]
     },
     {

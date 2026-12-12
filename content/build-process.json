@@ -97,16 +97,16 @@
     },
     {
       "slug": "etosha-wildlife-optimization",
-      "title": "Etosha Wildlife Protection Model",
+      "title": "Wildlife protection in Etosha National Park",
       "href": "/experience/etosha-wildlife-optimization",
       "category": "Math Modeling",
       "categorySlug": "math-modeling",
       "cells": [
-        "Where should limited ranger, drone, camera, and sensor resources go to reduce poaching, wildfire, and habitat pressure?",
-        "Mapped Etosha ecology, five guilds, seasonal vulnerability, and operational capacity constraints.",
-        "Built a 940-cell spatial grid with wet/dry seasonality and optimization for patrols, drones, cameras, and acoustic sensors.",
-        "Ran scenario forecasts and sensitivity analyses on protection capacity and risk assumptions.",
-        "Produced reproducible risk maps and operational placement recommendations under funding limits."
+        "Where could a limited number of rangers, sensors and drones make the biggest difference as conditions changed across the park?",
+        "I compared seasonal threats across 940 cells and five groups of species.",
+        "I wrote two Python models to rank conservation priorities and allocate limited resources.",
+        "I compared the effects of staffing shortages and equipment outages.",
+        "Every scenario fell short of the 0.70 protection target. I documented the results in our IMMC submission."
       ]
     },
     {
