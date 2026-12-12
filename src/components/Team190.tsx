@@ -1,0 +1,80 @@
+import Image from "next/image";
+import type { Project } from "@/types/content";
+
+const label = "font-mono text-sm tracking-wide text-gold";
+const heading = "mt-2 mb-5 font-display text-2xl font-semibold sm:text-3xl";
+const body = "max-w-2xl leading-7 text-text-muted";
+const section = "border-t border-[var(--border-muted)] py-10 sm:py-14";
+
+export function Team190({ project }: { project: Project }) {
+  function photo(tag: string, frame: string, sizes = "(min-width: 768px) 520px, 92vw") {
+    const image = project.images?.find((item) => item.tag === tag);
+    if (!image) return null;
+    return (
+      <figure>
+        <a href={image.src} className={`relative block bg-surface-navy ${frame}`}
+          aria-label={`Open full image. ${image.alt}`}>
+          <Image src={image.src} alt={image.alt} fill sizes={sizes}
+            className="object-contain" priority={tag === "design"} />
+        </a>
+        <figcaption className="mt-2 text-sm leading-6 text-text-muted">{image.caption}</figcaption>
+      </figure>
+    );
+  }
+
+  return (
+    <article className="text-text-primary">
+      <header className="grid items-center gap-8 pb-12 lg:grid-cols-2">
+        <div>
+          <p className={label}>FRC Team 190 · {project.subtitle}</p>
+          <h1 className="my-5 font-display text-3xl font-semibold leading-tight sm:text-5xl">
+            Three versions of a competition robot
+          </h1>
+          <p className={body}>{project.opening}</p>
+          <p className="mt-4 text-sm text-gold">{project.dateRange}</p>
+        </div>
+        {photo("design", "aspect-video")}
+      </header>
+
+      <section className={section}>
+        <p className={label}>V1</p>
+        <h2 className={heading}>Designing the climber</h2>
+        <p className={body}>{project.problem}</p>
+        <p className={`${body} mt-3`}>{project.methods[0]}</p>
+        <div className="mt-7 grid items-start gap-6 md:grid-cols-[1.35fr_1fr]">
+          <div className="space-y-5">
+            {photo("sketch", "aspect-[4/3]", "(min-width: 768px) 615px, 92vw")}
+            <details>
+              <summary className="mb-3 cursor-pointer text-gold">See the team’s load and gear calculations</summary>
+              {photo("review", "aspect-[4/3]")}
+            </details>
+          </div>
+          {photo("parts", "aspect-[3/4]")}
+        </div>
+      </section>
+
+      <section className={`${section} grid items-center gap-8 md:grid-cols-2`}>
+        <div>
+          <p className={label}>V2 &amp; V3</p>
+          <h2 className={heading}>Drive base and bumpers</h2>
+          <p className={body}>{project.methods[1]}</p>
+          <p className={`${body} mt-4`}>{project.methods[2]}</p>
+        </div>
+        {photo("base", "aspect-square")}
+      </section>
+
+      <section className={section}>
+        <p className={label}>Writing and presenting</p>
+        <h2 className={heading}>FIRST Impact Award</h2>
+        <p className={body}>{project.role}</p>
+        <div className="mt-7 grid items-start gap-6 sm:grid-cols-[1fr_1.78fr]">
+          {photo("volunteer", "aspect-[3/4]")}
+          {photo("team", "aspect-[4/3]", "(min-width: 768px) 700px, 92vw")}
+        </div>
+        <p className="mt-8 border-l-2 border-gold pl-4">
+          <strong>Individual recognition</strong> · FIRST Leadership Award semifinalist, Team 190
+        </p>
+      </section>
+    </article>
+  );
+}

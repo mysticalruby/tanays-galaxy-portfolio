@@ -18,7 +18,7 @@ export default function SkillsPage() {
       <ul className="mb-10 divide-y divide-current/20">
         {[
           ["fem-quantum-harmonic-oscillator", "Numerical methods", "Comparing finite element solutions with exact energy levels"],
-          ["frc-team-190", "Mechanical design", "Modeling and prototyping a robot climber"],
+          ["frc-team-190", "Mechanical design", "Designing a climber, drive base and bumpers across three robot versions"],
           ["flo-wrist", "Sensor calibration", "Checking wrist angle readings against physical measurements"],
           ["autonomous-vehicles-boston-emissions", "Spatial modeling", "Estimating how traffic affects air quality across Boston"],
         ].map(([slug, skill, example]) => (

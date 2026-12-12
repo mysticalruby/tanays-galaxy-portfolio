@@ -200,11 +200,11 @@
       "category": "Engineering",
       "categorySlug": "engineering",
       "cells": [
-        "How can a competition team iterate subsystem designs quickly while supporting broader FIRST community outreach?",
-        "Reviewed mechanism requirements, Onshape CAD workflows, and FLL mentorship needs.",
-        "Prototyped and CAD-designed robot subsystems; built FLL kits and practice mats; contributed to Impact and social media teams.",
-        "Gathered teammate feedback through fabrication cycles and competition-season testing.",
-        "Revised designs and outreach materials from real build feedback and community events."
+        "How should the climber hook move and support the robot?",
+        "Compare hook and linkage sketches with the team and review the loads on the claw.",
+        "Model the V1 climber in Onshape and build prototypes.",
+        "Compare how the prototype mechanisms move.",
+        "Design the drive base and bumpers for V2 and V3 and help manufacture the parts."
       ]
     },
     {

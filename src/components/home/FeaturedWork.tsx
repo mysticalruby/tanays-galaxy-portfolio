@@ -13,7 +13,7 @@ const FEATURES: Feature[] = [
     href: "/experience/frc-team-190",
     title: "FRC Team 190",
     kind: "Mechanical design",
-    result: "I worked on CAD models and prototypes for our competition robot’s climbing mechanism.",
+    result: "I designed the V1 climber and the V2 and V3 drive bases and bumpers, then helped manufacture the parts.",
     img: "/images/frc-190/designing-climber-cad.jpg",
     alt: "Working on the climber in Onshape in the robotics lab",
   },

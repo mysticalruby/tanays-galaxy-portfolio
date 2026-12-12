@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { Team190 } from "@/components/Team190";
 import { ProjectDetail } from "@/components/ProjectCard";
 import { getProjectBySlug, projects, exploring } from "@/lib/content";
 
@@ -45,7 +46,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
       >
         ← {inNotebook ? "Back to the notebook" : "Back to experience"}
       </Link>
-      <ProjectDetail project={detail} />
+      {slug === "frc-team-190" ? <Team190 project={project} /> : <ProjectDetail project={detail} />}
     </div>
   );
 }

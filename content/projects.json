@@ -1257,9 +1257,9 @@
     },
     {
       "slug": "frc-team-190",
-      "title": "FRC Team 190 | Robot design and prototyping",
-      "subtitle": "Mass Academy / WPI · Team Member",
-      "summary": "FRC Team 190 member, CAD, prototyping, FLL volunteering, and Impact Award / social media team work.",
+      "title": "FRC Team 190 | Three versions of a competition robot",
+      "subtitle": "Mass Academy at WPI",
+      "summary": "I designed the V1 climber and the bumpers and drive base for V2 and V3. I also wrote and presented our FIRST Impact Award submission.",
       "status": "ongoing",
       "kind": "experience",
       "organization": "FIRST Robotics Competition · Team 190",
@@ -1269,123 +1269,76 @@
       "cluster": "Engineering",
       "clusterSlug": "engineering",
       "tags": [
-        "FRC",
-        "CAD",
         "Onshape",
+        "Mechanical design",
         "Prototyping",
-        "FIRST"
+        "Manufacturing",
+        "FIRST Impact Award"
       ],
-      "opening": "Member of FRC Team 190 at Mass Academy/WPI, contributing CAD and prototyping for robot subsystems, including climber planning for the 2026 game, while supporting outreach through FLL kit builds and competition-season team operations.",
-      "problem": "How can a competition team iterate quickly on subsystem designs while supporting broader FIRST community outreach?",
-      "role": "CAD and prototyping contributor; FLL volunteer; member of Impact Award and Social Media teams.",
+      "opening": "For the first version of our competition robot, I designed the climber. For the next two versions, I designed the bumpers and drive base. I did nearly all the CAD for those subsystems in Onshape, built prototypes and helped manufacture the parts.",
+      "problem": "How would the hook reach the bar, rotate around it and carry the robot’s weight? Our whiteboard sketches show several ways the hook and linkage could move together.",
+      "role": "I wrote our FIRST Impact Award submission and the presentation script, then presented our team’s work. I also volunteered as a judge queuer at a FIRST LEGO League event at WPI.",
       "methods": [
-        "Prototyping and CAD for subsystems in Onshape",
-        "Whiteboard design reviews for the 2026 climber subsystem, claw, T-joint, and load requirements",
-        "Collaborative design iteration with teammates",
-        "Volunteering for FLL teams, building kits and practice mats",
-        "Brainstorming and content work on Impact Award and social media teams"
+        "I designed the V1 climber in Onshape and prototyped different ways to move the hooks.",
+        "On V2 and V3, I worked on the drive base and the bumpers that surround it. That meant thinking about the whole layout, including the space around the drive modules and the paths for wiring.",
+        "I helped manufacture parts for the robot. The team used my designs on the competition builds."
       ],
-      "results": "Hands-on contribution to competition-season engineering and community-facing FIRST outreach.",
-      "learned": "Strong robotics teams combine fast mechanical iteration with clear communication and outreach ownership.",
-      "placeholders": [
-        "Prototype photo",
-        "Outreach event photo"
-      ],
+      "results": "My designs went onto the competition robots. I was also a FIRST Leadership Award semifinalist for Team 190.",
+      "learned": "The climber made me think about how individual parts move together. The drive base made me look at the space other people needed for their parts, too.",
+      "placeholders": [],
       "images": [
         {
-          "src": "/images/frc-190/IMG_1101.jpg",
-          "alt": "Blue and red whiteboard sketches of the climber hook sequence labeled Auto, Teleop, and Endgame",
-          "caption": "Early climber concept: how the hooks move through auto, teleop, and endgame"
+          "src": "/images/frc-190/designing-climber-cad.jpg",
+          "alt": "Tanay working on the climber in Onshape on a laptop in the robotics lab",
+          "caption": "Working on the climber in Onshape in the Team 190 lab.",
+          "tag": "design"
         },
         {
           "src": "/images/frc-190/IMG_1123.jpg",
           "alt": "Whiteboard sketches for FRC 2026 climber receiver, T-joint, and claw requirements",
-          "caption": "Climber planning: receiver, T-joint, and claw constraints for the 2026 game"
-        },
-        {
-          "src": "/images/frc-190/IMG_1125.jpg",
-          "alt": "Whiteboard with a second round of receiver, T-joint, and claw sketches under the Team 190 banners",
-          "caption": "Second pass on the receiver, T-joint, and claw"
-        },
-        {
-          "src": "/images/frc-190/IMG_1126.jpg",
-          "alt": "Side-profile whiteboard sketch of the robot with bumpers, wheels, and a trussed tower",
-          "caption": "Side-profile sketch for fitting the climber around the rest of the robot"
-        },
-        {
-          "src": "/images/frc-190/IMG_1127.jpg",
-          "alt": "Design review at the whiteboard covering climber claw loads and force diagrams",
-          "caption": "Climber design review: axial thrust, torsion, and free-body diagrams"
-        },
-        {
-          "src": "/images/frc-190/IMG_1132.jpg",
-          "alt": "Red whiteboard sketch of the climber receiver redrawn over earlier notes",
-          "caption": "Receiver redesign sketched over the old system-integration notes"
-        },
-        {
-          "src": "/images/frc-190/IMG_1141.jpg",
-          "alt": "Whiteboard with climber sprocket, claw, and gear-ratio calculations for Team 190",
-          "caption": "Climber analysis: sprocket layout, stress math, and gear/sprocket ratios"
-        },
-        {
-          "src": "/images/frc-190/IMG_1120.jpg",
-          "alt": "Onshape sketch of an 18-inch climber hook bar with hooks on both ends and dimensioned holes",
-          "caption": "Turning the hook into a dimensioned Onshape sketch"
-        },
-        {
-          "src": "/images/frc-190/designing-climber-cad.jpg",
-          "alt": "Tanay working on the climber in Onshape on a laptop in the robotics lab",
-          "caption": "Designing the climber in CAD"
+          "caption": "Three ideas for how a linkage could open and close the climber hook.",
+          "tag": "sketch"
         },
         {
           "src": "/images/frc-190/IMG_1384.jpg",
           "alt": "CAD layout of flat climber plates, hooks, links, and brackets with mounting holes",
-          "caption": "Climber plates laid out for cutting"
+          "caption": "The hook profiles, links and mounting plates laid out in CAD.",
+          "tag": "parts"
         },
         {
-          "src": "/images/IMG_3199.png",
-          "alt": "FRC robot or Team 190 build photo",
-          "caption": "Competition-season build"
-        },
-        {
-          "src": "/images/IMG_1317.png",
-          "alt": "Robot chassis with wiring and electronics on the workbench",
-          "caption": "Chassis wiring and electronics"
+          "src": "/images/frc-190/IMG_1141.jpg",
+          "alt": "Whiteboard with climber sprocket, claw, and gear-ratio calculations for Team 190",
+          "caption": "Our team’s design review brought the linkage sketches, sprocket ratios and load calculations onto one board.",
+          "tag": "review"
         },
         {
           "src": "/images/IMG_1316.png",
-          "alt": "Annotated FRC chassis CAD layout showing CAN loop wiring plan",
-          "caption": "CAN loop wiring plan on the chassis layout"
-        },
-        {
-          "src": "/images/IMG_3338.png",
-          "alt": "Whiteboard sketches for robot intake mechanism and rack stack-up",
-          "caption": "Intake design whiteboard: rack and plate stack-up"
+          "alt": "Top view of the drive base with a yellow line tracing the CAN wiring between the four corner modules.",
+          "caption": "The chassis plan shows where the CAN wiring runs inside the drive tubes and where it follows the frame.",
+          "tag": "base"
         },
         {
           "src": "/images/IMG_3200.png",
-          "alt": "FLL volunteering, building kits and practice mats",
-          "caption": "FLL outreach volunteering"
+          "alt": "Tanay wearing a FIRST LEGO League judge queuer badge at WPI.",
+          "caption": "Volunteering as a judge queuer at WPI’s FIRST LEGO League event.",
+          "tag": "volunteer"
         },
         {
           "src": "/images/1000009492.png",
-          "alt": "Team 190 robotics activity photo",
-          "caption": "Team 190 season moment"
+          "alt": "Team 190 teammates in red shirts celebrating together in the stands.",
+          "caption": "Celebrating with Team 190 at competition.",
+          "tag": "team"
         }
       ],
       "skills": [
-        "Prototyping",
-        "Content Idea",
-        "Engineering Drawings",
-        "Engineering Design",
-        "Public Speaking",
-        "Structural Analysis",
-        "Documentation",
         "Computer-Aided Design (CAD)",
-        "Teamwork",
-        "Milling",
         "Onshape",
-        "Experimental Design"
+        "Engineering Design",
+        "Prototyping",
+        "Manufacturing",
+        "Documentation",
+        "Public Speaking",
+        "Teamwork"
       ]
     },
     {

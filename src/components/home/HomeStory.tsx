@@ -73,7 +73,7 @@ function Hero() {
           </p>
           <p className={styles.lede}>
             I like seeing where the math meets the hardware. At WPI, I compare numerical methods
-            for a quantum oscillator. On FRC Team 190, I design and prototype parts for a robot climber.
+            for a quantum oscillator. On FRC Team 190, I designed the climber for one robot and the drive base and bumpers for the next two versions.
           </p>
           <div className={styles.actions}>
             <ButtonLink href="#selected-work" variant="primary">Selected work</ButtonLink>
