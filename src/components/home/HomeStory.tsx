@@ -19,9 +19,9 @@ const NAME = site.name;
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
 const NEXT_STOPS = [
-  { href: "/experience", label: "Experience", note: "Every project, paper and team, with photos" },
-  { href: "/awards", label: "Awards", note: "A chess board you can play against" },
-  { href: "/skills", label: "Skills", note: "A terminal you can type into" },
+  { href: "/experience", label: "Experience", note: "Projects, research and team roles" },
+  { href: "/awards", label: "Awards", note: "Competition results and recognition" },
+  { href: "/skills", label: "Skills", note: "Tools and methods I’ve used" },
   { href: "/exploring", label: "Exploring", note: "My notebook of things I am learning" },
   { href: "/contact", label: "Contact", note: "Email, LinkedIn and my résumé" },
 ];
@@ -43,7 +43,7 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
         >
-          Mass Academy at WPI · Shrewsbury, MA
+          Mass Academy at WPI · Class of 2027
         </motion.p>
         <h1 className={styles.name} aria-label={NAME}>
           {NAME.split(" ").map((word, wi) => (
@@ -69,14 +69,12 @@ function Hero() {
           transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
         >
           <p className={styles.lede}>
-            Hi, I&apos;m Tanay, a senior at the Massachusetts Academy of Math and Science at WPI. Most of what I
-            work on ends up somewhere between math, engineering and aerospace, because the problems I like best
-            are the ones where the math has to turn into something that works, whether that is a model, a
-            simulation or a thing I can hold.
+            I&apos;m a student interested in aerospace engineering.
+            I study how accurately a computer can model a quantum oscillator, and I design
+            and prototype robot parts with FRC Team 190.
           </p>
           <div className={styles.actions}>
             <ButtonLink href="/experience" variant="primary">See my work</ButtonLink>
-            <ButtonLink href={site.academicsUrl} variant="secondary" external>Academics site ↗</ButtonLink>
             <ButtonLink href="/resume" variant="secondary">Résumé</ButtonLink>
           </div>
         </motion.div>
@@ -109,8 +107,8 @@ function Hero() {
         />
       </motion.div>
 
-      <motion.a href="#chapters" className={styles.scrollCue} style={{ opacity: fade }} aria-label="Scroll to the next section">
-        <span>Scroll slowly for the best effect</span>
+      <motion.a href="#selected-work" className={styles.scrollCue} style={{ opacity: fade }} aria-label="Jump to selected work">
+        <span>Selected work</span>
         <span className={styles.cueLine} aria-hidden />
       </motion.a>
     </section>
@@ -268,7 +266,7 @@ export function HomeStory() {
         ))}
         <div className={`${styles.flight} ${styles.launch}`} data-flight="launch">
           <div className={styles.flightStage}>
-            <p className={`${styles.flightTitle} ${styles.revealUp}`}>That&apos;s the tour.</p>
+            <p className={`${styles.flightTitle} ${styles.revealUp}`}>Outside of school</p>
           </div>
         </div>
       </div>
