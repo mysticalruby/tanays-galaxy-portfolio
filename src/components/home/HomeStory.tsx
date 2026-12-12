@@ -69,13 +69,13 @@ function Hero() {
           transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
         >
           <p className={styles.lede}>
-            I&apos;m a student interested in aerospace engineering.
+            I&apos;m a high school senior interested in aerospace engineering.
             I study how accurately a computer can model a quantum oscillator, and I design
             and prototype robot parts with FRC Team 190.
           </p>
           <div className={styles.actions}>
             <ButtonLink href="/experience" variant="primary">See my work</ButtonLink>
-            <ButtonLink href="/resume" variant="secondary">Résumé</ButtonLink>
+            <ButtonLink href="/contact#resume" variant="secondary">Résumé</ButtonLink>
           </div>
         </motion.div>
       </motion.div>
