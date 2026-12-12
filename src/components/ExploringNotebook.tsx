@@ -24,7 +24,7 @@ export function ExploringNotebook() {
   if (leftover.length) groups.push({ name: "Other", topics: leftover });
 
   let n = 0;
-  const numbered = groups.map((g) => ({ ...g, topics: g.topics.map((t) => ({ topic: t, num: ++n })) }));
+  const numbered = groups.filter((group) => group.topics.length > 0).map((g) => ({ ...g, topics: g.topics.map((t) => ({ topic: t, num: ++n })) }));
   const [active, setActive] = useState<string>(numbered[0]?.topics[0]?.topic.id ?? "");
 
   useEffect(() => {
