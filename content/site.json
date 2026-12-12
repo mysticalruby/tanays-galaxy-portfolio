@@ -40,7 +40,7 @@
   "rocketModules": [
     {
       "label": "About Me",
-      "href": "/about"
+      "href": "/#about"
     },
     {
       "label": "Experience",

@@ -12,12 +12,12 @@
           "name": "Artificial Intelligence (AI)",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform"
+            "ClaraVox"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "articulate"
+            "claravox"
           ]
         },
         {
@@ -25,13 +25,13 @@
           "name": "Machine Learning",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform",
+            "ClaraVox",
             "M3C: Economic and Behavioral Impacts of Sports Gambling"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
-            "articulate",
+            "claravox",
             "m3c-sports-gambling"
           ]
         },
@@ -40,12 +40,12 @@
           "name": "Natural Language Processing (NLP)",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform"
+            "ClaraVox"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "articulate"
+            "claravox"
           ]
         },
         {
@@ -53,12 +53,12 @@
           "name": "Transformers",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform"
+            "ClaraVox"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "articulate"
+            "claravox"
           ]
         },
         {
@@ -66,12 +66,12 @@
           "name": "Whisper",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform"
+            "ClaraVox"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "articulate"
+            "claravox"
           ]
         },
         {
@@ -79,12 +79,12 @@
           "name": "Hugging Face Products",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform"
+            "ClaraVox"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "articulate"
+            "claravox"
           ]
         }
       ]
@@ -100,9 +100,9 @@
           "name": "Python (Programming Language)",
           "meaning": "Demonstrated across 9 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform",
+            "ClaraVox",
             "Algorithmic Trading System: IMC Prosperity Competition",
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "M3C: Economic and Behavioral Impacts of Sports Gambling",
             "HiMCM 2025: Firefighter Building Sweep Model",
@@ -113,7 +113,7 @@
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
           "projectSlugs": [
-            "articulate",
+            "claravox",
             "imc-prosperity-trading",
             "autonomous-vehicles-boston-emissions",
             "etosha-wildlife-optimization",
@@ -129,12 +129,12 @@
           "name": "API Development",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform"
+            "ClaraVox"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "articulate"
+            "claravox"
           ]
         },
         {
@@ -168,21 +168,21 @@
           "name": "Documentation",
           "meaning": "Demonstrated across 11 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform",
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "ClaraVox",
+            "STATERA | A wearable balance prototype",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "M3C: Economic and Behavioral Impacts of Sports Gambling",
             "Flo-Wrist | A wrist angle sensor and feedback prototype",
             "HiMCM 2025: Firefighter Building Sweep Model",
             "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator",
-            "FIRST Robotics Competition: Team 190",
-            "Co-Founder & Programs and Education Lead"
+            "FRC Team 190 | Robot design and prototyping",
+            "Tech Awareness Association"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
           "projectSlugs": [
-            "articulate",
+            "claravox",
             "gvs-balance-glasses",
             "autonomous-vehicles-boston-emissions",
             "etosha-wildlife-optimization",
@@ -207,7 +207,7 @@
           "name": "Mathematical Modeling",
           "meaning": "Demonstrated across 8 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "M3C: Economic and Behavioral Impacts of Sports Gambling",
             "HiMCM 2025: Firefighter Building Sweep Model",
@@ -336,7 +336,7 @@
           "meaning": "Demonstrated across 9 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "Algorithmic Trading System: IMC Prosperity Competition",
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "M3C: Economic and Behavioral Impacts of Sports Gambling",
             "Flo-Wrist | A wrist angle sensor and feedback prototype",
@@ -362,8 +362,8 @@
           "name": "Data Collection",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "STATERA | A wearable balance prototype",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure"
           ],
@@ -415,7 +415,7 @@
           "name": "Data Visualization",
           "meaning": "Demonstrated across 5 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "HiMCM 2025: Firefighter Building Sweep Model",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure",
@@ -465,7 +465,7 @@
           "name": "Graph Theory",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Coverage-Oriented Patrol Routing for Rhino Anti-Poaching in Etosha",
             "HiMCM 2025: Firefighter Building Sweep Model",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure"
@@ -512,7 +512,7 @@
           "name": "Resource Allocation",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "Coverage-Oriented Patrol Routing for Rhino Anti-Poaching in Etosha",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure"
@@ -588,7 +588,7 @@
           "name": "Diffusion",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -603,9 +603,9 @@
           "name": "Experimental Design",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "STATERA | A wearable balance prototype",
             "Flo-Wrist | A wrist angle sensor and feedback prototype",
-            "FIRST Robotics Competition: Team 190"
+            "FRC Team 190 | Robot design and prototyping"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -629,7 +629,7 @@
           "meaning": "Demonstrated across 3 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "Flo-Wrist | A wrist angle sensor and feedback prototype",
-            "FIRST Robotics Competition: Team 190"
+            "FRC Team 190 | Robot design and prototyping"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -643,9 +643,9 @@
           "name": "Computer-Aided Design (CAD)",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "STATERA | A wearable balance prototype",
             "Flo-Wrist | A wrist angle sensor and feedback prototype",
-            "FIRST Robotics Competition: Team 190"
+            "FRC Team 190 | Robot design and prototyping"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -660,9 +660,9 @@
           "name": "Onshape",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "STATERA | A wearable balance prototype",
             "Flo-Wrist | A wrist angle sensor and feedback prototype",
-            "FIRST Robotics Competition: Team 190"
+            "FRC Team 190 | Robot design and prototyping"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -677,9 +677,9 @@
           "name": "Structural Analysis",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "STATERA | A wearable balance prototype",
             "Flo-Wrist | A wrist angle sensor and feedback prototype",
-            "FIRST Robotics Competition: Team 190"
+            "FRC Team 190 | Robot design and prototyping"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -694,9 +694,9 @@
           "name": "Prototyping",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "STATERA | A wearable balance prototype",
             "M3C: Economic and Behavioral Impacts of Sports Gambling",
-            "FIRST Robotics Competition: Team 190"
+            "FRC Team 190 | Robot design and prototyping"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -711,9 +711,9 @@
           "name": "Engineering Drawings",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "STATERA | A wearable balance prototype",
             "Flo-Wrist | A wrist angle sensor and feedback prototype",
-            "FIRST Robotics Competition: Team 190"
+            "FRC Team 190 | Robot design and prototyping"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -728,7 +728,7 @@
           "name": "Ergonomics",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "STATERA | A wearable balance prototype",
             "Flo-Wrist | A wrist angle sensor and feedback prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -756,7 +756,7 @@
           "name": "Milling",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "FIRST Robotics Competition: Team 190"
+            "FRC Team 190 | Robot design and prototyping"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -769,7 +769,7 @@
           "name": "Tech Repair",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder & Programs and Education Lead"
+            "Tech Awareness Association"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -790,7 +790,7 @@
           "name": "Embedded Systems",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "STATERA | A wearable balance prototype",
             "Flo-Wrist | A wrist angle sensor and feedback prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -805,7 +805,7 @@
           "name": "Printed Circuit Board (PCB) Design",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation"
+            "STATERA | A wearable balance prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -831,7 +831,7 @@
           "name": "Wearable Technology",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "STATERA | A wearable balance prototype",
             "Flo-Wrist | A wrist angle sensor and feedback prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -846,7 +846,7 @@
           "name": "Galvanic Vestibular Stimulation",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation"
+            "STATERA | A wearable balance prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -859,12 +859,12 @@
           "name": "Assistive Technology",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform"
+            "ClaraVox"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "articulate"
+            "claravox"
           ]
         }
       ]
@@ -880,7 +880,7 @@
           "name": "Research Writing",
           "meaning": "Demonstrated across 9 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "Coverage-Oriented Patrol Routing for Rhino Anti-Poaching in Etosha",
             "M3C: Economic and Behavioral Impacts of Sports Gambling",
@@ -907,7 +907,7 @@
           "name": "LaTeX",
           "meaning": "Demonstrated across 9 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "Coverage-Oriented Patrol Routing for Rhino Anti-Poaching in Etosha",
             "M3C: Economic and Behavioral Impacts of Sports Gambling",
@@ -915,7 +915,7 @@
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure",
             "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator",
-            "Co-Founder & Programs and Education Lead"
+            "Tech Awareness Association"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
@@ -936,23 +936,23 @@
           "name": "Teamwork",
           "meaning": "Demonstrated across 12 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform",
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "ClaraVox",
+            "STATERA | A wearable balance prototype",
             "Algorithmic Trading System: IMC Prosperity Competition",
-            "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
+            "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
             "Etosha Wildlife Protection Optimization Model",
             "M3C: Economic and Behavioral Impacts of Sports Gambling",
             "HiMCM 2025: Firefighter Building Sweep Model",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
-            "FIRST Robotics Competition: Team 190",
-            "Co-Founder & Programs and Education Lead",
-            "Co-Founder: Mass Academy Math Tournament (MAMSMT)",
-            "2nd Dan Black Belt / Former Instructor"
+            "FRC Team 190 | Robot design and prototyping",
+            "Tech Awareness Association",
+            "Mass Academy Math Tournament",
+            "Taekwondo | Second-degree black belt and former instructor"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
           "projectSlugs": [
-            "articulate",
+            "claravox",
             "gvs-balance-glasses",
             "imc-prosperity-trading",
             "autonomous-vehicles-boston-emissions",
@@ -972,7 +972,7 @@
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "Algorithmic Trading System: IMC Prosperity Competition",
-            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
+            "Mass Academy Math Tournament"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -986,17 +986,17 @@
           "name": "Public Speaking",
           "meaning": "Demonstrated across 6 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform",
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "ClaraVox",
+            "STATERA | A wearable balance prototype",
             "Flo-Wrist | A wrist angle sensor and feedback prototype",
-            "FIRST Robotics Competition: Team 190",
-            "Co-Founder & Programs and Education Lead",
-            "2nd Dan Black Belt / Former Instructor"
+            "FRC Team 190 | Robot design and prototyping",
+            "Tech Awareness Association",
+            "Taekwondo | Second-degree black belt and former instructor"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
           "projectSlugs": [
-            "articulate",
+            "claravox",
             "gvs-balance-glasses",
             "flo-wrist",
             "frc-team-190",
@@ -1009,13 +1009,13 @@
           "name": "User-centered Design",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE: AI-Powered Speech Accessibility Platform",
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation"
+            "ClaraVox",
+            "STATERA | A wearable balance prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
-            "articulate",
+            "claravox",
             "gvs-balance-glasses"
           ]
         },
@@ -1024,7 +1024,7 @@
           "name": "Poster Design",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation"
+            "STATERA | A wearable balance prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -1037,8 +1037,8 @@
           "name": "Teaching",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder & Programs and Education Lead",
-            "2nd Dan Black Belt / Former Instructor"
+            "Tech Awareness Association",
+            "Taekwondo | Second-degree black belt and former instructor"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1052,7 +1052,7 @@
           "name": "Project Management",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
+            "Mass Academy Math Tournament"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1065,7 +1065,7 @@
           "name": "Corporate Fundraising",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
+            "Mass Academy Math Tournament"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1078,7 +1078,7 @@
           "name": "Proposal Writing",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
+            "Mass Academy Math Tournament"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1091,7 +1091,7 @@
           "name": "Procurement Logistics",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
+            "Mass Academy Math Tournament"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -1104,7 +1104,7 @@
           "name": "Event Planning",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
+            "Mass Academy Math Tournament"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1117,7 +1117,7 @@
           "name": "Microsoft Excel",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
+            "Mass Academy Math Tournament"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1130,7 +1130,7 @@
           "name": "Taekwondo",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "2nd Dan Black Belt / Former Instructor"
+            "Taekwondo | Second-degree black belt and former instructor"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",

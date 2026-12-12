@@ -473,7 +473,7 @@ function ExperienceIndex({
     : [];
 
   return (
-    <section className="mt-10">
+    <section id="experience-index" className="mt-10 scroll-mt-24">
       <h2 className="font-display text-2xl font-semibold text-text-primary">
         Experience index
       </h2>

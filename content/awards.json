@@ -13,6 +13,7 @@
     "Discipline & Personal Achievement": "#A9B4CF"
   },
   "featuredAwardIds": [
+    "claravox-app-challenge",
     "hanmadang-team-silver",
     "himcm-meritorious",
     "mtfc-finalist",
@@ -21,6 +22,18 @@
     "m3c-top-20"
   ],
   "awards": [
+    {
+      "id": "claravox-app-challenge",
+      "name": "Second place in the Congressional App Challenge",
+      "organization": "Congressional App Challenge",
+      "description": "My team built ClaraVox, a web app that transcribes atypical speech and can read it aloud.",
+      "constellation": "Engineering & Robotics",
+      "verified": false,
+      "rarity": 0.8,
+      "technical": 0.9,
+      "starColor": "#F4F6FB",
+      "starSize": 6
+    },
     {
       "id": "purple-comet-1st",
       "name": "1st Place: Massachusetts High School Small Team",

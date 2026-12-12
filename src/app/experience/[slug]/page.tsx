@@ -1,8 +1,10 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ProjectDetail } from "@/components/ProjectCard";
-import { getProjectBySlug, projects } from "@/lib/content";
+import { getProjectBySlug, projects, exploring } from "@/lib/content";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -27,15 +29,23 @@ export default async function ExperienceDetailPage({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  const inNotebook = exploring.topics.some((topic) => topic.id === slug);
+  const paper = "MTFC_AV_Policy.pdf";
+  const detail = slug === "autonomous-vehicles-boston-emissions" &&
+    existsSync(join(process.cwd(), "public", paper))
+    ? { ...project, papers: [{ src: "/" + paper, title: project.title,
+        label: "Download the 2026 MTFC paper (Team 23915)", fullWidth: true }] }
+    : project;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <Link
-        href="/experience"
+        href={inNotebook ? "/exploring#" + slug : "/experience"}
         className="mb-8 inline-flex min-h-[44px] items-center text-sm text-blue hover:underline"
       >
-        ← Back to experience
+        ← {inNotebook ? "Back to the notebook" : "Back to experience"}
       </Link>
-      <ProjectDetail project={project} />
+      <ProjectDetail project={detail} />
     </div>
   );
 }

@@ -3,11 +3,12 @@
     {
       "slug": "research-internships",
       "name": "Research",
-      "description": "Computational physics at WPI",
+      "description": "Quantum mechanics and metal additive manufacturing at WPI",
       "color": "#A9B4CF",
       "imageSrc": "/images/celestial/Mercury.png",
       "projectSlugs": [
-        "fem-quantum-harmonic-oscillator"
+        "fem-quantum-harmonic-oscillator",
+        "wpi-metal-am-research-intern"
       ],
       "orbitRadius": 90,
       "orbitDuration": 20,
@@ -21,13 +22,9 @@
       "color": "#A9B4CF",
       "imageSrc": "/images/celestial/Mars.png",
       "projectSlugs": [
-        "himcm-graph-diffusion",
-        "hiemcm-evacuation-sweep",
-        "penny-phase-out-model",
         "autonomous-vehicles-boston-emissions",
-        "etosha-wildlife-optimization",
-        "etosha-rhino-patrol-routing",
-        "m3c-sports-gambling"
+        "hiemcm-evacuation-sweep",
+        "etosha-wildlife-optimization"
       ],
       "orbitRadius": 150,
       "orbitDuration": 23,
@@ -36,13 +33,12 @@
     },
     {
       "slug": "coding-trading",
-      "name": "Coding & Trading",
-      "description": "Software, AI systems, and algorithmic markets",
+      "name": "Accessible software",
+      "description": "Speech technology and accessibility",
       "color": "#A9B4CF",
       "imageSrc": "/images/celestial/Venus.png",
       "projectSlugs": [
-        "articulate",
-        "imc-prosperity-trading"
+        "claravox"
       ],
       "orbitRadius": 210,
       "orbitDuration": 29,
@@ -56,9 +52,9 @@
       "color": "#FFB63B",
       "imageSrc": "/images/celestial/Jupiter.png",
       "projectSlugs": [
+        "frc-team-190",
         "gvs-balance-glasses",
-        "flo-wrist",
-        "frc-team-190"
+        "flo-wrist"
       ],
       "orbitRadius": 270,
       "orbitDuration": 34,

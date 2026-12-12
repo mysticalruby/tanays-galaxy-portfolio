@@ -10,9 +10,10 @@ type Topic = (typeof exploring.topics)[number];
 
 /** Notebook sections, in order. Topics not listed here go in "Other". */
 const SECTIONS: { name: string; ids: string[] }[] = [
-  { name: "Simulation", ids: ["computational-physics", "fem", "multiphysics", "openrocket"] },
-  { name: "Hardware", ids: ["cad", "circuit-design", "arduino"] },
-  { name: "Software and data", ids: ["matlab", "data-viz", "gis", "latex"] },
+  { name: "On my workbench", ids: ["edf"] },
+  { name: "Video projects", ids: ["breakthrough", "scudem"] },
+  { name: "Modeling notes", ids: ["himcm-graph-diffusion","penny-phase-out-model","etosha-rhino-patrol-routing","m3c-sports-gambling","imc-prosperity-trading"] },
+  { name: "Simulation", ids: ["openrocket", "fem", "multiphysics"] },
   { name: "Kitchen", ids: ["cooking"] },
 ];
 
@@ -69,7 +70,7 @@ export function ExploringNotebook() {
                 key={topic.id}
                 id={topic.id}
                 data-entry
-                className={styles.entry}
+                className={styles.entry} style={{ scrollMarginTop: "6rem" }}
                 initial={reduce ? false : { opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -93,28 +94,23 @@ export function ExploringNotebook() {
 
                 <div className={styles.cols}>
                   <div>
-                    <h4>Why I&apos;m looking at it</h4>
+                    <h4>The question</h4>
                     <p>{topic.overview}</p>
                   </div>
                   <div>
-                    <h4>Where I am</h4>
+                    <h4>What I’m learning</h4>
                     <p>{topic.learning}</p>
                   </div>
                 </div>
 
-                <ul className={styles.checklist} aria-label="Progress">
-                  <li className={styles.done}>
-                    <span className={styles.box} aria-hidden>✓</span>
-                    <span>First few tutorials</span>
-                  </li>
-                  <li>
-                    <span className={styles.box} aria-hidden />
-                    <span>
-                      <span className={styles.nextLabel}>Next</span>
-                      {topic.nextSteps}
-                    </span>
-                  </li>
-                </ul>
+                {topic.href && (
+                  <a href={topic.href} className="mt-5 inline-block text-blue underline underline-offset-4">
+                    {topic.linkLabel} →
+                  </a>
+                )}
+                {topic.nextSteps && (
+                  <p className="mt-4"><span className={styles.nextLabel}>Next</span> {topic.nextSteps}</p>
+                )}
               </motion.article>
             ))}
           </section>

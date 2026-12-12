@@ -11,34 +11,14 @@
         "relatedLabel": null,
         "items": [
           {
-            "id": "cooking-basbousa-tray",
-            "caption": "Syrup-soaked gulab jamun cake with pistachios, almonds, and rose petals.",
-            "imageSrc": "/images/food/IMG_0406.jpg"
-          },
-          {
-            "id": "cooking-basbousa-pan",
-            "caption": "Gulab jamun squares with pistachios, almonds and rose petals.",
-            "imageSrc": "/images/food/IMG_0408.jpg"
-          },
-          {
             "id": "cooking-hi-mom-cake",
             "caption": "I spelled out HiMCM in almonds on a chocolate cake for my team.",
             "imageSrc": "/images/food/IMG_0618.jpg"
           },
           {
-            "id": "cooking-nutella-pancake",
-            "caption": "A Nutella-filled pancake.",
-            "imageSrc": "/images/food/IMG_0865.jpg"
-          },
-          {
-            "id": "cooking-sweet-potato-bake",
-            "caption": "Cheesy sweet potato bake. I made enough for leftovers.",
-            "imageSrc": "/images/food/IMG_1049.jpg"
-          },
-          {
-            "id": "cooking-ice-cream-sundae",
-            "caption": "Vanilla ice cream with chocolate and strawberry syrup.",
-            "imageSrc": "/images/food/IMG_3031.jpg"
+            "id": "cooking-basbousa-tray",
+            "caption": "Syrup-soaked gulab jamun cake with pistachios, almonds, and rose petals.",
+            "imageSrc": "/images/food/IMG_0406.jpg"
           },
           {
             "id": "cooking-nut-cookies",
@@ -49,11 +29,6 @@
             "id": "cooking-creamy-rotini",
             "caption": "Creamy tomato rotini.",
             "imageSrc": "/images/food/IMG_3094.jpg"
-          },
-          {
-            "id": "cooking-veggie-egg-scramble",
-            "caption": "I mixed up the steps and ended up with scrambled eggs, peppers and onions.",
-            "imageSrc": "/images/food/IMG_3315.jpg"
           }
         ]
       },
@@ -71,22 +46,10 @@
             "embedTitle": "Desmos graph 1"
           },
           {
-            "id": "desmos-2",
-            "caption": "The overlapping lines reminded me of a spiderweb.",
-            "embedUrl": "https://www.desmos.com/calculator/d9080e2e48?embed",
-            "embedTitle": "Desmos graph 2"
-          },
-          {
             "id": "desmos-3",
             "caption": "At this zoom level, the graph looks like a 3D landscape. Change the scale and the illusion disappears.",
             "embedUrl": "https://www.desmos.com/calculator/bf8ce2e201?embed",
             "embedTitle": "Desmos graph 3"
-          },
-          {
-            "id": "desmos-4",
-            "caption": "My unfinished attempt to recreate the periodic table.",
-            "embedUrl": "https://www.desmos.com/calculator/2cb10798d0?embed",
-            "embedTitle": "Desmos graph 4"
           },
           {
             "id": "desmos-5",
@@ -95,90 +58,10 @@
             "embedTitle": "Desmos graph 5"
           },
           {
-            "id": "desmos-6",
-            "caption": "The pattern looks like a QR code, though it doesn’t encode anything.",
-            "embedUrl": "https://www.desmos.com/calculator/5904fb5196?embed",
-            "embedTitle": "Desmos graph 6"
-          },
-          {
-            "id": "desmos-7",
-            "caption": "A pattern I found while experimenting in Desmos.",
-            "embedUrl": "https://www.desmos.com/calculator/04d24bd12b?embed",
-            "embedTitle": "Desmos graph 7"
-          },
-          {
-            "id": "desmos-8",
-            "caption": "A complicated pattern from one trigonometric function.",
-            "embedUrl": "https://www.desmos.com/calculator/7nr2ygxl3j?embed",
-            "embedTitle": "Desmos graph 8"
-          },
-          {
             "id": "desmos-9",
             "caption": "An experiment with nested sine functions.",
             "embedUrl": "https://www.desmos.com/calculator/zx7ejutjft?embed",
             "embedTitle": "Desmos graph 9"
-          },
-          {
-            "id": "desmos-10",
-            "caption": "Sine and cosine patterns that remind me of the lettering on a Minecraft enchanting table.",
-            "embedUrl": "https://www.desmos.com/calculator/djjydjv8my?embed",
-            "embedTitle": "Desmos graph 10"
-          },
-          {
-            "id": "desmos-11",
-            "caption": "Another experiment with repeated patterns.",
-            "embedUrl": "https://www.desmos.com/calculator/o6kihswewg?embed",
-            "embedTitle": "Desmos graph 11"
-          },
-          {
-            "id": "desmos-12",
-            "caption": "A variation on a wave.",
-            "embedUrl": "https://www.desmos.com/calculator/hwy8yekqdy?embed",
-            "embedTitle": "Desmos graph 12"
-          },
-          {
-            "id": "desmos-13",
-            "caption": "A sketch from my Desmos notebook.",
-            "embedUrl": "https://www.desmos.com/calculator/nlhllz2ihl?embed",
-            "embedTitle": "Desmos graph 13"
-          }
-        ]
-      },
-      {
-        "id": "math-whiteboards",
-        "title": "Math for fun",
-        "description": "Number theory I end up working through on whiteboards and scratch paper.",
-        "relatedHref": null,
-        "relatedLabel": null,
-        "items": [
-          {
-            "id": "math-totient",
-            "caption": "Working out φ(105) by multiplying 105 by (1 − 1/p) for each prime factor, which knocks out every number that shares a factor with 105 and leaves 48.",
-            "imageSrc": "/images/about/totient-105-whiteboard.webp"
-          },
-          {
-            "id": "math-factorial-square",
-            "caption": "Scratch work on when n! + 1 is a perfect square, so n! = m² − 1 = (m+1)(m−1). The only known answers are n = 4, 5 and 7.",
-            "imageSrc": "/images/about/factorial-square-scratch-work.webp"
-          }
-        ]
-      },
-      {
-        "id": "builds-for-fun",
-        "title": "Builds for fun",
-        "description": "Small things I make when I want to see if they will work.",
-        "relatedHref": null,
-        "relatedLabel": null,
-        "items": [
-          {
-            "id": "fun-bridge",
-            "caption": "A popsicle-stick bridge I built for fun, which held up better than the pile of leftover sticks next to it would suggest.",
-            "imageSrc": "/images/about/popsicle-stick-bridge.webp"
-          },
-          {
-            "id": "fun-arduino",
-            "caption": "An Arduino Mega wired to a breadboard with LEDs and push buttons.",
-            "imageSrc": "/images/about/arduino-breadboard.webp"
           }
         ]
       }

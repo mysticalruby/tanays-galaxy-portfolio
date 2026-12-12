@@ -1,11 +1,11 @@
 {
   "projects": [
     {
-      "slug": "articulate",
-      "title": "ARTICULATE: AI-Powered Speech Accessibility Platform",
-      "summary": "Browser-based communication tool that transcribes atypical speech, repairs grammar while preserving meaning, and supports text-to-speech playback.",
+      "slug": "claravox",
+      "title": "ClaraVox",
+      "summary": "A web app that transcribes atypical speech and reads the text aloud. Our team placed second in the Congressional App Challenge.",
       "status": "completed",
-      "cluster": "Coding & Trading",
+      "cluster": "Accessible software",
       "clusterSlug": "coding-trading",
       "tags": [
         "AI",
@@ -14,18 +14,18 @@
         "Flan-T5",
         "Web App"
       ],
-      "opening": "ARTICULATE helps people with atypical or unclear speech express themselves more confidently in real time. The platform records speech, transcribes it with a fine-tuned Whisper-based model, applies a Flan-T5 language model to repair grammar while preserving intended meaning, and provides clear text plus optional text-to-speech playback.",
+      "opening": "We built ClaraVox to help people with atypical speech communicate. The app turns a recording into text, suggests grammatical corrections and can read the result aloud.",
       "problem": "How can speech technology support clearer communication for people with dysarthria, Down syndrome, and other speech-related disabilities, without changing what they mean to say?",
       "role": "Developed the accessible browser application, integrated speech recognition and language-repair pipelines, and designed human-centered UX for users, caregivers, teachers, and speech-language pathologists.",
       "methods": [
         "Fine-tuned Whisper-based speech recognition",
-        "Flan-T5 grammar repair with meaning preservation",
+        "Flan-T5 for suggested grammar corrections",
         "Text-to-speech playback pipeline",
         "High-contrast mode, live waveform feedback, and simplified controls",
         "Lazy model loading and fallback API handling"
       ],
-      "results": "Delivered an end-to-end accessible communication workflow in the browser, designed for real-time use by people with speech disabilities and the professionals who support them.",
-      "learned": "Accessibility shaped model choice, latency, feedback design and failure handling from the start, so it could not be added on at the end.",
+      "results": "Our team earned second place in the Congressional App Challenge with ClaraVox.",
+      "learned": "A smoother sentence can still be a worse transcript if it changes what the speaker meant. That made preserving the speaker’s words a central design question for us.",
       "collaborators": [
         {
           "name": "Mohammad Kazem Golji",
@@ -41,21 +41,16 @@
       "papers": [
         {
           "src": "/articulate-cs-poster.pdf",
-          "title": "ARTICULATE: CS Poster",
-          "label": "Download CS poster"
+          "title": "Early project poster (ARTICULATE)",
+          "label": "Download the original poster"
         }
       ],
       "websiteUrl": "https://github.com/TanayMangal/Au-text",
       "websiteLabel": "View the project on GitHub",
       "links": [
         {
-          "href": "https://articulate20.vercel.app/",
-          "label": "Try live demo",
-          "note": "The live demo may not load due to occasional server issues. Send me a message and I can fix it."
-        },
-        {
-          "href": "https://github.com/TanayMangal/claravox-backend",
-          "label": "View the backend on GitHub"
+          "href": "https://huggingface.co/PINEAPPLEANANAS/ClaraVox-models",
+          "label": "Explore the speech models"
         }
       ],
       "skills": [
@@ -76,7 +71,7 @@
     },
     {
       "slug": "gvs-balance-glasses",
-      "title": "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+      "title": "STATERA | A wearable balance prototype",
       "subtitle": "A STEM II project focused on detecting and correcting balance issues before a fall happens.",
       "summary": "For STEM II, my group built a glasses-mounted device that detects balance issues and uses galvanic vestibular stimulation to try to correct them before a fall happens.",
       "status": "completed",
@@ -328,8 +323,8 @@
       "subtitle": "Turning a quantum equation into a computable model.",
       "summary": "Numerical physics research comparing linear and Hermite finite elements for the quantum harmonic oscillator, part of the WPI Quantum research group internship.",
       "status": "completed",
-      "cluster": "Math Modeling",
-      "clusterSlug": "math-modeling",
+      "cluster": "Research",
+      "clusterSlug": "research-internships",
       "organization": "Worcester Polytechnic Institute · Quantum Research Group",
       "tags": [
         "FEM",
@@ -604,8 +599,8 @@
     },
     {
       "slug": "autonomous-vehicles-boston-emissions",
-      "title": "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
-      "summary": "Three-model actuarial and environmental analysis of AV adoption policies on congestion, PM2.5 exposure, and public spending in Boston.",
+      "title": "Autonomous Vehicles Won’t Shorten Your Trip, But They Might Lengthen Your Life",
+      "summary": "For the 2026 Modeling the Future Challenge, we compared 11 policies for autonomous vehicle adoption in Boston. Which ones might reduce fine particle pollution most per dollar?",
       "status": "completed",
       "cluster": "Math Modeling",
       "clusterSlug": "math-modeling",
@@ -615,20 +610,19 @@
         "Air Quality",
         "Simulation"
       ],
-      "opening": "For the Modeling the Future Challenge, our team studied how incentives for autonomous vehicles might affect traffic and fine particle pollution in Boston. We compared 11 policy scenarios, including rebates and infrastructure investments.",
-      "problem": "Which AV policy levers most cost-effectively reduce pollution and congestion without triggering rebound effects that erase gains?",
+      "opening": "Our team, Error 404: Human Not Found (Team 23915), studied a trade-off in Boston. A cleaner fleet could reduce pollution, but cheaper travel could also lead people to drive more. Our March 2026 paper compares 11 scenarios over 30 years.",
+      "problem": "How should Boston weigh cleaner air, congestion and public spending when deciding which incentives to offer?",
       "role": "I worked with my team to connect vehicle adoption, traffic and pollution models and compare policy scenarios.",
       "methods": [
-        "Logistic state-transition model for fleet adoption",
-        "Cell transmission model for ZIP-code-level traffic flow",
-        "Convection–diffusion model for ground-level PM2.5 dispersion",
-        "11 scenarios: rebates, infrastructure, supply-side incentives, targeted deployment"
+        "A state transition model projected how quickly the vehicle fleet could change.",
+        "A cell transmission model estimated how traffic would move between Boston ZIP codes.",
+        "A convection–diffusion model estimated ground-level PM2.5 concentrations from the modeled traffic."
       ],
-      "results": "In the competition model, production incentives yielded the largest estimated pollution reduction per dollar. That ranking depends on the model assumptions. The original traffic model did not load real travel demand, so its local estimates need to be interpreted cautiously.",
-      "learned": "A later version of the spatial model uses TDM23 travel demand, MOVES5 emissions factors and AERMOD to estimate fine particle concentrations across 29 Boston ZIP codes. The linked code documents this revision separately from the competition analysis.",
+      "results": "In our simulations, manufacturer incentives produced the largest estimated PM2.5 reduction per dollar. We estimated a 30-year cost of $900 million for that scenario, compared with $10.1 billion for the most aggressive consumer rebate. Larger rebates also encouraged more driving, offsetting some of the projected gains. These are student model estimates, not observed changes in Boston.",
+      "learned": "The result that stuck with me was how much the answer depended on travel behavior. We could change the fleet and still miss what happened on the road. The original traffic model lacked real travel demand inputs. The later spatial model uses TDM23 travel demand, MOVES5 emissions factors and AERMOD. Its results are separate from the competition paper.",
       "collaborators": [
         {
-          "name": "Chris Xu",
+          "name": "Chenghao Xu",
           "href": "https://www.linkedin.com/in/chris-xu-6abb093b4/"
         },
         {
@@ -650,13 +644,17 @@
         {
           "href": "https://github.com/TanayMangal/AV-Non-Spacial-Modeling",
           "label": "View the non-spatial model"
+        },
+        {
+          "href": "https://www.mtfchallenge.org/finalists/",
+          "label": "See our team on the MTFC finalist list"
         }
       ],
       "images": [
         {
           "src": "/images/mtfc/IMG_1903.jpg",
           "alt": "Five teammates holding blue Modeling the Future Challenge bags in front of a Massachusetts Academy of Math & Science banner",
-          "caption": "MTFC Team #23914: Modeling the Future Challenge at Mass Academy"
+          "caption": "Team 23915 at Mass Academy for the 2026 Modeling the Future Challenge."
         },
         {
           "src": "/images/mtfc/policy-heatmaps.png",
@@ -1116,7 +1114,7 @@
     },
     {
       "slug": "wpi-metal-am-research-intern",
-      "title": "Research Intern: Multiphysics Modeling for Metal Additive Manufacturing",
+      "title": "Metal additive manufacturing at WPI",
       "subtitle": "Worcester Polytechnic Institute",
       "summary": "Refining a multiphysics simulation framework for metal additive manufacturing under faculty mentorship.",
       "status": "ongoing",
@@ -1143,7 +1141,7 @@
         "Analyzing temperature fields, melt-pool behavior, and solidification trends",
         "Visualizing simulation outputs to support manufacturing-reliability research"
       ],
-      "results": "Contributing to research aimed at improving manufacturing reliability and reducing defect formation in metal parts.",
+      "results": "This work is ongoing. I’m studying how changes in printing conditions affect the simulation, including what they might tell us about defects in a printed part.",
       "learned": "Metal AM research requires tightly coupled physics models and careful interpretation of simulation trends, not just single-variable optimization.",
       "placeholders": [],
       "images": [],
@@ -1259,7 +1257,7 @@
     },
     {
       "slug": "frc-team-190",
-      "title": "FIRST Robotics Competition: Team 190",
+      "title": "FRC Team 190 | Robot design and prototyping",
       "subtitle": "Mass Academy / WPI · Team Member",
       "summary": "FRC Team 190 member, CAD, prototyping, FLL volunteering, and Impact Award / social media team work.",
       "status": "ongoing",
@@ -1392,7 +1390,7 @@
     },
     {
       "slug": "tech-awareness-association",
-      "title": "Co-Founder & Programs and Education Lead",
+      "title": "Tech Awareness Association",
       "subtitle": "Tech Awareness Association",
       "summary": "Student-led nonprofit teaching device repair, e-waste reduction, and digital literacy, 120+ devices repaired across five towns.",
       "status": "ongoing",
@@ -1516,7 +1514,7 @@
     },
     {
       "slug": "us-taekwondo-instructor",
-      "title": "2nd Dan Black Belt / Former Instructor",
+      "title": "Taekwondo | Second-degree black belt and former instructor",
       "subtitle": "US Taekwondo Center",
       "summary": "Taught taekwondo part time to students ages 5 and up and competed on the demonstration team.",
       "status": "completed",
@@ -1583,7 +1581,7 @@
     },
     {
       "slug": "mams-math-tournament",
-      "title": "Co-Founder: Mass Academy Math Tournament (MAMSMT)",
+      "title": "Mass Academy Math Tournament",
       "subtitle": "Middle & high school invitational · corporate-sponsored",
       "summary": "Co-founded and ran a competitive math tournament for middle and high school students, raising $1,000+ from AoPS, Jane Street, RSM, and The Actuarial Foundation.",
       "status": "completed",

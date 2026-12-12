@@ -35,7 +35,7 @@ export function CommandPalette() {
     const skills: Item[] = skillCategories.flatMap((c) =>
       c.skills.map((s) => ({ id: "skill-" + s.id, label: s.name, hint: c.name, href: "/skills", keywords: c.name }))
     );
-    const topics: Item[] = exploring.topics.map((t) => ({ id: "explore-" + t.id, label: t.label, hint: "Exploring", href: "/exploring", keywords: t.overview }));
+    const topics: Item[] = exploring.topics.map((t) => ({ id: "explore-" + t.id, label: t.label, hint: "Exploring", href: `/exploring#${t.id}`, keywords: t.overview }));
     return [
       { heading: "Pages", items: pages },
       { heading: "Experience", items: work },

@@ -1,9 +1,72 @@
 {
   "title": "Currently Exploring",
   "subtitle": "Things I am learning",
-  "supporting": "These are questions I’m working through. Each note describes what I’m learning and the next experiment I’d like to try.",
+  "supporting": "I’m designing a hover vehicle, learning to explain simulations on video and revisiting the assumptions in my competition models.",
   "viewportHint": "Choose a topic to read the notebook entry.",
   "topics": [
+    {
+      "id": "edf",
+      "label": "A hover vehicle with thrust vectoring",
+      "overview": "I’m designing a hover vehicle powered by an electric ducted fan (EDF).",
+      "learning": "The question I’m working on is how to steer by redirecting the fan’s thrust while keeping the vehicle in a stable hover.",
+      "nextSteps": "I want to compare designs and see how much upward thrust remains as the direction changes."
+    },
+    {
+      "id": "breakthrough",
+      "label": "Breakthrough Junior Challenge · Explaining FEM",
+      "overview": "How do you explain the finite element method to someone who has never used it?",
+      "learning": "I used ANSYS in my video to show the method in action. Making the video gave me practice deciding what the simulation could show on its own and where I needed to explain the math.",
+      "href": "https://www.youtube.com/watch?v=7HQDlX0XLlo",
+      "linkLabel": "Watch my FEM explanation"
+    },
+    {
+      "id": "scudem",
+      "label": "SCUDEM · Problem B",
+      "overview": "Our challenge was to model foraging. How can a differential equation capture the way an animal searches for food?",
+      "learning": "The foraging problem gave me practice translating a behavior into quantities that change over time and explaining the model on video.",
+      "href": "https://www.youtube.com/watch?v=QHLZlJL1Wwg",
+      "linkLabel": "Watch the foraging presentation"
+    },
+    {
+      "id": "himcm-graph-diffusion",
+      "label": "Air pollution as a network",
+      "overview": "What happens when pollution travels across neighborhood boundaries?",
+      "learning": "I used a graph to model how pollution spreads. A change at one location can affect which interventions look useful elsewhere.",
+      "href": "/experience/himcm-graph-diffusion",
+      "linkLabel": "Read the project notes"
+    },
+    {
+      "id": "penny-phase-out-model",
+      "label": "What happens to the penny?",
+      "overview": "How quickly might businesses stop accepting pennies?",
+      "learning": "Modeling adoption locally showed me how a single national trend can hide different rates of change between communities.",
+      "href": "/experience/penny-phase-out-model",
+      "linkLabel": "Read the project notes"
+    },
+    {
+      "id": "etosha-rhino-patrol-routing",
+      "label": "Rhino patrols in Etosha",
+      "overview": "What should a patrol route optimize when time is limited?",
+      "learning": "I learned to distinguish a short route from one that covers more high-risk territory within the same time budget.",
+      "href": "/experience/etosha-rhino-patrol-routing",
+      "linkLabel": "Read the project notes"
+    },
+    {
+      "id": "m3c-sports-gambling",
+      "label": "M3 Challenge · Sports gambling",
+      "overview": "How might the costs of sports gambling vary across households?",
+      "learning": "I learned to look beyond average losses and ask how the same loss affects households with different financial resources.",
+      "href": "/experience/m3c-sports-gambling",
+      "linkLabel": "Read the project notes"
+    },
+    {
+      "id": "imc-prosperity-trading",
+      "label": "IMC Prosperity · Simulated trading",
+      "overview": "How do I know whether a trading strategy holds up outside a backtest?",
+      "learning": "Our team used simulated trades to compare strategies. I learned to pay attention to the risk we took to earn a return.",
+      "href": "/experience/imc-prosperity-trading",
+      "linkLabel": "Read the project notes"
+    },
     {
       "id": "fem",
       "label": "Finite elements for structures",

@@ -175,7 +175,7 @@ export function RocketFlight() {
         halfH = Math.tan(((camera.fov / 2) * Math.PI) / 180) * camera.position.z;
         halfW = halfH * camera.aspect;
         wide = w >= 1280;
-        narrow = w < 900;
+        narrow = w < 1120;
         for (const d of drifters) {
           const depth = (camera.position.z - d.obj.position.z) / camera.position.z;
           d.obj.position.x = d.ndcX * halfW * depth;
@@ -199,7 +199,7 @@ export function RocketFlight() {
           const r = heroEl.getBoundingClientRect();
           const hero: Pose = narrow
             ? { x: 0.8, y: 0.1, angle: 0.08, roll: 0, scale: 0, flame: 0 }
-            : { x: 0.12, y: 0.06, angle: 0, roll: 0, scale: 3.3, flame: 0.2 };
+            : { x: 0.12, y: 0.06, angle: 0, roll: 0, scale: 2.3, flame: 0.2 };
           keys.push({ at: sy + r.top + r.height * 0.35 - vh / 2, ...hero });
           side = hero.x;
         }

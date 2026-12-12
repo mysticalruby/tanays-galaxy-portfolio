@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 import { AboutGalleries } from "@/components/AboutGalleries";
-import { BuildProcessOverview } from "@/components/BuildProcessOverview";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Reveal } from "@/components/Reveal";
 import { aboutGalleries, site } from "@/lib/content";
@@ -22,7 +21,7 @@ const NEXT_STOPS = [
   { href: "/experience", label: "Experience", note: "Projects, research and team roles" },
   { href: "/awards", label: "Awards", note: "Competition results and recognition" },
   { href: "/skills", label: "Skills", note: "Tools and methods I’ve used" },
-  { href: "/exploring", label: "Exploring", note: "My notebook of things I am learning" },
+  { href: "/exploring", label: "Exploring", note: "Modeling notes, videos and experiments" },
   { href: "/contact", label: "Contact", note: "Email, LinkedIn and my résumé" },
 ];
 
@@ -69,12 +68,16 @@ function Hero() {
           transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
         >
           <p className={styles.lede}>
-            I&apos;m a high school senior interested in aerospace engineering.
-            I study how accurately a computer can model a quantum oscillator, and I design
-            and prototype robot parts with FRC Team 190.
+            I&apos;m Tanay, a senior at the Massachusetts Academy of Math and Science at WPI.
+            I&apos;m interested in aerospace engineering, computational physics and mathematical modeling.
+          </p>
+          <p className={styles.lede}>
+            I like seeing where the math meets the hardware. At WPI, I compare numerical methods
+            for a quantum oscillator. On FRC Team 190, I design and prototype parts for a robot climber.
           </p>
           <div className={styles.actions}>
-            <ButtonLink href="/experience" variant="primary">See my work</ButtonLink>
+            <ButtonLink href="#selected-work" variant="primary">Selected work</ButtonLink>
+            <ButtonLink href="/experience" variant="secondary">All experience</ButtonLink>
             <ButtonLink href="/contact#resume" variant="secondary">Résumé</ButtonLink>
           </div>
         </motion.div>
@@ -107,8 +110,8 @@ function Hero() {
         />
       </motion.div>
 
-      <motion.a href="#selected-work" className={styles.scrollCue} style={{ opacity: fade }} aria-label="Jump to selected work">
-        <span>Selected work</span>
+      <motion.a href="#about" className={styles.scrollCue} style={{ opacity: fade }} aria-label="Jump to about me">
+        <span>About me</span>
         <span className={styles.cueLine} aria-hidden />
       </motion.a>
     </section>
@@ -202,9 +205,7 @@ function FlightBand({ index, title }: { index: number; title: string }) {
     <div className={styles.flight} data-flight={towardRight ? "right" : "left"}>
       <div className={styles.flightStage}>
         <div className={`${styles.flightCard} ${towardRight ? styles.revealRight : styles.revealLeft}`}>
-          <p className={styles.kicker}>
-            {String(index + 1).padStart(2, "0")} / {String(topics.length).padStart(2, "0")}
-          </p>
+
           <p className={styles.flightTitle}>{title}</p>
         </div>
       </div>
@@ -260,15 +261,11 @@ export function HomeStory() {
       <div id="chapters" className={styles.chapters}>
         {topics.map((t, i) => (
           <div key={t.id}>
-            <FlightBand index={i} title={t.title} />
+            {i === 0 && <FlightBand index={i} title="About me" />}
             <Chapter topic={t} index={i} />
           </div>
         ))}
-        <div className={`${styles.flight} ${styles.launch}`} data-flight="launch">
-          <div className={styles.flightStage}>
-            <p className={`${styles.flightTitle} ${styles.revealUp}`}>Outside of school</p>
-          </div>
-        </div>
+
       </div>
 
       <div id="outside-school" className={styles.section}>
@@ -277,14 +274,7 @@ export function HomeStory() {
         </Reveal>
       </div>
 
-      <Reveal className={styles.section}>
-        <section id="build-process">
-          <h2 className={styles.sectionTitle}>How I build things</h2>
-          <div className="mt-6">
-            <BuildProcessOverview />
-          </div>
-        </section>
-      </Reveal>
+
 
       <section className={`${styles.section} ${styles.next}`}>
         <Reveal>

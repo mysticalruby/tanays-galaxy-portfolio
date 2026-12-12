@@ -10,28 +10,36 @@ type Feature = { href: string; title: string; kind: string; result: string; img:
 
 const FEATURES: Feature[] = [
   {
-    href: "/experience/fem-quantum-harmonic-oscillator",
-    title: "Modeling a quantum oscillator",
-    kind: "Computational physics",
-    result: "I compared two finite element methods against the exact energy levels of a quantum oscillator.",
-    img: "/images/quantum-research/qho-energy-spectrum-fem-vs-exact.png",
-    alt: "Energy spectrum of the quantum harmonic oscillator, finite elements compared with the exact values",
+    href: "/experience/frc-team-190",
+    title: "FRC Team 190",
+    kind: "Mechanical design",
+    result: "I worked on CAD models and prototypes for our competition robot’s climbing mechanism.",
+    img: "/images/frc-190/designing-climber-cad.jpg",
+    alt: "Working on the climber in Onshape in the robotics lab",
   },
   {
     href: "/experience/autonomous-vehicles-boston-emissions",
     title: "Autonomous vehicles and Boston air quality",
-    kind: "Math modeling",
-    result: "My team modeled how 11 policy scenarios could change traffic and pollution across Boston.",
+    kind: "MTFC",
+    result: "Our team compared 11 scenarios to see when extra driving could offset the air quality benefits of a cleaner fleet.",
     img: "/images/mtfc/policy-heatmaps.png",
     alt: "Policy heatmaps from the MTFC autonomous vehicle model",
   },
   {
-    href: "/experience/frc-team-190",
-    title: "Designing a robot climber",
-    kind: "FRC Team 190",
-    result: "I worked on CAD models and prototypes for our competition robot’s climbing mechanism.",
-    img: "/images/frc-190/designing-climber-cad.jpg",
-    alt: "Working on the climber in Onshape in the robotics lab",
+    href: "/experience/hiemcm-evacuation-sweep",
+    title: "HiMCM 2025 · Searching a building",
+    kind: "Math modeling",
+    result: "Our team modeled how firefighters could check every room twice as smoke spread and routes changed.",
+    img: "/images/himcm/responder-variables-whiteboard.webp",
+    alt: "Whiteboard with variables for the building search model",
+  },
+  {
+    href: "/experience/fem-quantum-harmonic-oscillator",
+    title: "The quantum harmonic oscillator at WPI",
+    kind: "Computational physics",
+    result: "I tested linear and cubic Hermite finite elements by comparing the first six energy levels with their exact values.",
+    img: "/images/quantum-research/qho-energy-spectrum-fem-vs-exact.png",
+    alt: "Energy spectrum of the quantum harmonic oscillator, finite elements compared with the exact values",
   },
 ];
 
@@ -50,7 +58,7 @@ export function FeaturedWork() {
       onPointerLeave={() => setHover(null)}
     >
       <Reveal>
-        <p className={styles.kicker}>Research &amp; engineering</p>
+        <p className={styles.kicker}>Engineering, modeling &amp; research</p>
         <h2 id="featured-title" className={styles.title}>Selected work</h2>
       </Reveal>
 
