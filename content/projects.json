@@ -230,9 +230,9 @@
     },
     {
       "slug": "flo-wrist",
-      "title": "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
+      "title": "Flo-Wrist | A wrist angle sensor and feedback prototype",
       "subtitle": "Flo-Wrist, preventive wearable sensing for wrist health.",
-      "summary": "Affordable smart wrist brace that monitors 3D wrist orientation, warns against harmful postures, and prompts evidence-based exercises.",
+      "summary": "A wearable prototype that measures wrist angle and provides visual and tactile feedback.",
       "status": "completed",
       "cluster": "Engineering",
       "clusterSlug": "engineering",
@@ -243,7 +243,7 @@
         "CTS Prevention",
         "Sensor Fusion"
       ],
-      "opening": "This wrist brace targets people at risk of carpal tunnel syndrome (CTS), especially workers exposed to excessive wrist flexion, extension, or deviation. It combines IMUs, signal processing, and ergonomic design to measure wrist orientation, identify risky patterns, and deliver tactile and visual feedback plus therapeutic exercise prompts.",
+      "opening": "I built a wrist brace with two motion sensors and tested its angle readings against physical measurements.",
       "problem": "How can a low-cost wearable help users adopt healthier wrist posture during everyday tasks before cumulative strain becomes injury?",
       "role": "Developed hardware prototyping, firmware, calibration, validation against physical measurements, and ergonomic evaluation of the feedback system.",
       "methods": [
@@ -253,7 +253,7 @@
         "Evidence-based wrist exercise prompts",
         "Statistical accuracy and ergonomic validation studies"
       ],
-      "results": "Built a preventive wearable that goes beyond passive splinting by combining continuous surveillance, user awareness, and practice, validated against physical test data and ergonomic criteria.",
+      "results": "The prototype measured wrist orientation and provided tactile and visual alerts. My tests evaluated the sensor readings. They did not establish whether the brace prevents carpal tunnel syndrome.",
       "learned": "Preventive ergonomics requires translating biomechanical risk into feedback people can actually use during real work.",
       "placeholders": [],
       "papers": [
@@ -615,17 +615,17 @@
         "Air Quality",
         "Simulation"
       ],
-      "opening": "Developed a three-model actuarial and environmental analysis of how autonomous-vehicle adoption policies could affect traffic congestion, PM2.5 exposure, and public spending across Boston. Integrated fleet adoption dynamics, ZIP-code traffic flow, and ground-level pollution dispersion.",
+      "opening": "For the Modeling the Future Challenge, our team studied how incentives for autonomous vehicles might affect traffic and fine particle pollution in Boston. We compared 11 policy scenarios, including rebates and infrastructure investments.",
       "problem": "Which AV policy levers most cost-effectively reduce pollution and congestion without triggering rebound effects that erase gains?",
-      "role": "Built and coupled adoption, traffic, and dispersion models; evaluated 11 policy scenarios; developed equity-focused recommendations for high-exposure corridors.",
+      "role": "I worked with my team to connect vehicle adoption, traffic and pollution models and compare policy scenarios.",
       "methods": [
         "Logistic state-transition model for fleet adoption",
         "Cell transmission model for ZIP-code-level traffic flow",
         "Convection–diffusion model for ground-level PM2.5 dispersion",
         "11 scenarios: rebates, infrastructure, supply-side incentives, targeted deployment"
       ],
-      "results": "Supply-side production incentives produced the strongest pollution reduction per dollar; large consumer-rebate programs risked VMT rebound effects. Recommended prioritizing infrastructure and incentives in Boston ZIP codes 02126, 02131, and 02127.",
-      "learned": "Climate policy models must weigh equity, rebound risk, and cost-effectiveness together, not optimize emissions alone.",
+      "results": "In the competition model, production incentives yielded the largest estimated pollution reduction per dollar. That ranking depends on the model assumptions. The original traffic model did not load real travel demand, so its local estimates need to be interpreted cautiously.",
+      "learned": "A later version of the spatial model uses TDM23 travel demand, MOVES5 emissions factors and AERMOD to estimate fine particle concentrations across 29 Boston ZIP codes. The linked code documents this revision separately from the competition analysis.",
       "collaborators": [
         {
           "name": "Chris Xu",
@@ -645,18 +645,11 @@
         }
       ],
       "websiteUrl": "https://github.com/TanayMangal/AV-Spatial-Modeling",
-      "websiteLabel": "View the spatial model on GitHub",
+      "websiteLabel": "Explore the revised Boston spatial model",
       "links": [
         {
           "href": "https://github.com/TanayMangal/AV-Non-Spacial-Modeling",
           "label": "View the non-spatial model"
-        }
-      ],
-      "papers": [
-        {
-          "src": "/mtfc-23914.pdf",
-          "title": "A Risk Analysis of the Effects of Coral Reef Degradation in Tropical Climates: MTFC Team #23914",
-          "label": "Download MTFC symposium paper"
         }
       ],
       "images": [
@@ -1088,7 +1081,7 @@
         "Manufacturing",
         "Mechanical Design"
       ],
-      "opening": "Hands-on engineering through FRC Team 467 at Shrewsbury High School (Sep 2024 – Jun 2025), CAD in Onshape, prototyping, and manufacturing with knee mill, CNC, and lathe. Recognized with the FIRST Leadership Award (1 of 2 from 54 students).",
+      "opening": "I joined FRC Team 467 at Shrewsbury High School in September 2024 and worked on robot design and manufacturing through June 2025.",
       "problem": "How do design constraints, fabrication methods, and team feedback shape reliable mechanical systems?",
       "role": "Member of FRC Team 467: prototyping and CAD for subsystems, manufacturing and machining parts, and team collaboration across competition season.",
       "methods": [
@@ -1098,7 +1091,7 @@
         "FRC competition-season engineering workflow",
         "Community outreach and team platform contributions"
       ],
-      "results": "Demonstrates progression from concept to manufactured components with documented iteration. FIRST Leadership Award recipient (1 of 2 from 54 students).",
+      "results": "I took parts from Onshape models to physical prototypes and practiced machining with a mill and lathe.",
       "learned": "Engineering in a team setting means balancing constraints, communicating design intent, and revising based on real fabrication and testing feedback.",
       "placeholders": [],
       "images": [],
