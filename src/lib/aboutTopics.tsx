@@ -20,7 +20,9 @@ export const topics: Topic[] = [
           and became a certified tournament director.
         </p>
         <p>
-          I’ve also taught taekwondo and helped start the Mass Academy Math Tournament.
+          At the dojang, I taught taekwondo to more than 100 students. I also led our demonstration team and wrote software to map formations and time our routines.
+        </p>
+        <p>
           I co-founded the Tech Awareness Association and helped develop our programs.
           I proposed and promoted our e-waste drive.
         </p>
@@ -32,7 +34,6 @@ export const topics: Topic[] = [
     ],
     links: [
       { href: "/experience/tech-awareness-association", label: "Tech Awareness Association" },
-      { href: "/experience/mams-math-tournament", label: "Math tournament" },
       { href: "/experience/us-taekwondo-instructor", label: "Taekwondo" },
     ],
   },

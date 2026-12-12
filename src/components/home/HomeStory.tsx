@@ -21,7 +21,7 @@ const NEXT_STOPS = [
   { href: "/experience", label: "Experience", note: "Projects, research and team roles" },
   { href: "/awards", label: "Awards", note: "Competition results and recognition" },
   { href: "/skills", label: "Skills", note: "Tools and methods I’ve used" },
-  { href: "/exploring", label: "Exploring", note: "Modeling notes, videos and experiments" },
+  { href: "/exploring", label: "Learning Notebook", note: "Modeling notes, videos and experiments" },
   { href: "/contact", label: "Contact", note: "Email, LinkedIn and my résumé" },
 ];
 
@@ -38,7 +38,7 @@ function Hero() {
       <motion.div className={styles.heroText} style={{ y: textY, opacity: fade }}>
         <motion.p
           className={styles.kicker}
-          initial={{ opacity: 0, y: 10 }}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
         >
@@ -63,20 +63,19 @@ function Hero() {
           ))}
         </h1>
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
         >
           <p className={styles.lede}>
-            I&apos;m Tanay, a senior at the Massachusetts Academy of Math and Science at WPI.
-            I&apos;m interested in aerospace engineering, computational physics and mathematical modeling.
+            I’m a high school senior interested in aerospace engineering. I study computational physics with Professor Ram-Mohan at WPI and design robots with FRC Team 190.
           </p>
           <p className={styles.lede}>
-            I like seeing where the math meets the hardware. At WPI, I study computational physics with Professor Ram-Mohan. On FRC Team 190, I designed an over-center climber for our first robot and the drive base and bumpers for the next two.
+            Right now I’m designing a hover vehicle. <Link href="/exploring#edf" className="text-blue underline underline-offset-4">How can I steer it without losing altitude?</Link>
           </p>
           <div className={styles.actions}>
             <ButtonLink href="#selected-work" variant="primary">Selected work</ButtonLink>
-            <ButtonLink href="/experience" variant="secondary">All experience</ButtonLink>
+            <ButtonLink href="/experience#experience-index" variant="secondary">Project index</ButtonLink>
             <ButtonLink href="/contact#resume" variant="secondary">Résumé</ButtonLink>
           </div>
         </motion.div>
@@ -85,7 +84,7 @@ function Hero() {
       <motion.div
         className={styles.heroPhoto}
         style={{ y: photoY }}
-        initial={{ opacity: 0, scale: 0.96 }}
+        initial={reduce ? false : { opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, delay: 0.3, ease: EASE }}
       >
@@ -255,7 +254,7 @@ export function HomeStory() {
       <RocketFlight />
       <Hero />
       <FeaturedWork />
-      <TrajectoryRail />
+      {topics.length > 1 && <TrajectoryRail />}
 
       <div id="chapters" className={styles.chapters}>
         {topics.map((t, i) => (
