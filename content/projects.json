@@ -1259,7 +1259,7 @@
       "slug": "frc-team-190",
       "title": "FRC Team 190 | Three versions of a competition robot",
       "subtitle": "Mass Academy at WPI",
-      "summary": "I designed the V1 climber and the bumpers and drive base for V2 and V3. I also wrote and presented our FIRST Impact Award submission.",
+      "summary": "I designed the climbers for V1 and V2 and the drive base and bumpers for V2 and V3. I also wrote and presented our FIRST Impact Award submission.",
       "status": "ongoing",
       "kind": "experience",
       "organization": "FIRST Robotics Competition · Team 190",
@@ -1275,11 +1275,11 @@
         "Manufacturing",
         "FIRST Impact Award"
       ],
-      "opening": "For the first version of our competition robot, I designed the climber. For the next two versions, I designed the bumpers and drive base. I did nearly all the CAD for those subsystems in Onshape, built prototypes and helped manufacture the parts.",
+      "opening": "I started with the climber on V1. On V2, I designed the climber, drive base and bumpers. I continued designing the drive base and bumpers for V3. I did nearly all the CAD for those subsystems in Onshape, built prototypes and helped manufacture the parts.",
       "problem": "How would the hook reach the bar, rotate around it and carry the robot’s weight? Our whiteboard sketches show several ways the hook and linkage could move together.",
       "role": "I wrote our FIRST Impact Award submission and the presentation script, then presented our team’s work. I also volunteered as a judge queuer at a FIRST LEGO League event at WPI.",
       "methods": [
-        "I designed the V1 climber in Onshape and prototyped different ways to move the hooks.",
+        "I modeled both climbers in Onshape and built prototypes to compare how different linkages moved the hooks.",
         "On V2 and V3, I worked on the drive base and the bumpers that surround it. That meant thinking about the whole layout, including the space around the drive modules and the paths for wiring.",
         "I helped manufacture parts for the robot. The team used my designs on the competition builds."
       ],

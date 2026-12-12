@@ -54,8 +54,8 @@ export function Team190({ project }: { project: Project }) {
       </header>
 
       <section className={section}>
-        <p className={label}>V1</p>
-        <h2 className={heading}>Designing the climber</h2>
+        <p className={label}>V1 &amp; V2</p>
+        <h2 className={heading}>Designing the climbers</h2>
         <p className={body}>{project.problem}</p>
         <p className={`${body} mt-3`}>{project.methods[0]}</p>
         <div className="mt-7 grid items-start gap-6 md:grid-cols-[1.35fr_1fr]">
