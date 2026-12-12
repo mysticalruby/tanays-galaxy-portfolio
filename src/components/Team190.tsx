@@ -10,12 +10,12 @@ const section = "border-t border-[var(--border-muted)] py-10 sm:py-14";
 
 const robotViews = [
   {
-    src: "/images/frc-190/robot-v2.webp",
+    src: "/Screenshot 2026-12-12 054212.png",
     alt: "Team 190’s V2 robot with black side panels and triangular cutouts",
     caption: "V2 · The open frame exposes the space above the drive base.",
   },
   {
-    src: "/images/frc-190/robot-v3.webp",
+    src: "/Screenshot 2026-12-12 054127.png",
     alt: "Team 190’s V3 robot with red bumpers and silver rollers",
     caption: "V3 · The red bumpers wrap around the drive base below the rollers.",
   },
@@ -76,6 +76,16 @@ export function Team190({ project }: { project: Project }) {
         <p className={body}>{project.methods[1]}</p>
         <p className={`${body} mt-3`}>{project.results}</p>
         <p className={`${body} my-6 border-l-2 border-gold pl-4`}>{project.learned}</p>
+        <figure className="mb-6 max-w-md">
+          <a href="/Screenshot 2026-12-12 053843.png" className="block bg-white">
+            <Image src="/Screenshot 2026-12-12 053843.png" width={580} height={702}
+              sizes="(min-width: 520px) 448px, 92vw"
+              alt="V2 climber CAD with a red upright and a black linkage" />
+          </a>
+          <figcaption className="mt-2 text-sm text-text-muted">
+            One of the two climbers we designed for V2. We removed both to meet the weight limit.
+          </figcaption>
+        </figure>
         <a className="text-gold underline underline-offset-4"
           href="https://www.chiefdelphi.com/t/190-cad-release-2026/521432">
           Explore Team 190’s V1 and V2 CAD models
