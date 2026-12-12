@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Image from "next/image";
 import type { Project } from "@/types/content";
 
@@ -6,7 +8,22 @@ const heading = "mt-2 mb-5 font-display text-2xl font-semibold sm:text-3xl";
 const body = "max-w-2xl leading-7 text-text-muted";
 const section = "border-t border-[var(--border-muted)] py-10 sm:py-14";
 
+const robotViews = [
+  {
+    src: "/images/frc-190/robot-v2.webp",
+    alt: "Team 190’s V2 robot with black side panels and triangular cutouts",
+    caption: "V2 · The open frame exposes the space above the drive base.",
+  },
+  {
+    src: "/images/frc-190/robot-v3.webp",
+    alt: "Team 190’s V3 robot with red bumpers and silver rollers",
+    caption: "V3 · The red bumpers wrap around the drive base below the rollers.",
+  },
+];
+
 export function Team190({ project }: { project: Project }) {
+  const views = robotViews.filter(({ src }) => existsSync(join(process.cwd(), "public", src)));
+
   function photo(tag: string, frame: string, sizes = "(min-width: 768px) 520px, 92vw") {
     const image = project.images?.find((item) => item.tag === tag);
     if (!image) return null;
@@ -61,6 +78,20 @@ export function Team190({ project }: { project: Project }) {
           <p className={`${body} mt-4`}>{project.methods[2]}</p>
         </div>
         {photo("base", "aspect-square")}
+        {views.length > 0 && (
+          <div className="grid gap-6 md:col-span-2 md:grid-cols-2">
+            {views.map(({ src, alt, caption }) => (
+              <figure key={src}>
+                <a href={src} className="relative block aspect-[4/3] bg-white"
+                  aria-label={`Open full CAD render. ${alt}`}>
+                  <Image src={src} alt={alt} fill sizes="(min-width: 768px) 520px, 92vw"
+                    className="object-contain" />
+                </a>
+                <figcaption className="mt-2 text-sm leading-6 text-text-muted">{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className={section}>
