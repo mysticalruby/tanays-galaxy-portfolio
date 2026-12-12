@@ -2,13 +2,12 @@
   "planets": [
     {
       "slug": "research-internships",
-      "name": "Research & Internships",
-      "description": "Faculty-led research at WPI",
+      "name": "Research",
+      "description": "Computational physics at WPI",
       "color": "#A9B4CF",
       "imageSrc": "/images/celestial/Mercury.png",
       "projectSlugs": [
-        "wpi-metal-am-research-intern",
-        "wpi-computational-physics-intern"
+        "fem-quantum-harmonic-oscillator"
       ],
       "orbitRadius": 90,
       "orbitDuration": 20,
@@ -22,7 +21,6 @@
       "color": "#A9B4CF",
       "imageSrc": "/images/celestial/Mars.png",
       "projectSlugs": [
-        "fem-quantum-harmonic-oscillator",
         "himcm-graph-diffusion",
         "hiemcm-evacuation-sweep",
         "penny-phase-out-model",
@@ -60,8 +58,7 @@
       "projectSlugs": [
         "gvs-balance-glasses",
         "flo-wrist",
-        "frc-team-190",
-        "robotics-design-manufacturing"
+        "frc-team-190"
       ],
       "orbitRadius": 270,
       "orbitDuration": 34,
