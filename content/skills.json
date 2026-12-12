@@ -12,7 +12,7 @@
           "name": "Artificial Intelligence (AI)",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE"
+            "ARTICULATE: AI-Powered Speech Accessibility Platform"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -25,8 +25,8 @@
           "name": "Machine Learning",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE",
-            "M3C"
+            "ARTICULATE: AI-Powered Speech Accessibility Platform",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -40,7 +40,7 @@
           "name": "Natural Language Processing (NLP)",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE"
+            "ARTICULATE: AI-Powered Speech Accessibility Platform"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -53,7 +53,7 @@
           "name": "Transformers",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE"
+            "ARTICULATE: AI-Powered Speech Accessibility Platform"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -66,7 +66,7 @@
           "name": "Whisper",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE"
+            "ARTICULATE: AI-Powered Speech Accessibility Platform"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -79,7 +79,7 @@
           "name": "Hugging Face Products",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE"
+            "ARTICULATE: AI-Powered Speech Accessibility Platform"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -100,15 +100,15 @@
           "name": "Python (Programming Language)",
           "meaning": "Demonstrated across 9 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE",
-            "Algorithmic Trading System",
+            "ARTICULATE: AI-Powered Speech Accessibility Platform",
+            "Algorithmic Trading System: IMC Prosperity Competition",
             "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
             "Etosha Wildlife Protection Optimization Model",
-            "M3C",
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
+            "HiMCM 2025: Firefighter Building Sweep Model",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure",
-            "Research Intern"
+            "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
@@ -121,7 +121,7 @@
             "hiemcm-evacuation-sweep",
             "penny-phase-out-model",
             "himcm-graph-diffusion",
-            "wpi-computational-physics-intern"
+            "fem-quantum-harmonic-oscillator"
           ]
         },
         {
@@ -129,7 +129,7 @@
           "name": "API Development",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE"
+            "ARTICULATE: AI-Powered Speech Accessibility Platform"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -142,7 +142,7 @@
           "name": "Algorithms",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Hazard-Aware Emergency Evacuation Sweep Optimization"
+            "HiMCM 2025: Firefighter Building Sweep Model"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -168,16 +168,15 @@
           "name": "Documentation",
           "meaning": "Demonstrated across 11 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE",
-            "STATERA",
+            "ARTICULATE: AI-Powered Speech Accessibility Platform",
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
             "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
             "Etosha Wildlife Protection Optimization Model",
-            "M3C",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "HiMCM 2025: Firefighter Building Sweep Model",
             "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator",
-            "FRC Team 467",
-            "FIRST Robotics Competition",
+            "FIRST Robotics Competition: Team 190",
             "Co-Founder & Programs and Education Lead"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -191,7 +190,6 @@
             "flo-wrist",
             "hiemcm-evacuation-sweep",
             "fem-quantum-harmonic-oscillator",
-            "robotics-design-manufacturing",
             "frc-team-190",
             "tech-awareness-association"
           ]
@@ -211,12 +209,11 @@
           "evidence": [
             "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
             "Etosha Wildlife Protection Optimization Model",
-            "M3C",
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
+            "HiMCM 2025: Firefighter Building Sweep Model",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure",
-            "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator",
-            "Research Intern"
+            "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
@@ -227,8 +224,7 @@
             "hiemcm-evacuation-sweep",
             "penny-phase-out-model",
             "himcm-graph-diffusion",
-            "fem-quantum-harmonic-oscillator",
-            "wpi-computational-physics-intern"
+            "fem-quantum-harmonic-oscillator"
           ]
         },
         {
@@ -249,7 +245,7 @@
           "name": "Stochastic Processes",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "M3C"
+            "M3C: Economic and Behavioral Impacts of Sports Gambling"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -262,7 +258,7 @@
           "name": "Dynamic Systems",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
+            "HiMCM 2025: Firefighter Building Sweep Model",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -277,7 +273,7 @@
           "name": "Financial Modeling",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "M3C",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -292,7 +288,7 @@
           "name": "Regression Analysis",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "M3C"
+            "M3C: Economic and Behavioral Impacts of Sports Gambling"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -305,12 +301,12 @@
           "name": "Computational Physics",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Research Intern"
+            "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "wpi-computational-physics-intern"
+            "fem-quantum-harmonic-oscillator"
           ]
         },
         {
@@ -318,12 +314,12 @@
           "name": "Quantum Mechanics",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Research Intern"
+            "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "wpi-computational-physics-intern"
+            "fem-quantum-harmonic-oscillator"
           ]
         }
       ]
@@ -339,15 +335,14 @@
           "name": "Data Analysis",
           "meaning": "Demonstrated across 9 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Algorithmic Trading System",
+            "Algorithmic Trading System: IMC Prosperity Competition",
             "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
             "Etosha Wildlife Protection Optimization Model",
-            "M3C",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure",
-            "Research Intern",
-            "Research Intern"
+            "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
@@ -359,8 +354,7 @@
             "flo-wrist",
             "penny-phase-out-model",
             "himcm-graph-diffusion",
-            "wpi-metal-am-research-intern",
-            "wpi-computational-physics-intern"
+            "fem-quantum-harmonic-oscillator"
           ]
         },
         {
@@ -368,7 +362,7 @@
           "name": "Data Collection",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA",
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
             "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure"
@@ -387,7 +381,7 @@
           "name": "Monte Carlo Simulation",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "M3C",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -402,12 +396,10 @@
           "name": "Numerical Simulation",
           "meaning": "Demonstrated across 6 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Algorithmic Trading System",
+            "Algorithmic Trading System: IMC Prosperity Competition",
             "Etosha Wildlife Protection Optimization Model",
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
-            "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator",
-            "Research Intern",
-            "Research Intern"
+            "HiMCM 2025: Firefighter Building Sweep Model",
+            "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
@@ -415,9 +407,7 @@
             "imc-prosperity-trading",
             "etosha-wildlife-optimization",
             "hiemcm-evacuation-sweep",
-            "fem-quantum-harmonic-oscillator",
-            "wpi-metal-am-research-intern",
-            "wpi-computational-physics-intern"
+            "fem-quantum-harmonic-oscillator"
           ]
         },
         {
@@ -427,7 +417,7 @@
           "evidence": [
             "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
             "Etosha Wildlife Protection Optimization Model",
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
+            "HiMCM 2025: Firefighter Building Sweep Model",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure",
             "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator"
           ],
@@ -439,19 +429,6 @@
             "hiemcm-evacuation-sweep",
             "himcm-graph-diffusion",
             "fem-quantum-harmonic-oscillator"
-          ]
-        },
-        {
-          "id": "comsol",
-          "name": "COMSOL",
-          "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
-          "evidence": [
-            "Research Intern"
-          ],
-          "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
-          "level": "developing",
-          "projectSlugs": [
-            "wpi-metal-am-research-intern"
           ]
         }
       ]
@@ -467,10 +444,10 @@
           "name": "Optimization",
           "meaning": "Demonstrated across 5 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Algorithmic Trading System",
+            "Algorithmic Trading System: IMC Prosperity Competition",
             "Etosha Wildlife Protection Optimization Model",
             "Coverage-Oriented Patrol Routing for Rhino Anti-Poaching in Etosha",
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
+            "HiMCM 2025: Firefighter Building Sweep Model",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -490,7 +467,7 @@
           "evidence": [
             "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
             "Coverage-Oriented Patrol Routing for Rhino Anti-Poaching in Etosha",
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
+            "HiMCM 2025: Firefighter Building Sweep Model",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -507,7 +484,7 @@
           "name": "Network Theory",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "M3C",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
@@ -522,7 +499,7 @@
           "name": "Multi-agent Systems",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Hazard-Aware Emergency Evacuation Sweep Optimization"
+            "HiMCM 2025: Firefighter Building Sweep Model"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -626,17 +603,15 @@
           "name": "Experimental Design",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
-            "FRC Team 467",
-            "FIRST Robotics Competition"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "FIRST Robotics Competition: Team 190"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
             "flo-wrist",
-            "robotics-design-manufacturing",
             "frc-team-190"
           ]
         }
@@ -653,15 +628,13 @@
           "name": "Engineering Design",
           "meaning": "Demonstrated across 3 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
-            "FRC Team 467",
-            "FIRST Robotics Competition"
+            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "FIRST Robotics Competition: Team 190"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "flo-wrist",
-            "robotics-design-manufacturing",
             "frc-team-190"
           ]
         },
@@ -670,17 +643,15 @@
           "name": "Computer-Aided Design (CAD)",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
-            "FRC Team 467",
-            "FIRST Robotics Competition"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "FIRST Robotics Competition: Team 190"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
             "flo-wrist",
-            "robotics-design-manufacturing",
             "frc-team-190"
           ]
         },
@@ -689,17 +660,15 @@
           "name": "Onshape",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
-            "FRC Team 467",
-            "FIRST Robotics Competition"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "FIRST Robotics Competition: Team 190"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
             "flo-wrist",
-            "robotics-design-manufacturing",
             "frc-team-190"
           ]
         },
@@ -708,17 +677,15 @@
           "name": "Structural Analysis",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
-            "FRC Team 467",
-            "FIRST Robotics Competition"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "FIRST Robotics Competition: Team 190"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
             "flo-wrist",
-            "robotics-design-manufacturing",
             "frc-team-190"
           ]
         },
@@ -727,17 +694,15 @@
           "name": "Prototyping",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA",
-            "M3C",
-            "FRC Team 467",
-            "FIRST Robotics Competition"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
+            "FIRST Robotics Competition: Team 190"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
             "m3c-sports-gambling",
-            "robotics-design-manufacturing",
             "frc-team-190"
           ]
         },
@@ -746,17 +711,15 @@
           "name": "Engineering Drawings",
           "meaning": "Demonstrated across 4 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
-            "FRC Team 467",
-            "FIRST Robotics Competition"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "FIRST Robotics Competition: Team 190"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
             "gvs-balance-glasses",
             "flo-wrist",
-            "robotics-design-manufacturing",
             "frc-team-190"
           ]
         },
@@ -765,8 +728,8 @@
           "name": "Ergonomics",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -780,12 +743,12 @@
           "name": "Finite Element Analysis (FEA)",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Research Intern"
+            "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
           "projectSlugs": [
-            "wpi-computational-physics-intern"
+            "fem-quantum-harmonic-oscillator"
           ]
         },
         {
@@ -793,27 +756,12 @@
           "name": "Milling",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "FRC Team 467",
-            "FIRST Robotics Competition"
+            "FIRST Robotics Competition: Team 190"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
           "projectSlugs": [
-            "robotics-design-manufacturing",
             "frc-team-190"
-          ]
-        },
-        {
-          "id": "knee-mill",
-          "name": "Knee Mill",
-          "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
-          "evidence": [
-            "FRC Team 467"
-          ],
-          "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
-          "level": "developing",
-          "projectSlugs": [
-            "robotics-design-manufacturing"
           ]
         },
         {
@@ -842,8 +790,8 @@
           "name": "Embedded Systems",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -857,7 +805,7 @@
           "name": "Printed Circuit Board (PCB) Design",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -870,7 +818,7 @@
           "name": "Electric Circuits",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention"
+            "Flo-Wrist | A wrist angle sensor and feedback prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -883,8 +831,8 @@
           "name": "Wearable Technology",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -898,7 +846,7 @@
           "name": "Galvanic Vestibular Stimulation",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -911,7 +859,7 @@
           "name": "Assistive Technology",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE"
+            "ARTICULATE: AI-Powered Speech Accessibility Platform"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -935,12 +883,11 @@
             "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
             "Etosha Wildlife Protection Optimization Model",
             "Coverage-Oriented Patrol Routing for Rhino Anti-Poaching in Etosha",
-            "M3C",
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
+            "HiMCM 2025: Firefighter Building Sweep Model",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure",
-            "Research Intern",
-            "Research Intern"
+            "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
@@ -952,8 +899,7 @@
             "hiemcm-evacuation-sweep",
             "penny-phase-out-model",
             "himcm-graph-diffusion",
-            "wpi-metal-am-research-intern",
-            "wpi-computational-physics-intern"
+            "fem-quantum-harmonic-oscillator"
           ]
         },
         {
@@ -964,8 +910,8 @@
             "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
             "Etosha Wildlife Protection Optimization Model",
             "Coverage-Oriented Patrol Routing for Rhino Anti-Poaching in Etosha",
-            "M3C",
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
+            "HiMCM 2025: Firefighter Building Sweep Model",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
             "Graph Diffusion Model for Environmental Justice Pollution Exposure",
             "Finite Element Methods for the One-Dimensional Quantum Harmonic Oscillator",
@@ -990,18 +936,18 @@
           "name": "Teamwork",
           "meaning": "Demonstrated across 12 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE",
-            "STATERA",
-            "Algorithmic Trading System",
+            "ARTICULATE: AI-Powered Speech Accessibility Platform",
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "Algorithmic Trading System: IMC Prosperity Competition",
             "Autonomous Vehicles & Urban Emissions Policy Model in Boston",
             "Etosha Wildlife Protection Optimization Model",
-            "M3C",
-            "Hazard-Aware Emergency Evacuation Sweep Optimization",
+            "M3C: Economic and Behavioral Impacts of Sports Gambling",
+            "HiMCM 2025: Firefighter Building Sweep Model",
             "Density-Dependent Model for the Phase-Out of Penny Acceptance",
-            "FRC Team 467",
-            "FIRST Robotics Competition",
+            "FIRST Robotics Competition: Team 190",
             "Co-Founder & Programs and Education Lead",
-            "2nd Dan Black Belt / Instructor"
+            "Co-Founder: Mass Academy Math Tournament (MAMSMT)",
+            "2nd Dan Black Belt / Former Instructor"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
@@ -1014,7 +960,6 @@
             "m3c-sports-gambling",
             "hiemcm-evacuation-sweep",
             "penny-phase-out-model",
-            "robotics-design-manufacturing",
             "frc-team-190",
             "tech-awareness-association",
             "mams-math-tournament",
@@ -1026,8 +971,8 @@
           "name": "Team Leadership",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Algorithmic Trading System",
-            "Co-Founder, Competitive Math Tournament"
+            "Algorithmic Trading System: IMC Prosperity Competition",
+            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1041,12 +986,12 @@
           "name": "Public Speaking",
           "meaning": "Demonstrated across 6 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE",
-            "STATERA",
-            "Smart Ergonomic Wrist Brace for Carpal Tunnel Syndrome Prevention",
-            "FIRST Robotics Competition",
+            "ARTICULATE: AI-Powered Speech Accessibility Platform",
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation",
+            "Flo-Wrist | A wrist angle sensor and feedback prototype",
+            "FIRST Robotics Competition: Team 190",
             "Co-Founder & Programs and Education Lead",
-            "2nd Dan Black Belt / Instructor"
+            "2nd Dan Black Belt / Former Instructor"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "recurring",
@@ -1064,8 +1009,8 @@
           "name": "User-centered Design",
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "ARTICULATE",
-            "STATERA"
+            "ARTICULATE: AI-Powered Speech Accessibility Platform",
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1079,7 +1024,7 @@
           "name": "Poster Design",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "STATERA"
+            "STATERA: Preventing Falls with Galvanic Vestibular Stimulation"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -1093,7 +1038,7 @@
           "meaning": "Demonstrated across 2 projects with concrete methods, deliverables, and outcomes.",
           "evidence": [
             "Co-Founder & Programs and Education Lead",
-            "2nd Dan Black Belt / Instructor"
+            "2nd Dan Black Belt / Former Instructor"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1103,24 +1048,11 @@
           ]
         },
         {
-          "id": "content-idea",
-          "name": "Content Idea",
-          "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
-          "evidence": [
-            "FIRST Robotics Competition"
-          ],
-          "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
-          "level": "developing",
-          "projectSlugs": [
-            "frc-team-190"
-          ]
-        },
-        {
           "id": "project-management",
           "name": "Project Management",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder, Competitive Math Tournament"
+            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1133,7 +1065,7 @@
           "name": "Corporate Fundraising",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder, Competitive Math Tournament"
+            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1146,7 +1078,7 @@
           "name": "Proposal Writing",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder, Competitive Math Tournament"
+            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1159,7 +1091,7 @@
           "name": "Procurement Logistics",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder, Competitive Math Tournament"
+            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
@@ -1172,7 +1104,7 @@
           "name": "Event Planning",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder, Competitive Math Tournament"
+            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1185,7 +1117,7 @@
           "name": "Microsoft Excel",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "Co-Founder, Competitive Math Tournament"
+            "Co-Founder: Mass Academy Math Tournament (MAMSMT)"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "applied",
@@ -1198,7 +1130,7 @@
           "name": "Taekwondo",
           "meaning": "Demonstrated across 1 project with concrete methods, deliverables, and outcomes.",
           "evidence": [
-            "2nd Dan Black Belt / Instructor"
+            "2nd Dan Black Belt / Former Instructor"
           ],
           "growing": "Continue applying and deepening this skill through research, competitions, and engineering work.",
           "level": "developing",
