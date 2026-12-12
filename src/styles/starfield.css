@@ -47,8 +47,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .starfield-drift:not(.starfield-enabled) {
-    animation: none;
+  .starfield-drift.starfield-enabled, .starfield-drift {
+    animation: none !important;
     will-change: auto;
   }
 }

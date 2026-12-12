@@ -142,13 +142,14 @@ export function CelestialSphere({
       resizeObserver.observe(mount);
       resize();
 
+      const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
       const tick = () => {
         if (disposed || !renderer) return;
         frame = requestAnimationFrame(tick);
         // Venus is the one retrograde planet in this set; the others turn the same way.
         const spin = kind === "venus" ? -.0022 : kind === "sun" ? .0015 : kind === "moon" ? .004 : .003;
-        if (!dragging) sphere.rotation.y += spin;
-        if (cloudShell) cloudShell.rotation.y += .0033;
+        if (!motionPreference.matches && !dragging) sphere.rotation.y += spin;
+        if (!motionPreference.matches && cloudShell) cloudShell.rotation.y += .0033;
         renderer.render(scene, camera);
       };
       tick();

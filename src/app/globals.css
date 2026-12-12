@@ -56,17 +56,6 @@ html {
     transition-duration: 0.01ms !important;
   }
 
-  /* Solar-system orbits + star twinkle are core motion — keep them moving */
-  .orbit-spin,
-  .orbit-spin-reverse,
-  .star-twinkle {
-    animation-duration: var(--orbit-duration, 30s) !important;
-    animation-iteration-count: infinite !important;
-  }
-
-  .star-twinkle {
-    animation-duration: var(--twinkle-duration, 8s) !important;
-  }
 }
 
 html {
@@ -167,10 +156,7 @@ h6 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star-twinkle {
-    animation-duration: 8s !important;
-    animation-iteration-count: infinite !important;
-  }
+  .orbit-spin, .orbit-spin-reverse, .star-twinkle { animation: none !important; }
 }
 
 /* Lightweight atmospheric-entry trail for exploring asteroids (CSS only). */

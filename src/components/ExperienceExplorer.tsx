@@ -125,7 +125,8 @@ function OrbitingBody({
     const body = bodyRef.current;
     if (!body) return;
     let frame = 0;
-    const started = performance.now();
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let started = performance.now();
     const animate = (now: number) => {
       // Viewed from above the orbital plane, every category travels prograde.
       const angle = ((startAngle - ((now - started) / 1000) * (360 / duration)) * Math.PI) / 180;
@@ -134,11 +135,19 @@ function OrbitingBody({
       const depth = (1 + Math.cos(angle)) / 2;
       body.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${0.76 + depth * 0.4})`;
       body.style.zIndex = String(y > 0 ? frontLayer : backLayer);
-      frame = requestAnimationFrame(animate);
+      if (!preference.matches) frame = requestAnimationFrame(animate);
     };
-
-    frame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
+    const restart = () => {
+      cancelAnimationFrame(frame);
+      started = performance.now();
+      animate(started);
+    };
+    restart();
+    preference.addEventListener("change", restart);
+    return () => {
+      preference.removeEventListener("change", restart);
+      cancelAnimationFrame(frame);
+    };
   }, [radius, tilt, duration, startAngle, frontLayer, backLayer]);
 
   return (
@@ -172,7 +181,7 @@ function OrbitRing({ radius, tilt, opacity = 0.72 }: { radius: number; tilt: num
 
 function moonConfig(planetSlug: string, index: number, total: number) {
   const anglePresets: Record<string, number[]> = {
-    "research-internships": [72, 252],
+    "research-internships": [72, 192, 312],
     "math-modeling": [20, 140, 260, 75, 195, 315, 120, 300],
     "coding-trading": [64, 238],
     engineering: [48, 168, 288],

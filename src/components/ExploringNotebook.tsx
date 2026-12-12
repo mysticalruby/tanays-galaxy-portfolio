@@ -30,14 +30,26 @@ export function ExploringNotebook() {
 
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-entry]"));
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-      },
-      { rootMargin: "-35% 0px -55% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const marker = Math.max(100, window.innerHeight * 0.35);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd ? els[els.length - 1] :
+        els.filter((el) => el.getBoundingClientRect().top <= marker).pop() ?? els[0];
+      if (current) setActive(current.id);
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    queue();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
   }, []);
 
   return (
@@ -57,7 +69,7 @@ export function ExploringNotebook() {
           ))}
         </select>
       </label>
-      <nav className={styles.toc} aria-label="Notebook contents">
+      <nav data-lenis-prevent className={styles.toc} aria-label="Notebook contents">
         <p className={styles.tocTitle}>Contents</p>
         {numbered.map((g) => (
           <div key={g.name} className={styles.tocGroup}>

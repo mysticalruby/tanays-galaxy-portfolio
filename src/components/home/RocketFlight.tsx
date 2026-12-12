@@ -26,8 +26,7 @@ export function RocketFlight() {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // With "reduce motion" on, the rocket still flies with the scroll (it only moves when the
-    // visitor scrolls), but without the barrel rolls, idle spin, bobbing or pointer tilt.
+    if (reduce || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const calm = Boolean(reduce);
     const m = calm ? 0 : 1;
     const mount = mountRef.current;
@@ -50,6 +49,10 @@ export function RocketFlight() {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.1;
       mountEl.appendChild(renderer.domElement);
+      cleanup = () => {
+        renderer.dispose();
+        renderer.domElement.remove();
+      };
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
@@ -386,13 +389,19 @@ export function RocketFlight() {
     }
 
     // wait until the page is idle so the 3D never slows down the first paint
-    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-    const handle = idle ? idle(() => void start(), { timeout: 1500 }) : window.setTimeout(() => void start(), 300);
+    const idle = typeof window.requestIdleCallback === "function";
+    const launch = () => {
+      if (!disposed) void start().catch(() => {
+        if (!disposed) cleanup?.();
+      });
+    };
+    const handle = idle ? window.requestIdleCallback(launch, { timeout: 1500 }) : window.setTimeout(launch, 300);
 
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
-      if (!idle) window.clearTimeout(handle);
+      if (idle) window.cancelIdleCallback?.(handle);
+      else window.clearTimeout(handle);
       cleanup?.();
     };
   }, [reduce]);

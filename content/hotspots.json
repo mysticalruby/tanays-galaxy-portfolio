@@ -19,7 +19,7 @@
       "label": "About Me",
       "tooltip": "Meet Tanay, a student researcher and builder interested in difficult technical problems.",
       "type": "link",
-      "href": "/about",
+      "href": "/#about",
       "x": 11,
       "y": 38,
       "width": 13,
