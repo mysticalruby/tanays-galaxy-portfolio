@@ -15,24 +15,19 @@ export const topics: Topic[] = [
     body: (
       <>
         <p>
-          I do computational physics research at WPI with Professor Ram-Mohan.
-          We solve the one-dimensional quantum harmonic oscillator with finite
-          elements and check the energy levels against the exact answers: the
-          cubic Hermite version gets the first six levels almost exactly with
-          far fewer elements than the linear one, and I have been extending it
-          to quintic Hermite elements.
+          At WPI, I work with Professor Ram-Mohan on a physics problem with a known answer.
+          That gives me a way to test my code. How closely can I reproduce the first six
+          energy levels of a quantum harmonic oscillator?
         </p>
         <p>
-          I have also been a research intern on multiphysics modeling for metal
-          additive manufacturing, which means refining a simulation of what
-          happens to the metal while it is being printed.
+          I compared linear and cubic Hermite elements, then looked at how many
+          elements each method needed to reach a similar level of accuracy.
         </p>
       </>
     ),
     photos: [{ src: "/images/IMG_1422.png", alt: "Handwritten integral work on paper", w: 1024, h: 868 }],
     links: [
       { href: "/experience/fem-quantum-harmonic-oscillator", label: "FEM research" },
-      { href: "/experience/wpi-metal-am-research-intern", label: "Additive manufacturing internship" },
     ],
   },
   {
@@ -41,16 +36,13 @@ export const topics: Topic[] = [
     body: (
       <>
         <p>
-          A lot of my year goes into modeling competitions with my teams. For
-          HiMCM 2025 we modeled how firefighters should sweep a burning building
-          while smoke and blocked hallways keep changing the problem, for MTFC
-          we did actuarial risk analysis, and for IMMC we worked on protecting
-          wildlife in Etosha National Park.
+          How should a search team cover a building when a hallway suddenly becomes
+          impassable? For HiMCM 2025, my team modeled how smoke and blocked routes
+          change the time it takes to search a building.
         </p>
         <p>
-          I also co-founded the Mass Academy Math Tournament, a competition for
-          middle and high school students that raised over $1,000 from sponsors
-          like AoPS, Jane Street, RSM and The Actuarial Foundation.
+          I also helped start the Mass Academy Math Tournament for middle and high
+          school students.
         </p>
       </>
     ),
@@ -66,12 +58,14 @@ export const topics: Topic[] = [
     body: (
       <>
         <p>
-          My STEM I project was a wrist brace that tracks wrist angle with two
-          IMUs and warns you before you hold a position that leads to carpal
-          tunnel syndrome. For STEM II my group built STATERA, glasses that
-          detect balance loss and use galvanic vestibular stimulation to try to
-          correct it, and for Apps for Good we built ARTICULATE, a speech app
-          for people with atypical speech.
+          I built a wrist brace that uses two motion sensors to measure wrist angle.
+          I checked the readings against physical measurements and added vibration
+          and visual alerts.
+        </p>
+        <p>
+          Two team projects took me in different directions. STATERA is a prototype
+          pair of glasses for studying balance, and ARTICULATE turns speech into
+          text and can read it aloud.
         </p>
       </>
     ),
