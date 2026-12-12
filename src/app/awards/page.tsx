@@ -1,18 +1,29 @@
+import { getFeaturedAwards } from "@/lib/content";
 import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 import { AwardsChessBoard } from "@/components/chess/AwardsChessBoard";
 
 export const metadata: Metadata = {
   title: "Awards & Honors",
-  description: "Tanay Mangal's awards and honors, set up as a chess board: better awards sit on more valuable pieces, and you can play against it.",
+  description: "Selected honors in mathematical modeling, robotics and taekwondo.",
 };
 
 export default function AwardsPage() {
   return (
     <PageShell
       title="Awards & Honors"
-      description="I have played chess since I was 6 or 7, so my awards are set up as a board. Better awards sit on more valuable pieces: math, research and STEM are White, and chess, taekwondo and community are Black. Click a piece to read about it, or switch to play and try to win them off the board."
+      description="Selected honors in mathematical modeling, robotics and taekwondo."
     >
+      <ul className="mb-10 divide-y divide-current/20">
+        {getFeaturedAwards().map((award) => (
+          <li key={award.id} className="py-3">
+            <strong>{award.name}</strong>
+            <p className="text-sm text-text-muted">{award.year} · {award.description}</p>
+          </li>
+        ))}
+      </ul>
+      <h2 className="text-xl font-semibold">Explore all honors</h2>
+      <p className="my-4">I grew up playing chess. Choose a piece to read about an honor, browse the list below the board or play a game.</p>
       <AwardsChessBoard />
     </PageShell>
   );
