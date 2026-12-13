@@ -49,7 +49,7 @@ const plexSans = localFont({
 });
 
 /** Runs before paint so the saved theme never flashes the wrong colors. */
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="dark";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
 export const metadata: Metadata = {
   title: {
@@ -84,7 +84,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${audiowide.variable} ${orbitron.variable} ${spaceMono.variable} ${plexSans.variable} h-full`}
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
     >
       <head>

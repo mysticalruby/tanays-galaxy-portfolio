@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 import { AboutGalleries } from "@/components/AboutGalleries";
-import { ButtonLink } from "@/components/ButtonLink";
+
 import { Reveal } from "@/components/Reveal";
 import { aboutGalleries } from "@/lib/content";
 import { topics, type Topic } from "@/lib/aboutTopics";
 import styles from "./HomeStory.module.css";
-import { RocketStage } from "./RocketStage";
+
 import { FeaturedWork } from "./FeaturedWork";
 
 
@@ -26,18 +26,13 @@ const NEXT_STOPS = [
 ];
 
 function Hero() {
-  return <section className={styles.launchPad} aria-label="Introduction">
-    <div className={styles.intro}>
-      <p className={styles.kicker}>Mass Academy at WPI &nbsp; / &nbsp; 2027</p>
-      <h1>Tanay<br/><span>Mangal<span className={styles.cursor}>_</span></span></h1>
-      <p>I build robots and use math to study how things move. At WPI I work on computational physics. At home I’m designing a hover vehicle.</p>
-      <div className={styles.actions}>
-        <ButtonLink href="#selected-work" variant="primary">Selected work ↓</ButtonLink>
-        <ButtonLink href="/experience" variant="secondary">Explore the planets</ButtonLink>
-        <Link href="/contact#resume" className="underline underline-offset-4">Résumé</Link>
-      </div>
+  return <section className={styles.portraitIntro}>
+    <div>
+      <h1>Tanay Mangal</h1>
+      <p>Hi, I’m Tanay. I’m a senior at <a href="https://www.massacademy.org/">Mass Academy</a> in Worcester. Before I came here, I went to Shrewsbury High School, where I joined just about every STEM club I could fit into my schedule.</p>
+      <p>These days I design robots with <Link href="/experience/frc-team-190">Team 190</Link> and study <Link href="/experience/wpi-computational-physics-intern">computational physics</Link> at WPI. I want to work in aerospace. My current project is a hover vehicle that steers by redirecting the thrust from an electric ducted fan.</p>
     </div>
-    <RocketStage />
+    <Image src="/images/about/hero_tree.jpg" alt="Tanay under a tree in autumn" width={800} height={1200} priority sizes="(max-width:760px) 90vw, 470px"/>
   </section>;
 }
 

@@ -1,3 +1,4 @@
+import { Wrist } from "./Devices";
 import { ClaraLab } from "./ClaraLab";
 import { ProjectIllustration } from "./ProjectIllustration";
 import Image from "next/image";
@@ -244,7 +245,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <a href="#explore-model">01 / Explore</a><a href="#process">02 / Approach</a><a href="#outcome">03 / Findings</a>
         {papers.length>0&&<a href="#documents">04 / Documents</a>}
       </nav>
-      <div id="explore-model">{project.slug==="claravox"?<ClaraLab/>:<ProjectIllustration slug={project.slug}/>}</div>
+      <div id="explore-model">{project.slug==="claravox"?<ClaraLab/>:project.slug==="ventrilo-wrist"?<Wrist/>:<ProjectIllustration slug={project.slug}/>}</div>
 
       {project.impact && project.impact.length > 0 && <ImpactLedger stats={project.impact} />}
 

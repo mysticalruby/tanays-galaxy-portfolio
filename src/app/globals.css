@@ -311,40 +311,40 @@ article[data-team="190"] > section::before {
 :root[data-theme="light"]{--bg-deep:#fafcff;--surface-navy:#fff;--border-muted:#ccd9e7;--text-muted:#48596d;--gold:var(--blue)}
 #main-content :is(h1,h2,h3){font-family:var(--font-body),system-ui,sans-serif;font-weight:700;letter-spacing:-.035em}
 :root:has([data-study-page]){--gold:var(--blue)}
-:root:has([data-study-page="claravox"]){--blue:hsl(190 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="claravox"]){--blue:hsl(190 85% 33%)}
-:root:has([data-study-page="gvs-balance-glasses"]){--blue:hsl(193 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="gvs-balance-glasses"]){--blue:hsl(193 85% 33%)}
-:root:has([data-study-page="ventrilo-wrist"]){--blue:hsl(196 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="ventrilo-wrist"]){--blue:hsl(196 85% 33%)}
-:root:has([data-study-page="fem-quantum-harmonic-oscillator"]){--blue:hsl(199 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="fem-quantum-harmonic-oscillator"]){--blue:hsl(199 85% 33%)}
-:root:has([data-study-page="himcm-graph-diffusion"]){--blue:hsl(202 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="himcm-graph-diffusion"]){--blue:hsl(202 85% 33%)}
-:root:has([data-study-page="hiemcm-evacuation-sweep"]){--blue:hsl(205 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="hiemcm-evacuation-sweep"]){--blue:hsl(205 85% 33%)}
-:root:has([data-study-page="penny-phase-out-model"]){--blue:hsl(208 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="penny-phase-out-model"]){--blue:hsl(208 85% 33%)}
-:root:has([data-study-page="autonomous-vehicles-boston-emissions"]){--blue:hsl(211 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="autonomous-vehicles-boston-emissions"]){--blue:hsl(211 85% 33%)}
-:root:has([data-study-page="etosha-wildlife-optimization"]){--blue:hsl(214 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="etosha-wildlife-optimization"]){--blue:hsl(214 85% 33%)}
-:root:has([data-study-page="etosha-rhino-patrol-routing"]){--blue:hsl(217 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="etosha-rhino-patrol-routing"]){--blue:hsl(217 85% 33%)}
-:root:has([data-study-page="m3c-sports-gambling"]){--blue:hsl(220 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="m3c-sports-gambling"]){--blue:hsl(220 85% 33%)}
-:root:has([data-study-page="imc-prosperity-trading"]){--blue:hsl(223 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="imc-prosperity-trading"]){--blue:hsl(223 85% 33%)}
-:root:has([data-study-page="robotics-design-manufacturing"]){--blue:hsl(226 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="robotics-design-manufacturing"]){--blue:hsl(226 85% 33%)}
-:root:has([data-study-page="wpi-metal-am-research-intern"]){--blue:hsl(229 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="wpi-metal-am-research-intern"]){--blue:hsl(229 85% 33%)}
-:root:has([data-study-page="wpi-computational-physics-intern"]){--blue:hsl(232 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="wpi-computational-physics-intern"]){--blue:hsl(232 85% 33%)}
-:root:has([data-study-page="tech-awareness-association"]){--blue:hsl(235 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="tech-awareness-association"]){--blue:hsl(235 85% 33%)}
-:root:has([data-study-page="us-taekwondo-instructor"]){--blue:hsl(238 98% 78%)}
-:root[data-theme="light"]:has([data-study-page="us-taekwondo-instructor"]){--blue:hsl(238 85% 33%)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 :root:has(.case-study) {--surface-raised:color-mix(in srgb,var(--blue) 9%,var(--bg-deep))}
 .case-intro{max-width:58rem;padding-block:2rem 0}
 .case-intro h1{font-size:clamp(2.2rem,5.1vw,4.5rem);line-height:1.04;text-wrap:balance}
@@ -358,3 +358,44 @@ article[data-team="190"] > section::before {
 .case-process>section>div{margin:0;max-width:65ch;font-size:1.07rem;line-height:1.8}
 .case-log summary{cursor:pointer;padding:1rem;background:var(--surface-raised);color:var(--blue)}
 @media(max-width:700px){.case-process>section{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1.4rem 0}}
+
+:root{--nebula:#9685ff;--blue:#76caff}
+:root[data-theme="light"]{--bg-deep:#fff;--nebula:#8353ed;--blue:#036bb5;--text-primary:#10131a;--text-muted:#515762}
+body .font-ui,body .font-display,body header :is(a,button){font-family:var(--font-body),system-ui,sans-serif;letter-spacing:normal}
+#main-content{background:radial-gradient(ellipse 55% 520px at 93% 0%,color-mix(in srgb,var(--nebula) 14%,transparent),transparent),radial-gradient(ellipse 58% 360px at 0 0,color-mix(in srgb,var(--blue) 10%,transparent),transparent)}
+:root:has([data-study-page]){--nebula:var(--blue);--gold:var(--blue)}
+:root:has([data-study-page="claravox"]){--blue:hsl(273 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="claravox"]){--blue:hsl(273 83% 36%)}
+:root:has([data-study-page="gvs-balance-glasses"]){--blue:hsl(165 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="gvs-balance-glasses"]){--blue:hsl(165 83% 25%)}
+:root:has([data-study-page="ventrilo-wrist"]){--blue:hsl(335 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="ventrilo-wrist"]){--blue:hsl(335 83% 36%)}
+:root:has([data-study-page="fem-quantum-harmonic-oscillator"]){--blue:hsl(249 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="fem-quantum-harmonic-oscillator"]){--blue:hsl(249 83% 36%)}
+:root:has([data-study-page="himcm-graph-diffusion"]){--blue:hsl(182 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="himcm-graph-diffusion"]){--blue:hsl(182 83% 25%)}
+:root:has([data-study-page="hiemcm-evacuation-sweep"]){--blue:hsl(29 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="hiemcm-evacuation-sweep"]){--blue:hsl(29 83% 36%)}
+:root:has([data-study-page="penny-phase-out-model"]){--blue:hsl(50 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="penny-phase-out-model"]){--blue:hsl(50 83% 25%)}
+:root:has([data-study-page="autonomous-vehicles-boston-emissions"]){--blue:hsl(208 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="autonomous-vehicles-boston-emissions"]){--blue:hsl(208 83% 36%)}
+:root:has([data-study-page="etosha-wildlife-optimization"]){--blue:hsl(96 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="etosha-wildlife-optimization"]){--blue:hsl(96 83% 25%)}
+:root:has([data-study-page="etosha-rhino-patrol-routing"]){--blue:hsl(131 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="etosha-rhino-patrol-routing"]){--blue:hsl(131 83% 25%)}
+:root:has([data-study-page="m3c-sports-gambling"]){--blue:hsl(354 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="m3c-sports-gambling"]){--blue:hsl(354 83% 36%)}
+:root:has([data-study-page="imc-prosperity-trading"]){--blue:hsl(155 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="imc-prosperity-trading"]){--blue:hsl(155 83% 25%)}
+:root:has([data-study-page="robotics-design-manufacturing"]){--blue:hsl(211 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="robotics-design-manufacturing"]){--blue:hsl(211 83% 36%)}
+:root:has([data-study-page="wpi-metal-am-research-intern"]){--blue:hsl(19 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="wpi-metal-am-research-intern"]){--blue:hsl(19 83% 36%)}
+:root:has([data-study-page="wpi-computational-physics-intern"]){--blue:hsl(230 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="wpi-computational-physics-intern"]){--blue:hsl(230 83% 36%)}
+
+:root:has([data-study-page="tech-awareness-association"]){--blue:hsl(204 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="tech-awareness-association"]){--blue:#006cae}
+:root:has([data-study-page="us-taekwondo-instructor"]){--blue:hsl(308 91% 74%)}
+:root[data-theme="light"]:has([data-study-page="us-taekwondo-instructor"]){--blue:hsl(308 83% 36%)}

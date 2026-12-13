@@ -18,31 +18,16 @@
       "problem": "How could we make atypical speech easier to understand while keeping the speaker in control of what the app says aloud?",
       "role": "I built the browser interface and connected the speech recognition and grammar models to the recording and playback controls.",
       "methods": [
-        "We started with ARTICULATE, our Apps for Good project. For ClaraVox, we fine-tuned Whisper on recordings from the Speech Accessibility Project.",
+        "We fine-tuned Whisper on recordings from the Speech Accessibility Project.",
         "We retrained Flan-T5 to correct grammar and added checks for changes such as swapped pronouns, missing words and answers to questions.",
         "When ClaraVox is unsure about a word, it underlines it. The speaker can tap to choose an alternative before playback."
       ],
       "results": "On the same 1,500 recordings from 19 speakers excluded from training, the original Whisper Small model had a word error rate of 43.3%. Our first prototype scored 46.2%, and ClaraVox v3 brought that down to 17.4%. These figures measure transcription before grammar correction. Our team placed second in the Congressional App Challenge.",
       "learned": "The pharmacy example changed how I judged a correction. Now I check whether the sentence still asks the same question, names the same person and leaves the speaker free to correct it.",
-      "collaborators": [
-        {
-          "name": "Mohammad Kazem Golji",
-          "href": "https://www.linkedin.com/in/mohammad-kazem-golji-948035309/"
-        },
-        {
-          "name": "Karena Peterson",
-          "href": "https://users.wpi.edu/~krpeterson/"
-        }
-      ],
+      "collaborators": [],
       "placeholders": [],
       "images": [],
-      "papers": [
-        {
-          "src": "/articulate-cs-poster.pdf",
-          "title": "Early project poster (ARTICULATE)",
-          "label": "Download the original poster"
-        }
-      ],
+      "papers": [],
       "websiteUrl": "https://claravox-zeta.vercel.app/",
       "websiteLabel": "Try ClaraVox",
       "links": [
@@ -225,11 +210,6 @@
         }
       ],
       "images": [
-        {
-          "src": "/images/IMG_3202.png",
-          "alt": "Tanay presenting Ventrilo-wrist STEM fair poster with prototype on the table",
-          "caption": "Presenting Ventrilo-wrist at the STEM fair."
-        },
         {
           "src": "/images/flo-wrist/IMG_0839.jpg",
           "alt": "Wrist-strap prototype with red 3D-printed sensor mounts and jumper wiring",
@@ -804,16 +784,6 @@
           "src": "/images/m3c/IMG_1424.png",
           "alt": "Three teammates huddled around a laptop with an M3C schedule projected behind them",
           "caption": "Working through the challenge with my teammates."
-        },
-        {
-          "src": "/images/m3c/IMG_1427.jpg",
-          "alt": "Teammate in an orange hoodie at a laptop in an open study commons",
-          "caption": "Comparing ideas during a modeling session."
-        },
-        {
-          "src": "/images/m3c/IMG_1451.jpg",
-          "alt": "Teammate in glasses focused on a MacBook at a round study table",
-          "caption": "Working on the code for our model."
         }
       ],
       "skills": [
@@ -1047,7 +1017,7 @@
         "FIRST Impact Award"
       ],
       "opening": "I spent much of our build season designing climbers. Our second robot went to competition without either of the two I worked on. Across three versions of the robot, I did nearly all the CAD for my subsystems in Onshape, built prototypes and helped manufacture parts.",
-      "problem": "How do you get a robot to flip around a rung while it’s hanging from a hook? For our first robot, I designed an over-center climber. The idea was to catch the rung and rotate the robot up and over it.",
+      "problem": "I designed the over-center climber for our first robot. The first question I had to answer was how the hook would open and close around the rung.",
       "role": "I wrote our FIRST Impact Award submission and the presentation script, then presented our team’s work. I also volunteered as a judge queuer at a FIRST LEGO League event at WPI.",
       "methods": [
         "I built prototypes to compare how different linkages opened and closed the hook. The V1 climber was heavy, complicated and less consistent than I wanted.",
