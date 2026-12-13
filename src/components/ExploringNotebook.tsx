@@ -17,6 +17,29 @@ const SECTIONS: { name: string; ids: string[] }[] = [
   { name: "In the kitchen", ids: ["cooking"] },
 ];
 
+function ThrustSketch(){
+  const [angle,setAngle]=useState(20);
+  const r=angle*Math.PI/180;
+  const x=160+100*Math.sin(r), y=132-100*Math.cos(r);
+  return <figure className="my-6 grid items-center gap-4 border border-border-muted bg-surface-navy p-4 sm:grid-cols-2">
+    <svg viewBox="0 0 320 180" role="img" aria-label={"Thrust tilted "+angle+" degrees from vertical"}>
+      <path d="M160 16V140M38 132H282" stroke="currentColor" opacity=".35" strokeDasharray="3 4"/>
+      <rect x="98" y="132" width="124" height="13" rx="6" fill="var(--silver)"/>
+      <path d={"M160 132V"+y+"H"+x} fill="none" stroke="var(--blue)" strokeWidth="2" strokeDasharray="5 3"/>
+      <g transform={"rotate("+angle+" 160 132)"} fill="var(--gold)">
+        <path d="M158 132V42H153L160 32L167 42H162V132Z"/>
+        <rect x="142" y="122" width="36" height="19" rx="4"/>
+      </g>
+      <circle cx="160" cy="132" r="4" fill="var(--bg-deep)"/>
+    </svg>
+    <figcaption><label className="block text-sm">Thrust angle · {angle}°
+      <input className="block h-11 w-full" type="range" min={-60} max={60} value={angle} onChange={e=>setAngle(e.target.valueAsNumber)}/>
+    </label>
+    <p className="text-sm">At constant thrust, {Math.round(100*Math.cos(r))}% acts upward. The sideways component is {Math.round(100*Math.abs(Math.sin(r)))}% of the total thrust.</p>
+    </figcaption>
+  </figure>;
+}
+
 export function ExploringNotebook() {
   const reduce = useSafeReducedMotion();
   const byId = new Map((exploring.topics as Topic[]).map((t) => [t.id, t]));
@@ -130,6 +153,7 @@ export function ExploringNotebook() {
                   </div>
                 </div>
 
+                {topic.id==="edf" && <ThrustSketch/>}
                 {topic.href && (
                   <a href={topic.href} className="mt-5 inline-block text-blue underline underline-offset-4">
                     {topic.linkLabel} →

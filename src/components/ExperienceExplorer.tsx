@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { CelestialSphere } from "@/components/CelestialSphere";
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { CelestialSphere, OrbitPlayback } from "@/components/CelestialSphere";
 import { ProjectCard } from "@/components/ProjectCard";
 import { planets, projects } from "@/lib/content";
 import type { Planet, Project } from "@/types/content";
@@ -119,36 +119,29 @@ function OrbitingBody({
   backLayer: number;
   children: ReactNode;
 }) {
+  const playing = useContext(OrbitPlayback);
+  const elapsed = useRef(0);
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const body = bodyRef.current;
     if (!body) return;
     let frame = 0;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let started = performance.now();
+    let previous = performance.now();
     const animate = (now: number) => {
-      // Viewed from above the orbital plane, every category travels prograde.
-      const angle = ((startAngle - ((now - started) / 1000) * (360 / duration)) * Math.PI) / 180;
+      elapsed.current += Math.min(60, Math.max(0, now - previous));
+      previous = now;
+      const angle = (startAngle - elapsed.current * 0.36 / duration) * Math.PI / 180;
       const x = Math.sin(angle) * radius;
       const y = -Math.cos(angle) * radius * tilt;
       const depth = (1 + Math.cos(angle)) / 2;
       body.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${0.76 + depth * 0.4})`;
       body.style.zIndex = String(y > 0 ? frontLayer : backLayer);
-      if (!preference.matches) frame = requestAnimationFrame(animate);
+      if (playing) frame = requestAnimationFrame(animate);
     };
-    const restart = () => {
-      cancelAnimationFrame(frame);
-      started = performance.now();
-      animate(started);
-    };
-    restart();
-    preference.addEventListener("change", restart);
-    return () => {
-      preference.removeEventListener("change", restart);
-      cancelAnimationFrame(frame);
-    };
-  }, [radius, tilt, duration, startAngle, frontLayer, backLayer]);
+    animate(previous);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, radius, tilt, duration, startAngle, frontLayer, backLayer]);
 
   return (
     <div
@@ -376,7 +369,7 @@ function SolarSystemView({
           {planets.map((planet) => {
             const r = planet.orbitRadius;
             const startAngle = planet.startAngle;
-            const duration = planet.orbitDuration;
+            const duration = planet.orbitDuration * 0.8;
 
             return (
               <div key={planet.slug}>
@@ -424,7 +417,7 @@ function SolarSystemView({
         )}
       </div>
       <p className="mt-3 text-center text-sm text-text-muted">
-        Planets orbit the sun · Tap one to see its projects
+        Select a planet to see its projects
       </p>
     </div>
   );
@@ -504,15 +497,29 @@ function ExperienceIndex({
 }
 
 export function ExperienceExplorer() {
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPlaying(!media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
   const [focusedSlug, setFocusedSlug] = useState<string | null>(null);
 
   return (
     <>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-muted py-3">
+        <span className="font-mono text-xs uppercase tracking-widest text-gold">{focusedSlug ? "Project orbits" : "Solar system"}</span>
+        <button type="button" className="min-h-11 border border-border-muted px-4 text-sm text-text-primary hover:border-gold" onClick={() => setPlaying(p => !p)}>{playing ? "Ⅱ  Pause orbits" : "▶  Play orbits"}</button>
+      </div>
+      <OrbitPlayback.Provider value={playing}>
       <SolarSystemView
         focusedSlug={focusedSlug}
         onFocusPlanet={setFocusedSlug}
         onBack={() => setFocusedSlug(null)}
       />
+      </OrbitPlayback.Provider>
       <ExperienceIndex
         focusedSlug={focusedSlug}
         onFocusPlanet={setFocusedSlug}

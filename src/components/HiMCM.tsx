@@ -44,17 +44,17 @@ export function HiMCM({ project }: { project: Project }) {
       </header>
 
       <section className={section}>
+        <h2 className={heading}>Why a second check changes the route</h2>
+        <SweepDemo />
+      </section>
+
+      <section className={section}>
         <h2 className={heading}>Brainstorming on the whiteboards</h2>
         <p className={copy}>{project.problem}</p>
         <div className="mt-7 grid items-start gap-7 md:grid-cols-[3fr_5fr]">
           {board(1, "aspect-[3/4]")}
           {board(2, "aspect-[4/3]")}
         </div>
-      </section>
-
-      <section className={section}>
-        <h2 className={heading}>Why a second check changes the route</h2>
-        <SweepDemo />
       </section>
 
       <section className={section}>

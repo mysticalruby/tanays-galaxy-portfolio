@@ -1,3 +1,4 @@
+import { ProjectIllustration } from "./ProjectIllustration";
 import Image from "next/image";
 import type { Project } from "@/types/content";
 
@@ -34,6 +35,8 @@ export function TechAwareness({ project }: { project: Project }) {
         </div>
         {photo(0)}
       </header>
+
+      <ProjectIllustration slug={project.slug} />
 
       <section className={section}>
         <h2 className={heading}>What our team has done</h2>
