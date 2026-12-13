@@ -1,8 +1,8 @@
-import { ProjectIllustration } from "./ProjectIllustration";
+
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { HelmholtzError } from "./HelmholtzError";
-import Image from "next/image";
+
 import Link from "next/link";
 import type { Project } from "@/types/content";
 
@@ -19,7 +19,7 @@ function ReportLink({ file, label }: { file: string; label: string }) {
 }
 
 export function WpiResearch({ project }: { project: Project }) {
-  const spectrum = project.images?.[0];
+  
   return (
     <article className="text-text-primary">
       <header className="max-w-3xl pb-10 sm:pb-14">
@@ -29,7 +29,7 @@ export function WpiResearch({ project }: { project: Project }) {
         <p className="mt-4 text-sm text-text-muted">{project.dateRange}</p>
       </header>
 
-      <ProjectIllustration slug={project.slug} />
+      
       <section className={`${section} grid items-center gap-8 lg:grid-cols-2`}>
         <div>
           <h2 className={heading}>Starting with a known solution</h2>
@@ -40,15 +40,7 @@ export function WpiResearch({ project }: { project: Project }) {
             Explore the oscillator exercise
           </Link>
         </div>
-        {spectrum && (
-          <figure>
-            <a href={spectrum.src} className="relative block aspect-[16/10] bg-white">
-              <Image src={spectrum.src} alt={spectrum.alt} fill priority
-                sizes="(min-width: 1024px) 540px, 92vw" className="object-contain" />
-            </a>
-            <figcaption className="mt-3 text-sm leading-6 text-text-muted">{spectrum.caption}</figcaption>
-          </figure>
-        )}
+        <p className={body}>For the sixth level, my linear elements gave 5.505417. With cubic Hermite elements I got 5.500021. The exact value is 5.5.</p>
       </section>
       <section className={section}>
         <h2 className={heading}>Reproducing known results</h2>
