@@ -43,7 +43,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
     : project;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div data-study-page={slug} className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <Link
         href={inNotebook ? "/exploring#" + slug : "/experience"}
         className="mb-8 inline-flex min-h-[44px] items-center text-sm text-blue hover:underline"

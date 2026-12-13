@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { getProjectBySlug, skillCategories } from "@/lib/content";
 import css from "./SkillOrbit.module.css";
 
-const colors = ["#69ecd4","#69caff","#9daaff","#c7a4ff","#f59abb","#ffae7d","#ffda79","#bde684","#73e5a9"];
+const colors = ["#7ce8ff","#52c9ff","#67a9ff","#88aaff","#af9fff","#94ceff","#76bbfa","#75e5ee","#7bc5ff"];
 const names = ["AI", "Code", "Math", "Data", "Networks", "Spatial", "Design", "Devices", "Research"];
 function xy(angle:number, radius:number) {
   const round = (v:number) => Math.round(v*100)/100;
@@ -44,7 +44,7 @@ export function SkillsTerminal(){
   function choose(i:number){
     reset();
     if(!category)setCat(i);
-    else { setSkill(i); if(window.innerWidth<900) input.current?.closest("section")?.scrollIntoView({block:"start"}); }
+    else { setSkill(i); if(window.innerWidth<760) input.current?.closest("section")?.scrollIntoView({block:"start"}); }
   }
   function run(){
     const value=cmd.toLowerCase().trim();

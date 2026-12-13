@@ -8,13 +8,13 @@ import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 import { AboutGalleries } from "@/components/AboutGalleries";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Reveal } from "@/components/Reveal";
-import { aboutGalleries, site } from "@/lib/content";
+import { aboutGalleries } from "@/lib/content";
 import { topics, type Topic } from "@/lib/aboutTopics";
 import styles from "./HomeStory.module.css";
-import { RocketFlight } from "./RocketFlight";
+import { RocketStage } from "./RocketStage";
 import { FeaturedWork } from "./FeaturedWork";
 
-const NAME = site.name;
+
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
 const NEXT_STOPS = [
@@ -26,94 +26,19 @@ const NEXT_STOPS = [
 ];
 
 function Hero() {
-  const reduce = useSafeReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0]);
-
-  return (
-    <section ref={ref} className={styles.hero} data-rocket-hero>
-      <motion.div className={styles.heroText} style={{ y: textY, opacity: fade }}>
-        <motion.p
-          className={styles.kicker}
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EASE }}
-        >
-          Mass Academy at WPI · Class of 2027
-        </motion.p>
-        <h1 className={styles.name} aria-label={NAME}>
-          {NAME.split(" ").map((word, wi) => (
-            <span key={wi} className={styles.word} aria-hidden>
-              {word.split("").map((ch, ci) => (
-                <span key={ci} className={styles.mask}>
-                  <motion.span
-                    className={styles.letter}
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: 0.8, delay: 0.15 + (wi * 6 + ci) * 0.04, ease: EASE }}
-                  >
-                    {ch}
-                  </motion.span>
-                </span>
-              ))}
-            </span>
-          ))}
-        </h1>
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
-        >
-          <p className={styles.lede}>
-            I’m a high school senior interested in aerospace engineering. I study computational physics with Professor Ram-Mohan at WPI and design robots with FRC Team 190.
-          </p>
-          <p className={styles.lede}>
-            Right now I’m designing a hover vehicle. <Link href="/exploring#edf" className="text-blue underline underline-offset-4">How can I steer it without losing altitude?</Link>
-          </p>
-          <div className={styles.actions}>
-            <ButtonLink href="#selected-work" variant="primary">Selected work</ButtonLink>
-            <ButtonLink href="/experience#experience-index" variant="secondary">Project index</ButtonLink>
-            <ButtonLink href="/contact#resume" variant="secondary">Résumé</ButtonLink>
-          </div>
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        className={styles.heroPhoto}
-        style={{ y: photoY }}
-        initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, delay: 0.3, ease: EASE }}
-      >
-        {/* the one space touch: a slow orbit with a small satellite going around the photo */}
-        <svg className={styles.orbit} viewBox="0 0 400 400" aria-hidden>
-          <ellipse cx="200" cy="200" rx="190" ry="70" className={styles.orbitPath} />
-          <circle r="5" cx={reduce ? 390 : 0} cy={reduce ? 200 : 0} className={styles.satellite}>
-            {!reduce && (
-              <animateMotion dur="16s" repeatCount="indefinite" path="M390,200 a190,70 0 1,1 -380,0 a190,70 0 1,1 380,0" />
-            )}
-          </circle>
-        </svg>
-        <Image
-          src="/images/about/hero_tree.jpg"
-          alt="Tanay standing under a tree in the fall"
-          width={933}
-          height={1400}
-          priority
-          sizes="(max-width: 900px) 70vw, 380px"
-          className={styles.photo}
-        />
-      </motion.div>
-
-      <motion.a href="#about" className={styles.scrollCue} style={{ opacity: fade }} aria-label="Jump to about me">
-        <span>About me</span>
-        <span className={styles.cueLine} aria-hidden />
-      </motion.a>
-    </section>
-  );
+  return <section className={styles.launchPad} aria-label="Introduction">
+    <div className={styles.intro}>
+      <p className={styles.kicker}>Mass Academy at WPI &nbsp; / &nbsp; 2027</p>
+      <h1>Tanay<br/><span>Mangal<span className={styles.cursor}>_</span></span></h1>
+      <p>I build robots and use math to study how things move. At WPI I work on computational physics. At home I’m designing a hover vehicle.</p>
+      <div className={styles.actions}>
+        <ButtonLink href="#selected-work" variant="primary">Selected work ↓</ButtonLink>
+        <ButtonLink href="/experience" variant="secondary">Explore the planets</ButtonLink>
+        <Link href="/contact#resume" className="underline underline-offset-4">Résumé</Link>
+      </div>
+    </div>
+    <RocketStage />
+  </section>;
 }
 
 function Chapter({ topic, index }: { topic: Topic; index: number }) {
@@ -160,7 +85,7 @@ function Chapter({ topic, index }: { topic: Topic; index: number }) {
   );
 }
 
-/** Photo frame that reveals with a clip and tilts in 3D toward the pointer. */
+/** Vertical "trajectory" on the left edge: fills as you scroll and marks which chapter you are on. */
 function TiltFrame({ children, delay }: { children: React.ReactNode; delay: number }) {
   const reduce = useSafeReducedMotion();
   const rx = useSpring(0, { stiffness: 200, damping: 18 });
@@ -191,27 +116,6 @@ function TiltFrame({ children, delay }: { children: React.ReactNode; delay: numb
   );
 }
 
-/**
- * The gap before each chapter. It pins to the screen while the rocket flies
- * across, and the next chapter's title is uncovered right behind the rocket
- * (RocketFlight sets --flight on this element). The chapter itself only
- * scrolls up once the flight has finished.
- */
-function FlightBand({ index, title }: { index: number; title: string }) {
-  const towardRight = index % 2 === 0;
-  return (
-    <div className={styles.flight} data-flight={towardRight ? "right" : "left"}>
-      <div className={styles.flightStage}>
-        <div className={`${styles.flightCard} ${towardRight ? styles.revealRight : styles.revealLeft}`}>
-
-          <p className={styles.flightTitle}>{title}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Vertical "trajectory" on the left edge: fills as you scroll and marks which chapter you are on. */
 function TrajectoryRail() {
   const { scrollYProgress } = useScroll();
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
@@ -251,7 +155,7 @@ function TrajectoryRail() {
 export function HomeStory() {
   return (
     <div className={styles.page}>
-      <RocketFlight />
+
       <Hero />
       <FeaturedWork />
       {topics.length > 1 && <TrajectoryRail />}
@@ -259,7 +163,7 @@ export function HomeStory() {
       <div id="chapters" className={styles.chapters}>
         {topics.map((t, i) => (
           <div key={t.id}>
-            {i === 0 && <FlightBand index={i} title="About me" />}
+
             <Chapter topic={t} index={i} />
           </div>
         ))}
