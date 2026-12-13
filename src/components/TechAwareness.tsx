@@ -1,4 +1,4 @@
-import { ProjectIllustration } from "./ProjectIllustration";
+import { Repair } from "./Devices";
 import Image from "next/image";
 import type { Project } from "@/types/content";
 
@@ -36,7 +36,7 @@ export function TechAwareness({ project }: { project: Project }) {
         {photo(0)}
       </header>
 
-      <ProjectIllustration slug={project.slug} />
+      <Repair />
 
       <section className={section}>
         <h2 className={heading}>What our team has done</h2>

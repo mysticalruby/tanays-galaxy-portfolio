@@ -1,20 +1,20 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import styles from "./ProjectIllustration.module.css";
 
 type Entry = [string, string, string, string, string];
 const entries: Record<string, Entry> = {
   "frc-team-190": ["chassis", "Inside the drive base", "Separate the layers", "Assembled", "Exploded"],
   "robotics-design-manufacturing": ["frame", "From a sketch to a frame", "Separate the rails", "Together", "Apart"],
-  "wpi-metal-am-research-intern": ["pool", "Below the surface", "Rotate the cutaway", "End", "Side"],
-  "wpi-computational-physics-intern": ["mesh", "Approximating a curved surface", "Mesh resolution", "Coarse", "Fine"],
-  "gvs-balance-glasses": ["glasses", "A three-sensor layout", "Tilt the frame", "Left", "Right"],
-  "ventrilo-wrist": ["wrist", "Two sensors, one angle", "Bend the wrist", "Flex", "Extend"],
+
+
+
+
   "us-taekwondo-instructor": ["formation", "Timing a team routine", "Move through the choreography", "Opening", "Final count"],
-  "claravox": ["voice", "When a question becomes an answer", "Follow the sentence", "Input", "Revision"],
-  "tech-awareness-association": ["ewaste", "An e-waste drive", "Follow the collection", "Outreach", "Collection"],
-  "fem-quantum-harmonic-oscillator": ["orbital", "The quantum harmonic oscillator", "Energy level", "Ground state", "Second excited"],
+
+
+
   "autonomous-vehicles-boston-emissions": ["traffic", "When cleaner trips add up", "Extra distance driven", "0%", "100%"],
   "himcm-graph-diffusion": ["diffusion", "Pollution across a network", "Diffusion steps", "Source", "Spread"],
   "penny-phase-out-model": ["cash", "Rounding a cash total", "Last digit in cents", "0¢", "9¢"],
@@ -61,42 +61,23 @@ function Frame({ t, robot,p }: { p:number; t: number; robot: boolean }) {
   </>;
 }
 
-// Sample a height field on a regular grid, then project back-to-front strips.
-function Surface({t,pool,p}:{p:number;t:number;pool:boolean}) {
-  const n = pool ? 24 : 4+Math.round(16*t);
-  const angle = pool ? t*Math.PI/2 : .56;
-  const a = Math.cos(angle), b = Math.sin(angle);
-  function vertex(i:number,j:number) {
-    const x=2*i/n-1, y=2*j/n-1;
-    const z=pool ? Math.exp(-5*x*x-13*y*y) : Math.cos(x*p)*Math.cos(y*p);
-    return [260+134*(a*x-b*y), (pool?88:116)+46*(b*x+a*y)+(pool?1.58*p:-72)*z,z];
-  }
-  return <>{range(n).flatMap(j=>range(n).map(i=>{
-    const v=[vertex(i,j),vertex(i+1,j),vertex(i+1,j+1),vertex(i,j+1)];
-    const z=v[0][2];
-    return <polygon key={i+"-"+j} points={points(v)}
-      fill={pool ? "hsl("+round(39-34*z)+" 94% "+round(12+48*z)+"%)" : "hsl(207 60% "+round(24+15*z)+"%)"}
-      stroke={pool?"#ffb667":blue} strokeWidth={pool ? .45 : .8}/>;
-  }))}</>;
-}
-
 // The illustrations use normalized geometry and synthetic examples unless labeled.
 const controls: Record<string,[string,number,number,number,string]> = {
   traffic:["Emissions reduction per mile",10,60,30,"%"],
   budget:["Loss",5,100,50," USD"],
   cash:["Identical purchases",1,100,10,""],
-  wrist:["Forearm angle",-30,30,0,"°"],
-  glasses:["Sensor separation",80,160,120," mm"],
+
+
   formation:["Row depth",22,39,31," units"],
   route:["Shift duration",30,65,48," min"],
   diffusion:["Transfer per connection",1,25,20,"%"],
-  mesh:["Spatial frequency",1,6,3," rad/unit"],
-  pool:["Depth relative to half-width",10,90,65,"%"],
-  orbital:["Plot probability density",0,1,0,""],
+
+
+
   park:["Comparison threshold",30,85,70,"%"],
   trade:["Fee per trade",0,100,25," hundredths of a token"],
   frame:["View angle",20,70,45,"°"], chassis:["View angle",20,70,45,"°"],
-  ewaste:["Volunteers per shift",1,10,3,""]
+
 };
 function explain(kind:string,t:number,p:number){
   const n=Math.round(t*9);
@@ -104,22 +85,14 @@ function explain(kind:string,t:number,p:number){
     case "traffic":return "Break-even at "+(100*p/(100-p)).toFixed(1)+"% extra mileage. The new total multiplies distance by emissions per mile.";
     case "budget":return "$"+((n+1)*100-p)+" left after the loss.";
     case "cash":return "Total rounding difference across these purchases: "+money((5*Math.round(n/5)-n)*p/100);
-    case "wrist":return "Hand "+(p+Math.round(90*t-45))+"° − forearm ("+p+"°) = "+Math.round(90*t-45)+"° of wrist rotation.";
-    case "glasses":return "With this example spacing, the vertical offset between outer sensors is "+(p*Math.sin(Math.round(48*t-24)*Math.PI/180)).toFixed(1)+" mm.";
+
+
     case "formation":return "Outer performers move "+((3*p-53)/8).toFixed(1)+" stage units per count. The center moves 6.6 in the opposite direction.";
     case "route":return "At 10 drawing units per minute, travel takes "+(t?"47.8":"46.0")+" minutes. "+(p>=(t?47.8:46.0)?"Within shift.":"Over time.");
     case "diffusion":return "Each connection transfers "+p+"% of the concentration difference. Total mass remains 1.";
-    case "mesh":{
-      const m=4+Math.round(t*16);
-      const f=(i:number)=>Math.cos(p*(2*i/m-1));
-      const errors=range(m).map(i=>Math.abs(f(i+.5)-(f(i)+f(i+1))/2));
-      return "Along y = 0, maximum midpoint error for linear interpolation of cos("+p+"x) is "+Math.max(...errors).toFixed(4)+".";
-    }
-    case "pool":return "For a hypothetical 200 µm span, this profile is "+p+" µm deep. The shape is illustrative.";
-    case "orbital":return "E = "+(Math.round(t*2)+.5)+" hf. Squaring the wavefunction keeps its zeros and removes its sign.";
     case "park":return "The paper uses 0.70. With your threshold the score is "+(Math.abs((t?45:37)-p)/100).toFixed(2)+((t?45:37)>=p?" at or above target.":" below target.");
     case "trade":return "Cumulative fees: "+((1+Math.round(t*13))*p/100).toFixed(2)+" tokens";
-    case "ewaste":return "Planning example · If each volunteer can sort 6 devices per hour, a two-hour collection can handle "+12*p+" devices.";
+
     default:return "Rotate the view and separate the parts to inspect the corner joints.";
   }
 }
@@ -127,29 +100,6 @@ function scene(kind:string,t:number,p:number):[ReactNode,string,string] {
   if(kind==="frame" || kind==="chassis") {
     const robot=kind==="chassis";
     return [<Frame p={p} t={t} robot={robot}/>, robot?"Pull the bumpers and corner modules away from the frame to see how they fit around the drive base.":"Separate the four rails to see where the ends meet. A small change in a rail’s length can shift the entire assembly.",Math.round(t*100)+"%"];
-  }
-  if(kind==="mesh"||kind==="pool"){
-    const pool=kind==="pool", n=4+Math.round(t*16);
-    return [<Surface p={p} t={t} pool={pool}/>,pool?"Rotate this schematic depression to compare its width and length. A surface view alone leaves the depth unresolved.":"More elements let a flat-sided mesh follow the curve more closely. The number of cells grows with the square of the divisions per side.",pool?Math.round(t*90)+"°":n*n+" cells"];
-  }
-  if(kind==="glasses") {
-    const tilt=Math.round(48*t-24);
-    return [<g transform={"rotate("+tilt+" 260 122)"} strokeWidth="5" stroke={blue} fill="none">
-      <path d="M106 92L149 59h65M414 92L371 59h-65M232 116q28-28 56 0"/>
-      {[112,284].map(x=><g key={x}><rect x={x} y="88" rx="28" width="124" height="83" fill="#123555"/>
-        <path d={"M"+(x+16)+" 130l23-23m-12 38 38-38"} strokeWidth="2"/></g>)}
-      {[106,260,414].map(x=><g key={x}><rect x={x-12} y="86" width="24" height="20" rx="4" fill={ink} stroke={gold}/><circle cx={x} cy="96" r="3" fill={gold}/></g>)}
-    </g>,"The gold markers illustrate three sensing positions. Tilt the frame to see how each moves relative to the center.",tilt+"°"];
-  }
-  if(kind==="wrist"){
-    const angle=Math.round(90*t-45);
-    return [<g transform={"translate(254 120) scale(.68) rotate("+p+") translate(-254 -120)"}><path d="M55 80L254 98V142L55 160Z" fill="#1b4163" stroke={blue} strokeWidth="2"/>
-      <path d="M75 120H477" stroke={pale} strokeDasharray="5 6"/>
-      <g transform={"rotate("+angle+" 254 120)"}>
-        <path d="M254 98L330 78Q350 75 382 88L418 107Q434 124 412 137L329 157L254 142Z" fill="#1b4163" stroke={blue} strokeWidth="2"/>
-        <path d="M254 120H413" stroke={gold} strokeWidth="3"/><rect x="310" y="100" width="39" height="40" rx="6" fill={gold}/></g>
-      <circle cx="254" cy="120" r="8" fill={pale}/><rect x="145" y="100" width="39" height="40" rx="6" fill={gold}/>
-      {label(139,196,"Forearm")}</g>,"One sensor stays aligned with the forearm. The other turns with the hand. Their difference gives the wrist angle in this side view.",angle+"°"];
   }
   if(kind==="formation"){
     const beat=Math.round(t*8), u=beat/8;
@@ -159,28 +109,6 @@ function scene(kind:string,t:number,p:number):[ReactNode,string,string] {
         return <g key={i}><path d={"M"+x+" 115V"+y} stroke={pale} strokeDasharray="3 4"/>
           <circle cx={x} cy={115+(y-115)*u} r="15" fill={i===3?gold:blue}/>{label(x,121+(y-115)*u,String(i+1),ink)}</g>;
       })}{label(260,222,"Audience",gold)}</>,"Move through eight counts to turn a line into a V. In this example, each performer has the same eight counts to reach a different mark.","Count "+beat];
-  }
-  if(kind==="voice"||kind==="ewaste"){
-    const step=Math.round(t*2), voice=kind==="voice";
-    const lines=voice?["Is the pharmacy open?","Yes, the pharmacy is open.","Is the pharmacy open?"]:["Plan a collection drive","Spread the word","Collect electronics"];
-    return [<>{voice?range(57).map(i=>{
-      const h=5+Math.abs(Math.sin(i*.44)*Math.cos(i*.18))*38;
-      return <path key={i} d={"M"+(64+i*7)+" "+(82-h)+"v"+2*h} stroke={i<19*(step+1)?gold:blue} strokeWidth="4"/>;
-    }):range(3).map(i=><g key={i} transform={"translate("+(115+145*i)+" 84)"} stroke={i===step?gold:blue} opacity={i===step?1:.5} fill="none" strokeWidth="4">
-      <circle r="51"/>{i===0?<path d="M-21-30H21V30H-21ZM-10-14H12M-10 0H12M-10 14H5"/>:i===1?<path d="M-29-9H-13L19-26V26L-13 9H-29ZM-17 9L-10 29M29-13Q40 0 29 13"/>:<path d="M-29-22H29V15H-29ZM0 15V25M-16 25H16"/>}
-    </g>)}
-    <text x="260" y="179" fontSize="24" fill={pale} textAnchor="middle">{lines[step]}</text>
-    {range(3).map(i=><rect key={i} x={200+42*i} y="204" width="36" height="4" fill={step===i?gold:"#405268"}/>)}</>,
-    (voice?["The speaker asks a question. The bars are illustrative.","The first model supplied an answer the speaker never gave.","The desired correction preserves the question. Sometimes the best edit is no edit."]:["I proposed an e-waste drive as one of our programs.","I promoted the drive so people knew about the collection.","The drive was a Tech Awareness Association team effort."])[step],
-    (voice?["Input","First model","Goal"]:["Plan","Promote","Collect"])[step]];
-  }
-  if(kind==="orbital"){
-    const n=Math.round(2*t);
-    const curve=range(181).map(i=>{const x=(i-90)/24;const psi=Math.exp(-x*x/2)*[1,Math.SQRT2*x,(2*x*x-1)/Math.SQRT2][n];return [50+i*420/180,120-89*(p?psi*psi/Math.sqrt(Math.PI):psi)]});
-    return [<><path d="M50 120H470M260 20V217" stroke={blue} strokeDasharray="4 5"/>
-      <polygon points={points([[50,120],...curve,[470,120]])} fill="#3567a4" opacity=".55"/>
-      <polyline points={points(curve)} fill="none" stroke={gold} strokeWidth="3"/>
-      {label(260,229,"Position")}</>,p?"Probability density |ψ|² in scaled units. Look for positions where it touches zero.":"These are analytical wavefunctions in scaled units. Count the zero crossings as you raise the energy level. They give a simple check on a numerical solution.","n = "+n];
   }
   if(kind==="route"||kind==="diffusion"){
     const route=kind==="route", step=route?Math.round(t):Math.round(t*6);
@@ -225,11 +153,19 @@ export function ProjectIllustration({slug}:{slug:string}){
   const entry=entries[slug];
   const [position,setPosition]=useState<number|null>(null);
   const [override,setOverride]=useState<number|null>(null);
+  const [play,run]=useState(false);
+  const limit:Record<string,number>={park:1,route:1,formation:8,diffusion:6,cash:9,budget:9,trade:13};
+  const count=limit[entry?.[0]]??100;
+  useEffect(()=>{
+    if(!play)return;
+    if((position??0)>=count){run(false);return}
+    const id=setTimeout(()=>setPosition((position??0)+1),Math.min(1700,7000/count));
+    return ()=>clearTimeout(id);
+  },[play,count,position]);
   if(!entry) return null;
   const [kind,title,control,low,high]=entry;
-  const steps:Record<string,number>={park:1,route:1,voice:2,ewaste:2,orbital:2,formation:8,diffusion:6,cash:9,budget:9,trade:13,mesh:16};
-  const max=steps[kind]??100;
-  const value=position??(kind==="trade"?13:kind==="wrist"||kind==="glasses"?50:kind==="voice"?0:kind==="orbital"?1:Math.round(max*.35));
+  const max=count;
+  const value=position??0;
   const config=controls[kind];
   const p=override??config?.[3]??0;
   const [drawing,caption,reading]=scene(kind,value/max,p);
@@ -251,12 +187,13 @@ export function ProjectIllustration({slug}:{slug:string}){
       <span className={styles.eyebrow}>{kind==="park"?"IMMC · Model results":kind==="orbital"?"Analytical solution":kind==="voice"?"ClaraVox · Test case":"Interactive illustration"}</span>
       <h2>{title}</h2>
       <p aria-live={options?"polite":"off"}>{caption}</p>
+      <button className="my-3 underline underline-offset-4" onClick={()=>{if(value===max)setPosition(0);run(!play)}}>{play?"Pause":value===max?"Replay":"Play sequence"}</button>
       {options ? <div className={styles.steps} role="group" aria-label={control}>
-        {options.map((option,i)=><button key={option} type="button" aria-pressed={value===i} onClick={()=>setPosition(i)}>{option}</button>)}
+        {options.map((option,i)=><button key={option} type="button" aria-pressed={value===i} onClick={()=>{run(false);setPosition(i)}}>{option}</button>)}
       </div> : <><label className={styles.control}>
         <span>{control} <output>{reading}</output></span>
         <input type="range" min={0} max={max} step={1} value={value} aria-label={control}
-          aria-valuetext={reading} onChange={event=>setPosition(event.currentTarget.valueAsNumber)}/>
+          aria-valuetext={reading} onChange={event=>{run(false);setPosition(event.currentTarget.valueAsNumber)}}/>
       </label>
       <div className={styles.ends}><span>{low}</span><span>{high}</span></div></>}
       {config&&<><label className={styles.control} style={{marginTop:"1rem"}}>

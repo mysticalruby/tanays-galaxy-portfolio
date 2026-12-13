@@ -1,0 +1,12 @@
+.scene{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:clamp(1.5rem,4vw,4rem);margin:3rem 0;border-block:1px solid var(--border-muted);padding:2.5rem 0;color:var(--text-primary)}
+.scene svg{width:100%;display:block;background:radial-gradient(ellipse at top left,#20314b,#0a101c);font:18px var(--font-body),sans-serif;border-radius:12px;color:#f8fbff;fill:currentColor}
+.scene h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.12;margin-bottom:1.3rem}
+.step{width:100%;display:block;text-align:left;padding:.65rem 1rem;border-left:3px solid var(--border-muted);cursor:pointer}
+.step[aria-pressed=true],.step:hover{background:color-mix(in srgb,var(--blue) 9%,transparent);border-color:var(--blue)}
+.step[aria-pressed=true] b{color:var(--blue)}
+.step span,.scene small{display:block;color:var(--text-muted);line-height:1.5}
+.scene small{margin-top:1rem}
+.transport{display:flex;gap:1rem;margin-top:.75rem;align-items:center}
+.transport button{min-width:6rem;border:1px solid var(--blue);padding:.55rem;color:var(--blue);cursor:pointer;border-radius:6px}
+.transport input{flex:1;min-width:0;accent-color:var(--blue);height:40px}
+@media(max-width:800px){.scene{grid-template-columns:minmax(0,1fr);gap:1.5rem}}

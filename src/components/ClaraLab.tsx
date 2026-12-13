@@ -18,7 +18,7 @@ export function ClaraLab(){
  const [raw,early,final,why]=examples[example];
  return <section className={ui.lab} aria-label="ClaraVox interactive architecture">
   <div className={ui.full}>
-   <small>ARTICULATE → ClaraVox</small>
+   <small>ClaraVox</small>
    <h2>What happens between speaking and playback?</h2>
    <div className={ui.flow}>{steps.map(([name,layer],i)=><button key={name} aria-pressed={step===i} onClick={()=>set(i)}>
     <span>0{i+1} / {layer}</span>{name}</button>)}</div>

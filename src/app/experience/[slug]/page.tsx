@@ -1,3 +1,4 @@
+import { Oscillator } from "@/components/Oscillator";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
@@ -50,7 +51,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
       >
         ← {inNotebook ? "Back to the notebook" : "Back to experience"}
       </Link>
-      {slug === "frc-team-190" ? (
+      {slug === "fem-quantum-harmonic-oscillator" ? <Oscillator/> : slug === "frc-team-190" ? (
         <Team190 project={project} />
       ) : slug === "hiemcm-evacuation-sweep" ? (
         <HiMCM project={project} />

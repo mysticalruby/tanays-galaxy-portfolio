@@ -1,4 +1,4 @@
-import { ProjectIllustration } from "./ProjectIllustration";
+import { Balance } from "./Devices";
 import Image from "next/image";
 import type { Project } from "@/types/content";
 
@@ -36,7 +36,7 @@ export function Statera({ project }: { project: Project }) {
         {photo(0)}
       </header>
 
-      <ProjectIllustration slug={project.slug} />
+      <Balance />
 
       <section className={section}>
         <h2 className={title}>From breadboard to glasses</h2>

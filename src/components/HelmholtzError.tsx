@@ -1,7 +1,9 @@
+"use client";
+import {useState} from "react";
 // Week 2, Eq. 15. Solve the tridiagonal linear FEM system (K - k² M)u = f.
 // The two boundary values stay zero. This is the direct check of the spectral sum.
-function errorCurve() {
-  const length = 10, source = 3, k = 0.5, n = 64;
+function errorCurve(source:number,n:number) {
+  const length = 10, k = 0.5;
   const h = length / n;
   const off = -1 / h - k * k * h / 6;
   const diag = Array<number>(n + 1).fill(2 / h - k * k * 2 * h / 3);
@@ -24,38 +26,21 @@ function errorCurve() {
     const approx = u[i] * (1 - t) + u[i + 1] * t;
     const exact = Math.sin(k * Math.min(x, source)) * Math.sin(k * (length - Math.max(x, source)))
       / (k * Math.sin(k * length));
-    return `${(68 + 52 * x).toFixed(2)},${(200 - 5000 * Math.abs(approx - exact)).toFixed(2)}`;
-  }).join(" ");
+    return {x,approx,exact,error:Math.abs(approx-exact)};
+  });
 }
 
-export function HelmholtzError() {
-  return (
-    <figure>
-      <svg viewBox="0 0 620 250" className="block w-full font-mono text-text-primary" role="img"
-        aria-label="Absolute error in the Helmholtz approximation peaks at 0.0275 at the point source x equals 3.">
-        <g fill="currentColor" fontSize="17">
-          <text x="68" y="24">Absolute error</text>
-          {[0, 1, 2, 3].map(i => (
-            <g key={i}>
-              <line x1="68" x2="588" y1={200 - 50*i} y2={200 - 50*i} stroke="currentColor" opacity=".2" />
-              <text x="58" y={206 - 50*i} textAnchor="end">{(i / 100).toFixed(2)}</text>
-            </g>
-          ))}
-          {[0, 2, 4, 6, 8, 10].map(x => (
-            <text key={x} x={68 + 52*x} y="226" textAnchor="middle">{x}</text>
-          ))}
-          <text x="328" y="246" textAnchor="middle">Position x</text>
-        </g>
-        <g className="text-gold">
-          <line x1="224" x2="224" y1="42" y2="200" stroke="currentColor" strokeDasharray="4 5" />
-          <text x="224" y="35" fill="currentColor" fontSize="17">Source at x = 3</text>
-          <polyline points={errorCurve()} fill="none" stroke="currentColor" strokeWidth="2.5" />
-        </g>
-      </svg>
-      <figcaption className="mt-3 text-sm leading-6 text-text-muted">
-        Absolute difference between the exact solution and a direct finite element solve
-        with k = 0.5. The plot samples 401 positions. The report evaluates 20,001.
-      </figcaption>
-    </figure>
-  );
+export function HelmholtzError(){
+ const [source,move]=useState(3),[n,mesh]=useState(64),[gap,show]=useState(true);
+ const samples=errorCurve(source,n),peak=Math.max(...samples.map(d=>d.error));
+ return <figure className="min-w-0">
+ <svg className="w-full rounded-lg bg-[#10192b]" viewBox="0 0 600 300" aria-label="Helmholtz solution on the interval zero to ten" role="img">
+ <path d={gap?"M40 250H560":"M40 150H560"} stroke="#92a5bd"/>
+ <path d={"M"+(40+52*source)+" 50V250"} stroke="#fff" strokeDasharray="4 6"/>
+ {(gap?["error"] as const:["exact","approx"] as const).map(key=><polyline key={key} fill="none" stroke={key==="exact"?"#ffca74":"#81d2ff"} strokeWidth="3" strokeDasharray={key==="approx"?"7 5":undefined} points={samples.map(d=>(40+52*d.x)+","+(gap?250-192*d.error/peak:150-44*d[key])).join(" ")}/>)}
+ <g fill="white" fontSize="19"><text x="40" y="32">{gap?"Peak absolute error "+peak.toFixed(5):"Exact (gold) and linear FEM (dashed)"}</text><text x="40" y="280">0</text><text x="270" y="280">x = {source}</text><text x="545" y="280">10</text></g></svg>
+ <label className="block mt-3">Source position {source}<input className="w-full" type="range" min=".5" max="9.5" step=".1" value={source} onChange={e=>move(+e.target.value)}/></label>
+ <div className="flex flex-wrap gap-4"><select aria-label="Mesh size" className="p-2 bg-surface-navy" value={n} onChange={e=>mesh(+e.target.value)}>{[16,32,64,128].map(v=><option key={v} value={v}>{v} elements</option>)}</select>
+ <button className="underline text-blue" onClick={()=>show(!gap)}>{gap?"Compare solutions":"Show error"}</button></div>
+ <figcaption className="text-sm mt-3">The dashed vertical line marks the source. The error plot rescales to the largest sampled gap on each run.</figcaption></figure>
 }

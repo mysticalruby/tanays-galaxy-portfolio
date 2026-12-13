@@ -147,7 +147,7 @@
         "How could we make atypical speech easier to understand while keeping the speaker in control of what the app says aloud?",
         "Our first grammar model sometimes answered questions. We needed a way to detect when a correction changed the meaning.",
         "I connected recording, transcription, grammar correction and speech playback in the browser.",
-        "On 1,500 clips from 19 speakers outside the training set, word error rate fell from 46.2% for ARTICULATE to 17.4% for ClaraVox v3.",
+        "On 1,500 clips from 19 speakers outside the training set, word error rate fell from 46.2% for the first prototype to 17.4% for ClaraVox v3.",
         "We added checks for changes in meaning and let speakers review uncertain words before playback."
       ]
     },
