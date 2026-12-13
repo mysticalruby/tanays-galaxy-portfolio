@@ -1,7 +1,7 @@
 .deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start;font-family:var(--font-mono-family),monospace}
 .terminal,.map{min-width:0}
 .terminal{scroll-margin-top:5rem;border:1px solid #345270;background:#080f1c;box-shadow:0 14px 60px #04091738;color:#e5f0ff;font-size:14px}
-.bar,.terminal form{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:#101f35;gap:.5rem;color:#79f7cd}
+.bar,.terminal form{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:#101f35;gap:.5rem;color:#78c8ff}
 .bar{font-size:12px;border-bottom:1px solid #30445b}
 .deck button,.slice{cursor:pointer}
 .bar button,.terminal form button,.return{color:#88d6ff;min-height:36px}
@@ -28,5 +28,16 @@
 @keyframes focusRing{from{transform:scale(.65) rotate(-15deg);opacity:.2}to{transform:scale(1) rotate(0);opacity:1}}
 .key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem;font-size:12px;margin-top:.5rem}
 .key button{text-align:left;padding:.5rem;min-height:42px;overflow-wrap:anywhere}
-@media(max-width:899px){.deck{grid-template-columns:minmax(0,1fr);max-width:590px;margin:auto}.terminal{font-size:13px}.lines{max-height:46vh}.core{font-size:clamp(11px,3.3vw,16px)}}
+@media(max-width:759px){.deck{grid-template-columns:minmax(0,1fr);max-width:590px;margin:auto}.terminal{font-size:13px}.lines{max-height:46vh}.core{font-size:clamp(11px,3.3vw,16px)}}
 @media(prefers-reduced-motion:reduce){.zoom{animation:none}}
+
+.terminal,.map{background:var(--surface-navy);color:var(--text-primary);border:1px solid var(--border-muted)}
+.bar,.terminal form{background:var(--surface-raised);color:var(--blue)}
+.terminal input,.lines p{color:var(--text-primary)}
+.row{border-color:var(--border-muted)}
+.row[data-lit=true],.row:hover,.key button:hover{background:var(--surface-raised)}
+.lines h2,.lines h3,.lines a,.bar button,.terminal form button,.return{color:var(--blue)}
+.note,.row span:last-child{color:var(--text-muted)}
+:global([data-theme="light"]) .slice text,:global([data-theme="light"]) .row span:first-child,:global([data-theme="light"]) .key span{fill:#103354;color:#103354!important}
+:global([data-theme="light"]) .core{color:white}
+@media(max-width:759px){.terminal{order:0}.map{order:1}.lines{max-height:none}}

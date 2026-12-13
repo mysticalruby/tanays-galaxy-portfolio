@@ -1,3 +1,4 @@
+import { ClaraLab } from "./ClaraLab";
 import { ProjectIllustration } from "./ProjectIllustration";
 import Image from "next/image";
 import { ImpactLedger } from "@/components/community/ImpactLedger";
@@ -37,10 +38,8 @@ function DetailSection({
   children: ReactNode;
 }) {
   return (
-    <section className="border-t border-white/10 pt-8">
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver">
-        {title}
-      </p>
+    <section id={["Impact","Results","World Hanmadang"].includes(title)?"outcome":undefined}>
+      <h2>{title}</h2>
       <div className="mt-3 text-[0.975rem] leading-relaxed text-text-muted">
         {children}
       </div>
@@ -101,9 +100,10 @@ export function ProjectDetail({ project }: { project: Project }) {
   const walkthrough = getWalkthroughBySlug(project.slug);
 
   return (
-    <article className="space-y-12">
-      <header className="max-w-3xl border border-white/10 bg-surface-navy p-[1px]">
-        <div className="bg-surface-navy px-6 py-8 sm:px-8 sm:py-10">
+    <article className="case-study space-y-12">
+      <header className="case-intro">
+        <div>
+          <p className="mb-4 font-mono text-sm uppercase tracking-widest text-blue">{project.cluster}</p>
           <h1 className="font-display text-3xl font-bold tracking-tight text-text-primary sm:text-4xl sm:leading-[1.15]">
             {project.title}
           </h1>
@@ -240,7 +240,11 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
       </header>
 
-      <ProjectIllustration slug={project.slug} />
+      <nav className="case-links" aria-label="In this project">
+        <a href="#explore-model">01 / Explore</a><a href="#process">02 / Approach</a><a href="#outcome">03 / Findings</a>
+        {papers.length>0&&<a href="#documents">04 / Documents</a>}
+      </nav>
+      <div id="explore-model">{project.slug==="claravox"?<ClaraLab/>:<ProjectIllustration slug={project.slug}/>}</div>
 
       {project.impact && project.impact.length > 0 && <ImpactLedger stats={project.impact} />}
 
@@ -271,45 +275,6 @@ export function ProjectDetail({ project }: { project: Project }) {
         />
       ) : null}
 
-      {papers.length > 0 && (
-        <section className="space-y-8 border-t border-white/10 pt-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver">
-            {papers.length === 1 ? "Paper" : "Papers"}
-          </p>
-          <div
-            className={
-              project.paperGrid ? "grid gap-8 md:grid-cols-2" : "space-y-8"
-            }
-          >
-            {papers.map((paper) => (
-              <div
-                key={paper.src}
-                className={`space-y-4 border border-white/10 bg-white/[0.03] p-[1px] ${
-                  paper.fullWidth ? "md:col-span-2" : ""
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3 border border-white/[0.06] bg-surface-navy/60 px-4 py-3">
-                  <h3 className="font-display text-base font-semibold text-text-primary">
-                    {paper.title}
-                  </h3>
-                  <ButtonLink href={paper.src} variant="gold" external>
-                    {paper.label ?? "Download PDF"}
-                  </ButtonLink>
-                </div>
-                <div className="border border-white/[0.06] bg-bg-deep p-2 sm:p-3">
-                  <PdfViewer
-                    src={paper.src}
-                    title={paper.title}
-                    minHeight="36rem"
-                    aspectRatio={paper.aspectRatio}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
       {project.safetyNote && (
         <aside className="border border-yellow/35 bg-yellow/[0.06] px-5 py-4">
           <p className="text-sm leading-relaxed text-yellow">
@@ -318,7 +283,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         </aside>
       )}
 
-      <div className="max-w-3xl space-y-2">
+      <div id="process" className="case-process">
         {project.slug === "us-taekwondo-instructor" ? (
           <>
             <DetailSection title="Choreographing the team"><p>{project.problem}</p></DetailSection>
@@ -342,7 +307,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
             <DetailSection
               title={
-                experience ? "Responsibilities & Work" : "Methods & Technical Build"
+                experience ? "Responsibilities & Work" : "Methods"
               }
             >
               <ul className="space-y-2">
@@ -369,7 +334,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         </DetailSection>
       </div>
 
-      {walkthrough && <BuildProcessTimeline walkthrough={walkthrough} />}
+      {walkthrough && <details className="case-log"><summary>Step-by-step project notes</summary><BuildProcessTimeline walkthrough={walkthrough} /></details>}
 
       {wall && images.length > 0 && <PhotoWall photos={images} />}
 
@@ -404,6 +369,45 @@ export function ProjectDetail({ project }: { project: Project }) {
               : project.placeholders.map((p) => (
                   <Placeholder key={p} label={p} />
                 ))}
+          </div>
+        </section>
+      )}
+
+      {papers.length > 0 && (
+        <section id="documents" className="space-y-8 border-t border-white/10 pt-8">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver">
+            {papers.length === 1 ? "Paper" : "Papers"}
+          </p>
+          <div
+            className={
+              project.paperGrid ? "grid gap-8 md:grid-cols-2" : "space-y-8"
+            }
+          >
+            {papers.map((paper) => (
+              <div
+                key={paper.src}
+                className={`space-y-4 border border-white/10 bg-white/[0.03] p-[1px] ${
+                  paper.fullWidth ? "md:col-span-2" : ""
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 border border-white/[0.06] bg-surface-navy/60 px-4 py-3">
+                  <h3 className="font-display text-base font-semibold text-text-primary">
+                    {paper.title}
+                  </h3>
+                  <ButtonLink href={paper.src} variant="gold" external>
+                    {paper.label ?? "Download PDF"}
+                  </ButtonLink>
+                </div>
+                <div className="border border-white/[0.06] bg-bg-deep p-2 sm:p-3">
+                  <PdfViewer
+                    src={paper.src}
+                    title={paper.title}
+                    minHeight="36rem"
+                    aspectRatio={paper.aspectRatio}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       )}

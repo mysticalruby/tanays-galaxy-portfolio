@@ -1,3 +1,4 @@
+import { ClimbLab } from "./ClimbLab";
 import { ProjectIllustration } from "./ProjectIllustration";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -54,13 +55,14 @@ export function Team190({ project }: { project: Project }) {
         {photo("design", "aspect-video")}
       </header>
 
-      <ProjectIllustration slug={project.slug} />
+
 
       <section className={section}>
         <p className={label}>V1</p>
         <h2 className={heading}>An over-center climb</h2>
         <p className={body}>{project.problem}</p>
         <p className={`${body} mt-3`}>{project.methods[0]}</p>
+        <ClimbLab />
         <div className="mt-7 grid items-start gap-6 md:grid-cols-[1.35fr_1fr]">
           <div className="space-y-5">
             {photo("sketch", "aspect-[4/3]", "(min-width: 768px) 615px, 92vw")}
@@ -102,6 +104,7 @@ export function Team190({ project }: { project: Project }) {
           <p className={body}>{project.methods[2]}</p>
         </div>
         {photo("base", "aspect-square")}
+        <div className="md:col-span-2"><ProjectIllustration slug={project.slug} /></div>
         {views.length > 0 && (
           <div className="grid gap-6 md:col-span-2 md:grid-cols-2">
             {views.map(({ src, alt, caption }) => (

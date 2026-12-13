@@ -497,14 +497,7 @@ function ExperienceIndex({
 }
 
 export function ExperienceExplorer() {
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setPlaying(!media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
+  const [playing, setPlaying] = useState(true);
   const [focusedSlug, setFocusedSlug] = useState<string | null>(null);
 
   return (

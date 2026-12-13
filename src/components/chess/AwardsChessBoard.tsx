@@ -7,7 +7,7 @@ import { awards } from "@/lib/content";
 import boardData from "../../../content/chessboard.json";
 import type { Award } from "@/types/content";
 import { PIECE_NAMES, PIECE_VALUES, PieceIcon, type PieceType } from "./pieces";
-import { pickMove } from "./engine";
+
 import styles from "./AwardsChessBoard.module.css";
 
 const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
@@ -49,6 +49,7 @@ export function AwardsChessBoard() {
   const [focus, setFocus] = useState<Square | null>("e1");
   const [captured, setCaptured] = useState<Captured[]>([]);
   const [toast, setToast] = useState<Captured | null>(null);
+  const [promotion,setPromotion] = useState("q");
   const [thinking, setThinking] = useState(false);
   const [lastMove, setLastMove] = useState<{ from: string; to: string } | null>(null);
 
@@ -61,8 +62,7 @@ export function AwardsChessBoard() {
   }, [fen, selected, mode]);
 
   const applyMove = useCallback((m: Move) => {
-    setPlacement((prev) => {
-      const next = { ...prev };
+    const next = { ...placement };
       let capSq: string | null = null;
       if (m.captured) capSq = m.flags.includes("e") ? m.to[0] + m.from[1] : m.to;
       if (capSq) {
@@ -87,25 +87,34 @@ export function AwardsChessBoard() {
         next["d" + rank] = next["a" + rank];
         delete next["a" + rank];
       }
-      return next;
-    });
+    setPlacement(next);
+    setFocus(m.to);
     setLastMove({ from: m.from, to: m.to });
     setFen(game.fen());
-  }, [game]);
+  }, [game, placement]);
 
   // engine reply
   useEffect(() => {
     if (mode !== "play" || game.turn() !== "b" || game.isGameOver()) return;
     setThinking(true);
-    const t = window.setTimeout(() => {
-      const m = pickMove(game.fen(), depth, game.history({ verbose: true }));
-      if (m) {
-        const made = game.move({ from: m.from, to: m.to, promotion: m.promotion ?? "q" });
-        applyMove(made);
-      }
+    let cancelled = false;
+    let worker: Worker | undefined;
+    const reply = (move?: {from:string;to:string;promotion?:string}) => {
+      if(cancelled || gameRef.current !== game || game.fen() !== fen) return;
+      const legal = game.moves({verbose:true});
+      const chosen = legal.find(m => m.from===move?.from && m.to===move?.to && m.promotion===move?.promotion) ?? legal[0];
+      if(chosen) applyMove(game.move(chosen));
       setThinking(false);
-    }, 350);
-    return () => window.clearTimeout(t);
+    };
+    const timer = window.setTimeout(() => {
+      try {
+        worker = new Worker(new URL("./opponent.worker.ts", import.meta.url));
+        worker.onmessage = event => reply(event.data);
+        worker.onerror = () => reply();
+        worker.postMessage({fen,depth,history:game.history({verbose:true}).map(({from,to})=>({from,to}))});
+      } catch { reply(); }
+    }, 250);
+    return () => { cancelled=true; window.clearTimeout(timer); worker?.terminate(); };
   }, [fen, mode, depth, game, applyMove]);
 
   useEffect(() => {
@@ -116,6 +125,7 @@ export function AwardsChessBoard() {
 
   const reset = (nextMode: "explore" | "play" = mode) => {
     gameRef.current = new Chess(initialFen);
+    setThinking(false);
     setFen(initialFen);
     setPlacement(initial);
     setCaptured([]);
@@ -123,6 +133,7 @@ export function AwardsChessBoard() {
     setLastMove(null);
     setToast(null);
     setMode(nextMode);
+    setPromotion("q");
     setFocus("e1");
   };
 
@@ -132,9 +143,10 @@ export function AwardsChessBoard() {
       if (piece) setFocus(sq);
       return;
     }
-    if (thinking || game.isGameOver()) return;
+    if (thinking || game.turn() !== "w" || game.isGameOver()) return;
+    if (selected === sq) {setSelected(null);return;}
     if (selected && legalTargets.has(sq)) {
-      const made = game.move({ from: selected, to: sq, promotion: "q" });
+      const made = game.move({ from: selected, to: sq, promotion });
       setSelected(null);
       applyMove(made);
       return;
@@ -191,7 +203,7 @@ export function AwardsChessBoard() {
                   role="gridcell"
                   className={[styles.square, dark ? styles.dark : styles.light, isSel ? styles.sel : "", isFocus && !isSel ? styles.focus : "", isLast ? styles.last : ""].join(" ")}
                   onClick={() => onSquare(sq)}
-                  onMouseEnter={() => mode === "explore" && cell && setFocus(sq)}
+                  aria-pressed={mode === "explore" ? isFocus : isSel}
                   aria-label={cell ? `${cell.color === "w" ? "White" : "Black"} ${PIECE_NAMES[cell.type as PieceType]} on ${sq}${award ? `: ${award.name}` : ""}` : `Empty square ${sq}`}
                 >
                   {fi === 0 && <span className={styles.rankLabel}>{rank}</span>}
@@ -214,7 +226,7 @@ export function AwardsChessBoard() {
       <aside className={styles.side}>
         <div className={styles.modes} role="group" aria-label="Mode">
           <button type="button" aria-pressed={mode === "explore"} onClick={() => reset("explore")}>Explore</button>
-          <button type="button" aria-pressed={mode === "play"} onClick={() => reset("play")}>Play against it</button>
+          <button type="button" aria-pressed={mode === "play"} onClick={() => mode !== "play" && reset("play")}>Play against it</button>
         </div>
 
         {mode === "play" && (
@@ -227,6 +239,9 @@ export function AwardsChessBoard() {
                 <option value={3}>Harder</option>
               </select>
             </label>
+            <label>Promote to <select value={promotion} onChange={e=>setPromotion(e.target.value)}>
+              <option value="q">Queen</option><option value="n">Knight</option><option value="r">Rook</option><option value="b">Bishop</option>
+            </select></label>
             <button type="button" className={styles.reset} onClick={() => reset("play")}>New game</button>
           </div>
         )}
