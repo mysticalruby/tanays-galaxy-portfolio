@@ -92,7 +92,7 @@ export function WpiResearch({ project }: { project: Project }) {
             </li>
           ))}
         </ol>
-        <ReportLink file="quantum-renormalization.pdf" label="Read the four reports (PDF)" />
+        <a className="mt-5 inline-block text-gold underline underline-offset-4" href="/Quantum_Renormalization_InSb_gFactor_Modular.pdf">Read the four reports (PDF)</a>
       </section>
       <section className={section}>
         <div>

@@ -61,6 +61,7 @@ export function SkillsTerminal(){
       else setNotice("Choose a number from 1 to "+rows.length+" or type help.");
     }
   }
+  const origin = category ? xy(cat*2*Math.PI/skillCategories.length,146) : [210,210];
   const active=hover>=0?hover:cursor>=0?cursor:skill;
   return <div className={css.deck} onKeyDown={e=>{if(e.key==="Escape"){back();input.current?.focus()}}}>
     <section className={css.terminal} aria-label="Skills terminal">
@@ -89,7 +90,7 @@ export function SkillsTerminal(){
         <input ref={input} id="skills-cmd" value={cmd} aria-label="Skill command" placeholder="help" spellCheck={false} autoComplete="off"
           onChange={e=>setCmd(e.target.value)} onKeyDown={e=>{
             if(e.key==="ArrowDown"||e.key==="ArrowUp"){
-              e.preventDefault();setCleared(false);setSkill(-1);
+              e.preventDefault();setCleared(false);setSkill(-1);setHover(-1);
               setCursor(i=>e.key==="ArrowDown"?(i+1)%rows.length:i<=0?rows.length-1:i-1);
             }
           }}/>
@@ -99,7 +100,7 @@ export function SkillsTerminal(){
     <section className={css.map} aria-label="Skill wheel">
       <div className={css.ring}><svg viewBox="0 0 420 420" role="group" aria-label={category?.name??"Skill categories"}>
         <circle cx="210" cy="210" r="206" stroke="#3b5375" strokeDasharray="1 5" fill="none"/>
-        <g key={category?.id??"root"} className={css.zoom}>
+        <g key={category?.id??"root"} className={css.zoom} style={{transformOrigin:origin[0]+"px "+origin[1]+"px"}}>
           {rows.map((row,i)=>{
             const angle=i*2*Math.PI/rows.length;
             const [x,y]=xy(angle,146);
