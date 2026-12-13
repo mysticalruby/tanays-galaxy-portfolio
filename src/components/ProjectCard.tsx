@@ -376,9 +376,9 @@ export function ProjectDetail({ project }: { project: Project }) {
       {!wall && (gallery.length > 0 || project.placeholders.length > 0) && (
         <section className="border-t border-white/10 pt-8">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver">
-            Technical Evidence
+            {experience ? "In practice" : "Project gallery"}
           </p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className={gallery.length === 1 ? "mt-5 max-w-3xl" : "mt-5 grid gap-4 sm:grid-cols-2"}>
             {gallery.length > 0
               ? gallery.map((img) => (
                   <figure
@@ -391,8 +391,8 @@ export function ProjectDetail({ project }: { project: Project }) {
                           src={img.src}
                           alt={img.alt}
                           fill
-                          className="object-cover"
-                          sizes="(max-width: 640px) 100vw, 50vw"
+                          className="object-contain"
+                          sizes="(max-width: 768px) 100vw, 65vw"
                         />
                       </div>
                       <figcaption className="border-t border-white/10 px-3 py-2 font-mono text-[11px] tracking-wide text-text-muted">

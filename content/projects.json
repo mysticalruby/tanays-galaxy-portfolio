@@ -226,9 +226,9 @@
       ],
       "images": [
         {
-          "src": "/images/flo-wrist/IMG_0841.jpg",
-          "alt": "Fabric sleeve with red sensor housings connected to a laptop for testing",
-          "caption": "Testing the brace with the sensors connected to a laptop."
+          "src": "/images/IMG_3202.png",
+          "alt": "Tanay presenting Ventrilo-wrist STEM fair poster with prototype on the table",
+          "caption": "Presenting Ventrilo-wrist at the STEM fair."
         },
         {
           "src": "/images/flo-wrist/IMG_0839.jpg",
@@ -239,11 +239,6 @@
           "src": "/images/flo-wrist/IMG_0840.jpg",
           "alt": "Helping-hands stand holding microcontroller and IMU breakout boards during wiring",
           "caption": "Wiring the sensors to the microcontroller on the bench."
-        },
-        {
-          "src": "/images/IMG_3202.png",
-          "alt": "Tanay presenting Ventrilo-wrist STEM fair poster with prototype on the table",
-          "caption": "Presenting Ventrilo-wrist at the STEM fair."
         }
       ],
       "skills": [
@@ -584,19 +579,14 @@
       ],
       "images": [
         {
-          "src": "/images/mtfc/IMG_1903.jpg",
-          "alt": "Five teammates holding blue Modeling the Future Challenge bags in front of a Massachusetts Academy of Math & Science banner",
-          "caption": "Team 23915 at Mass Academy for the 2026 Modeling the Future Challenge."
-        },
-        {
           "src": "/images/mtfc/policy-heatmaps.png",
           "alt": "2×2 grid of spatial heatmaps comparing Aggressive, Front-Loaded, Moderate Rebate, and No Policy AV scenarios",
           "caption": "Policy scenario heatmaps: Aggressive, Front-Loaded, Moderate Rebate, and No Policy"
         },
         {
-          "src": "/images/mtfc/mtfc-team.webp",
-          "alt": "Four teammates jokingly carrying a fifth teammate sideways in a brick courtyard.",
-          "caption": "Our MTFC team."
+          "src": "/images/mtfc/IMG_1903.jpg",
+          "alt": "Five teammates holding blue Modeling the Future Challenge bags in front of a Massachusetts Academy of Math & Science banner",
+          "caption": "Team 23915 at Mass Academy for the 2026 Modeling the Future Challenge."
         }
       ],
       "placeholders": [],
@@ -813,62 +803,17 @@
         {
           "src": "/images/m3c/IMG_1424.png",
           "alt": "Three teammates huddled around a laptop with an M3C schedule projected behind them",
-          "caption": "Collaboration session: organizing the M3C timeline on the projector"
-        },
-        {
-          "src": "/images/m3c/IMG_1430.jpg",
-          "alt": "Two teammates laughing while working together on a ThinkPad laptop",
-          "caption": "Brainstorming and debugging during the competition weekend"
+          "caption": "Working through the challenge with my teammates."
         },
         {
           "src": "/images/m3c/IMG_1427.jpg",
           "alt": "Teammate in an orange hoodie at a laptop in an open study commons",
-          "caption": "Working through models in the shared commons"
-        },
-        {
-          "src": "/images/m3c/IMG_1447.jpg",
-          "alt": "Team at library study desks with a whiteboard of equations nearby",
-          "caption": "Library work block: equations on the whiteboard, models on the desk"
-        },
-        {
-          "src": "/images/m3c/IMG_1450.jpg",
-          "alt": "Student in an orange hoodie working on a laptop from the floor of a lounge",
-          "caption": "Late-session coding stretch in the lounge"
+          "caption": "Comparing ideas during a modeling session."
         },
         {
           "src": "/images/m3c/IMG_1451.jpg",
           "alt": "Teammate in glasses focused on a MacBook at a round study table",
-          "caption": "Focused build time on the modeling pipeline"
-        },
-        {
-          "src": "/images/m3c/IMG_1439.jpg",
-          "alt": "Three teammates at Boomers Pizzeria with pizza, curly fries, and an open laptop",
-          "caption": "Fuel stop at Boomers: laptop still open between slices"
-        },
-        {
-          "src": "/images/m3c/IMG_1441.jpg",
-          "alt": "Four-person M3C team selfie over pizza and curly fries",
-          "caption": "Team selfie mid-challenge dinner break"
-        },
-        {
-          "src": "/images/m3c/IMG_1442.jpg",
-          "alt": "Two teammates in an elevator between work sessions, one making a peace sign",
-          "caption": "Between venues during the competition weekend"
-        },
-        {
-          "src": "/images/m3c/IMG_1457.jpg",
-          "alt": "Teammate in a maroon jacket taking a quick drink break in the study lounge",
-          "caption": "Quick recharge between modeling blocks"
-        },
-        {
-          "src": "/images/m3c/m3c-team-pizza.webp",
-          "alt": "M3 Challenge team eating pizza around a table with a laptop open.",
-          "caption": "Pizza and curly fries during M3C, which gives you 14 hours to model the problem, so food breaks happen at the table."
-        },
-        {
-          "src": "/images/m3c/m3c-team-penny.webp",
-          "alt": "Five teammates in matching maroon shirts pointing at a penny one of them is holding up.",
-          "caption": "Our M3C team."
+          "caption": "Working on the code for our model."
         }
       ],
       "skills": [
@@ -1144,12 +1089,6 @@
           "tag": "base"
         },
         {
-          "src": "/images/IMG_3200.png",
-          "alt": "Tanay wearing a FIRST LEGO League judge queuer badge at WPI.",
-          "caption": "Volunteering as a judge queuer at WPI’s FIRST LEGO League event.",
-          "tag": "volunteer"
-        },
-        {
           "src": "/images/1000009492.png",
           "alt": "Team 190 teammates in red shirts celebrating together in the stands.",
           "caption": "Celebrating with Team 190 at competition.",
@@ -1293,16 +1232,6 @@
           "src": "/images/batch-32e69881.png",
           "alt": "US Jae H. Jeong’s Taekwondo Center demonstration team group photo",
           "caption": "Demonstration team"
-        },
-        {
-          "src": "/images/PHOTO-2025-02-01-23-48-04-.png",
-          "alt": "Taekwondo sparring and drills in the dojang",
-          "caption": "Sparring and drills"
-        },
-        {
-          "src": "/images/PHOTO-2025-02-01-23-47-40-.png",
-          "alt": "Forms practice at Taekwondo class",
-          "caption": "Forms practice"
         },
         {
           "src": "/images/IMG_4030.png",

@@ -33,3 +33,27 @@
   .canvas { max-width: 500px; margin-inline: auto; }
   .copy p { min-height: 4.6em; }
 }
+
+.panel[data-study]{--tone:#143753;--edge:#0a1225;--accent:#83d7ff;background:radial-gradient(ellipse at var(--origin,23%) 46%,var(--tone),var(--edge) 78%);border-color:color-mix(in srgb,var(--accent) 35%,var(--edge))}
+.panel[data-study="chassis"]{--tone:#50141b;--edge:#0b0709;--accent:#ff9191}
+.panel[data-study="pool"]{--tone:#62301d;--edge:#180f15;--accent:#ffb663}
+.panel[data-study="orbital"],.panel[data-study="mesh"]{--tone:#3b2662;--edge:#0f0c23;--accent:#cfb5ff}
+.panel[data-study="voice"]{--tone:#16474b;--edge:#06171c;--accent:#78f3db}
+.panel[data-study="wrist"],.panel[data-study="budget"]{--tone:#50213f;--edge:#1b1122;--accent:#ffa9c4}
+.panel[data-study="park"],.panel[data-study="route"],.panel[data-study="ewaste"]{--tone:#214631;--edge:#081915;--accent:#b6ee99}
+.panel[data-study="cash"],.panel[data-study="formation"]{--tone:#53341d;--edge:#19131a;--accent:#ffcc78}
+.panel[data-study="trade"]{--tone:#0c443d;--edge:#03191d;--accent:#7ae9b4;font-family:var(--font-mono-family),monospace}
+.steps{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.3rem}
+.steps button{cursor:pointer;padding:.65rem .8rem;min-height:44px;min-width:44px;border:1px solid var(--accent);font-size:.875rem;color:var(--accent);background:transparent}
+.steps button[aria-pressed=true]{background:var(--accent);color:#08111b;font-weight:600}
+.canvas{animation:trace .38s ease-out both}
+@keyframes trace{from{transform:translateY(6px);opacity:.5}to{transform:none;opacity:1}}
+@media(min-width:850px){
+.panel:is([data-study="wrist"],[data-study="pool"],[data-study="formation"],[data-study="park"],[data-study="diffusion"]){grid-template-columns:1fr 1.4fr;--origin:78%}
+.panel:is([data-study="wrist"],[data-study="pool"],[data-study="formation"],[data-study="park"],[data-study="diffusion"]) .canvas{order:2}
+.panel:is([data-study="voice"],[data-study="trade"]){grid-template-columns:1fr;gap:0;--origin:50%}
+.panel:is([data-study="voice"],[data-study="trade"]) .canvas{max-width:640px;margin:auto}
+.panel:is([data-study="voice"],[data-study="trade"]) .copy{max-width:720px;margin:auto;width:100%;text-align:center}
+.panel[data-study="voice"] .steps{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.canvas{animation:none}}

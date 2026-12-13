@@ -112,8 +112,7 @@ export function Team190({ project }: { project: Project }) {
         <p className={label}>Writing and presenting</p>
         <h2 className={heading}>FIRST Impact Award</h2>
         <p className={body}>{project.role}</p>
-        <div className="mt-7 grid items-start gap-6 sm:grid-cols-[1fr_1.78fr]">
-          {photo("volunteer", "aspect-[3/4]")}
+        <div className="mt-7 max-w-3xl">
           {photo("team", "aspect-[4/3]", "(min-width: 768px) 700px, 92vw")}
         </div>
         <p className="mt-8 border-l-2 border-gold pl-4">

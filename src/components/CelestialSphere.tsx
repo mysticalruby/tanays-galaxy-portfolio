@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { celestialTexturePaths, makeCelestialCanvas, type CelestialKind } from "@/lib/celestialTextures";
+
+export const OrbitPlayback = createContext<boolean | null>(null);
 
 export function CelestialSphere({
   kind,
@@ -12,6 +14,9 @@ export function CelestialSphere({
   className?: string;
   interactive?: boolean;
 }) {
+  const playback = useContext(OrbitPlayback);
+  const playing = useRef(playback);
+  useEffect(() => { playing.current = playback; }, [playback]);
   const mountRef = useRef<HTMLSpanElement>(null);
   const [failed, setFailed] = useState(false);
 
@@ -148,8 +153,9 @@ export function CelestialSphere({
         frame = requestAnimationFrame(tick);
         // Venus is the one retrograde planet in this set; the others turn the same way.
         const spin = kind === "venus" ? -.0022 : kind === "sun" ? .0015 : kind === "moon" ? .004 : .003;
-        if (!motionPreference.matches && !dragging) sphere.rotation.y += spin;
-        if (!motionPreference.matches && cloudShell) cloudShell.rotation.y += .0033;
+        const rotating = playing.current ?? !motionPreference.matches;
+        if (rotating && !dragging) sphere.rotation.y += spin;
+        if (rotating && cloudShell) cloudShell.rotation.y += .0033;
         renderer.render(scene, camera);
       };
       tick();

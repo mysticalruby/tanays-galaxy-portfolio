@@ -1,552 +1,127 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useRef, useState } from "react";
 import { getProjectBySlug, skillCategories } from "@/lib/content";
-import type { SkillCategoryGroup, SkillItem } from "@/types/content";
+import css from "./SkillOrbit.module.css";
 
-const COMMANDS = ["help", "list", "ls", "skills", "clear", "close", "back", "open"] as const;
-
-const WELCOME_HEAD = [
-  "tanay@mams:~$ skills",
-];
-
-
-type HistoryLine = {
-  id: number;
-  kind: "system" | "input" | "output";
-  text: string;
-};
-
-function shortTitle(title: string) {
-  return title.split(":")[0];
+const colors = ["#69ecd4","#69caff","#9daaff","#c7a4ff","#f59abb","#ffae7d","#ffda79","#bde684","#73e5a9"];
+const names = ["AI", "Code", "Math", "Data", "Networks", "Spatial", "Design", "Devices", "Research"];
+function xy(angle:number, radius:number) {
+  const round = (v:number) => Math.round(v*100)/100;
+  return [round(210+radius*Math.sin(angle)),round(210-radius*Math.cos(angle))];
 }
-
-function categoryListLines(): string[] {
-  const n = skillCategories.length;
-  return [
-    "SKILL CATEGORIES",
-    "────────────────",
-    ...skillCategories.map(
-      (c, i) => `[${i + 1}] ${c.name} (${c.skills.length} skills)`
-    ),
-    "",
-    `Enter a number (1–${n}) to open a category.`,
-  ];
+function wedge(i:number,n:number) {
+  const a=(i-.48)*2*Math.PI/n, b=(i+.48)*2*Math.PI/n;
+  return ["M",...xy(a,196),"A 196 196 0 0 1",...xy(b,196),"L",...xy(b,101),"A 101 101 0 0 0",...xy(a,101),"Z"].join(" ");
 }
-
-const INITIAL_LINES = [...WELCOME_HEAD, ...categoryListLines(), "", "Click a category, or type help to see commands."];
-
-function helpLines(): string[] {
-  const n = skillCategories.length;
-  return [
-    "AVAILABLE COMMANDS",
-    "──────────────────",
-    "  help     — show this message",
-    "  list     — list skill categories (aliases: ls, skills)",
-    `  open <n> — open category panel (e.g. open 3)`,
-    `  <n>      — after list, type 1–${n} to open a category`,
-    "  back     — return from a skill to its category",
-    "  clear    — clear terminal output",
-    "  close    — close the detail panel",
-    "",
-    "In the panel: pick a specific skill, then ↑ ↓ projects · Enter to open.",
-  ];
-}
-
-function getProjectsForSkill(skill: SkillItem) {
-  return skill.projectSlugs
-    .map((slug) => getProjectBySlug(slug))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
-}
-
-export function SkillsTerminal() {
-  const router = useRouter();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const lineId = useRef(INITIAL_LINES.length);
-
-  const [history, setHistory] = useState<HistoryLine[]>(() =>
-    INITIAL_LINES.map((text, i) => ({
-      id: i,
-      kind: "system" as const,
-      text,
-    }))
-  );
-  const [input, setInput] = useState("");
-  const [categoryListActive, setCategoryListActive] = useState(true);
-  const [selectedCategory, setSelectedCategory] =
-    useState<SkillCategoryGroup | null>(null);
-  const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
-  const [skillIndex, setSkillIndex] = useState(0);
-  const [projectIndex, setProjectIndex] = useState(0);
-
-  const projects = useMemo(
-    () => (selectedSkill ? getProjectsForSkill(selectedSkill) : []),
-    [selectedSkill]
-  );
-
-  const autocomplete = useMemo(() => {
-    const trimmed = input.trimStart().toLowerCase();
-    if (!trimmed) return null;
-    const match = COMMANDS.find(
-      (cmd) => cmd.startsWith(trimmed) && cmd !== trimmed
-    );
-    if (!match) return null;
-    return match.slice(trimmed.length);
-  }, [input]);
-
-  const appendLines = useCallback(
-    (lines: string[], kind: HistoryLine["kind"] = "output") => {
-      setHistory((prev) => [
-        ...prev,
-        ...lines.map((text) => ({
-          id: lineId.current++,
-          kind,
-          text,
-        })),
-      ]);
-    },
-    []
-  );
-
-  const openCategory = useCallback(
-    (index: number) => {
-      const category = skillCategories[index];
-      if (!category) {
-        appendLines([`Error: no category at index ${index + 1}.`]);
-        return;
-      }
-      setSelectedCategory(category);
-      setSelectedSkill(null);
-      setSkillIndex(0);
-      setProjectIndex(0);
-      appendLines([`Opening category: ${category.name}`]);
-    },
-    [appendLines]
-  );
-
-  const openSkill = useCallback((skill: SkillItem, index: number) => {
-    setSelectedSkill(skill);
-    setSkillIndex(index);
-    setProjectIndex(0);
-  }, []);
-
-  const backToCategory = useCallback(() => {
-    if (!selectedSkill) return;
-    setSelectedSkill(null);
-    setProjectIndex(0);
-    appendLines(["Returned to category skill list."]);
-  }, [appendLines, selectedSkill]);
-
-  const closePanel = useCallback(() => {
-    setSelectedCategory(null);
-    setSelectedSkill(null);
-    setSkillIndex(0);
-    setProjectIndex(0);
-    appendLines(["Panel closed."]);
-  }, [appendLines]);
-
-  const runCommand = useCallback(
-    (raw: string) => {
-      const cmd = raw.trim();
-      if (!cmd) return;
-
-      setHistory((prev) => [
-        ...prev,
-        { id: lineId.current++, kind: "input", text: `tanay@galaxy:~$ ${cmd}` },
-      ]);
-
-      const lower = cmd.toLowerCase();
-
-      if (selectedCategory && lower === "close") {
-        closePanel();
-        return;
-      }
-
-      if (selectedCategory && lower === "back" && selectedSkill) {
-        backToCategory();
-        return;
-      }
-
-      if (/^\d+$/.test(cmd) && categoryListActive && !selectedCategory) {
-        openCategory(parseInt(cmd, 10) - 1);
-        return;
-      }
-
-      const openMatch = lower.match(/^open\s+(\d+)$/);
-      if (openMatch && !selectedCategory) {
-        openCategory(parseInt(openMatch[1], 10) - 1);
-        return;
-      }
-
-      switch (lower) {
-        case "help":
-          appendLines(helpLines());
-          break;
-        case "list":
-        case "ls":
-        case "skills":
-          appendLines(categoryListLines());
-          setCategoryListActive(true);
-          break;
-        case "clear":
-          setHistory([]);
-          setCategoryListActive(false);
-          break;
-        case "back":
-          if (selectedSkill) backToCategory();
-          else appendLines(["Already at category level."]);
-          break;
-        case "close":
-          if (selectedCategory) closePanel();
-          else appendLines(["No panel is open."]);
-          break;
-        default:
-          appendLines([
-            `Command not found: ${cmd}`,
-            "Type help for available commands.",
-          ]);
-      }
-    },
-    [
-      appendLines,
-      backToCategory,
-      categoryListActive,
-      closePanel,
-      openCategory,
-      selectedCategory,
-      selectedSkill,
-    ]
-  );
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    runCommand(input);
-    setInput("");
-  };
-
-  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Tab" && autocomplete) {
-      e.preventDefault();
-      setInput((v) => v + autocomplete);
-      return;
+const hint="Choose a sector or enter a number. Type help for commands.";
+export function SkillsTerminal(){
+  const [cat,setCat]=useState(-1);
+  const [skill,setSkill]=useState(-1);
+  const [hover,setHover]=useState(-1);
+  const [cmd,setCmd]=useState("");
+  const [notice,setNotice]=useState(hint);
+  const [cleared,setCleared]=useState(false);
+  const [cursor,setCursor]=useState(-1);
+  const input=useRef<HTMLInputElement>(null);
+  const category=skillCategories[cat];
+  const selected=category?.skills[skill];
+  const rows: Array<(typeof skillCategories)[number] | (typeof skillCategories)[number]["skills"][number]> = category?.skills ?? skillCategories;
+  const links=(selected?.projectSlugs??[]).flatMap(id=>{
+    const project=getProjectBySlug(id);
+    return project?[project]:[];
+  });
+  const color=(i:number)=>colors[cat<0?i:(cat+i)%colors.length];
+  function reset(){
+    setCleared(false);setCursor(-1);setHover(-1);setNotice(hint);setCmd("");
+  }
+  function back(){
+    reset();
+    if(selected)setSkill(-1);
+    else setCat(-1);
+  }
+  function choose(i:number){
+    reset();
+    if(!category)setCat(i);
+    else { setSkill(i); if(window.innerWidth<900) input.current?.closest("section")?.scrollIntoView({block:"start"}); }
+  }
+  function run(){
+    const value=cmd.toLowerCase().trim();
+    reset();
+    if(value==="help")setNotice("1–"+rows.length+" or open # · back · ls · skills (home) · clear · ↑ ↓ then Enter");
+    else if(value==="clear")setCleared(true);
+    else if(value==="back")back();
+    else if(["skills","close","home"].includes(value)){setCat(-1);setSkill(-1)}
+    else if(["ls","list"].includes(value))setSkill(-1);
+    else {
+      const q=value.replace(/^open\s+/,"");
+      const i=!q ? cursor : /^\d+$/.test(q)?Number(q)-1:rows.findIndex(row=>row.name.toLowerCase().startsWith(q));
+      if(i>=0 && i<rows.length)choose(i);
+      else setNotice("Choose a number from 1 to "+rows.length+" or type help.");
     }
-    if (
-      e.key === "ArrowRight" &&
-      autocomplete &&
-      e.currentTarget.selectionStart === input.length
-    ) {
-      e.preventDefault();
-      setInput((v) => v + autocomplete);
-    }
-  };
-
-  useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
-  }, [history, selectedCategory, selectedSkill]);
-
-  useEffect(() => {
-    if (!selectedCategory) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closePanel();
-        return;
-      }
-
-      if (!selectedSkill) {
-        const skills = selectedCategory.skills;
-        if (skills.length === 0) return;
-
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          setSkillIndex((i) => (i + 1) % skills.length);
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          setSkillIndex((i) => (i - 1 + skills.length) % skills.length);
-        } else if (e.key === "Enter") {
-          e.preventDefault();
-          const skill = skills[skillIndex];
-          if (skill) openSkill(skill, skillIndex);
-        }
-        return;
-      }
-
-      if (projects.length === 0) return;
-
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        setProjectIndex((i) => (i + 1) % projects.length);
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        setProjectIndex((i) => (i - 1 + projects.length) % projects.length);
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        const proj = projects[projectIndex];
-        if (proj) router.push(`/experience/${proj.slug}`);
-      } else if (e.key === "Backspace") {
-        e.preventDefault();
-        backToCategory();
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [
-    backToCategory,
-    closePanel,
-    openSkill,
-    projectIndex,
-    projects,
-    router,
-    selectedCategory,
-    selectedSkill,
-    skillIndex,
-  ]);
-
-  const panelOpen = Boolean(selectedCategory);
-
-  return (
-    <div className="relative mx-auto w-full max-w-4xl">
-      <div className="border border-border-muted bg-surface-navy">
-        <div className="flex items-center justify-between border-b border-border-muted px-4 py-2 font-mono text-xs text-text-muted">
-          <span>skills</span>
-          <span>{skillCategories.length} categories</span>
-        </div>
-
-        <div className="overflow-hidden bg-bg-deep">
-          <div
-            ref={scrollRef}
-            className="h-[min(52vh,28rem)] overflow-y-auto p-4 font-mono text-sm leading-relaxed text-text-primary"
-            aria-live="polite"
-          >
-            {history.map((line) => {
-              const categoryMatch = line.text.match(/^\[(\d+)\]/);
-              const categoryIdx = categoryMatch
-                ? parseInt(categoryMatch[1], 10) - 1
-                : null;
-
-              if (categoryIdx !== null && categoryListActive && !panelOpen) {
-                return (
-                  <button
-                    key={line.id}
-                    type="button"
-                    onClick={() => openCategory(categoryIdx)}
-                    className="block w-full text-left text-text-primary underline decoration-blue/40 underline-offset-4 hover:bg-blue/10 hover:decoration-blue"
-                  >
-                    {line.text}
-                  </button>
-                );
-              }
-
-              return (
-                <div
-                  key={line.id}
-                  className={
-                    line.kind === "input"
-                      ? "text-blue/90"
-                      : line.kind === "system"
-                        ? "text-text-muted"
-                        : ""
-                  }
-                >
-                  {line.text || "\u00A0"}
-                </div>
-              );
-            })}
-          </div>
-
-          <form
-            onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-border-muted bg-surface-navy px-4 py-3"
-          >
-            <span className="shrink-0 font-mono text-sm text-blue/80">
-              tanay@mams:~$
-            </span>
-            <div className="relative min-w-0 flex-1">
-              <input
-                ref={inputRef}
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleInputKeyDown}
-                disabled={panelOpen}
-                autoComplete="off"
-                spellCheck={false}
-                aria-label="Terminal command input"
-                className="w-full bg-transparent font-mono text-sm text-text-primary outline-none placeholder:text-text-muted/50 disabled:opacity-50"
-                placeholder={panelOpen ? "close panel to type…" : "help"}
-              />
-              {autocomplete && !panelOpen && (
-                <span
-                  className="pointer-events-none absolute left-0 top-0 font-mono text-sm"
-                  aria-hidden
-                >
-                  <span className="invisible">{input}</span>
-                  <span className="text-text-muted/50">{autocomplete}</span>
-                </span>
-              )}
-            </div>
-          </form>
-        </div>
-
+  }
+  const active=hover>=0?hover:cursor>=0?cursor:skill;
+  return <div className={css.deck} onKeyDown={e=>{if(e.key==="Escape"){back();input.current?.focus()}}}>
+    <section className={css.terminal} aria-label="Skills terminal">
+      <div className={css.bar}>
+        <span>tanay@galaxy ~ / skills</span>
+        <button type="button" disabled={!category} onClick={back}>← back</button>
       </div>
-
-
-
-      <div
-        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-md transform flex-col border-l border-silver/25 bg-surface-navy shadow-2xl transition-transform duration-300 ease-out ${
-          panelOpen ? "translate-x-0" : "translate-x-full pointer-events-none"
-        }`}
-        role="dialog"
-        aria-modal="true"
-        aria-hidden={!panelOpen}
-        aria-label={
-          selectedCategory
-            ? selectedSkill
-              ? `${selectedSkill.name} skill details`
-              : `${selectedCategory.name} skills`
-            : undefined
-        }
-      >
-        {selectedCategory && (
-          <>
-            <div className="flex items-start justify-between gap-3 border-b border-silver/20 p-5">
-              <div className="min-w-0">
-                <p className="font-mono text-xs uppercase tracking-wider text-blue/80">
-                  {selectedSkill ? "skill.load()" : "category.load()"}
-                </p>
-                {selectedSkill ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={backToCategory}
-                      className="mt-1 block truncate text-left font-mono text-xs text-blue hover:underline"
-                    >
-                      ← {selectedCategory.name}
-                    </button>
-                    <h2 className="mt-1 font-display text-xl font-semibold text-text-primary">
-                      {selectedSkill.name}
-                    </h2>
-                    <span className="mt-2 inline-block rounded bg-gold/15 px-2 py-0.5 text-xs text-gold">
-                      {selectedSkill.level}
-                    </span>
-                  </>
-                ) : (
-                  <h2 className="mt-1 font-display text-xl font-semibold text-text-primary">
-                    {selectedCategory.name}
-                  </h2>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={closePanel}
-                className="shrink-0 rounded-md border border-silver/30 px-2 py-1 font-mono text-xs text-text-muted hover:border-blue hover:text-blue"
-              >
-                esc
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-5">
-              {!selectedSkill ? (
-                <>
-                  <p className="text-sm text-text-muted">
-                    {selectedCategory.meaning}
-                  </p>
-
-                  <h3 className="mt-5 font-display text-sm font-semibold text-blue">
-                    Growing toward
-                  </h3>
-                  <p className="mt-2 text-sm text-text-muted">
-                    {selectedCategory.growing}
-                  </p>
-
-                  <h3 className="mt-6 font-display text-sm font-semibold text-yellow">
-                    Specific skills
-                  </h3>
-                  <p className="mt-1 font-mono text-xs text-text-muted">
-                    ↑ ↓ navigate · Enter to open
-                  </p>
-                  <ul className="mt-3 space-y-2">
-                    {selectedCategory.skills.map((skill, i) => (
-                      <li key={skill.id}>
-                        <button
-                          type="button"
-                          onClick={() => openSkill(skill, i)}
-                          onMouseEnter={() => setSkillIndex(i)}
-                          className={`w-full rounded-lg border px-4 py-3 text-left transition-colors ${
-                            i === skillIndex
-                              ? "border-blue bg-blue/10 text-text-primary"
-                              : "border-silver/20 text-text-muted hover:border-silver/40"
-                          }`}
-                        >
-                          <span className="font-mono text-xs text-blue/80">
-                            [{i + 1}]
-                          </span>
-                          <span className="mt-1 block font-display font-medium">
-                            {skill.name}
-                          </span>
-                          <span className="mt-1 block text-xs opacity-80">
-                            {skill.projectSlugs.length} linked project
-                            {skill.projectSlugs.length === 1 ? "" : "s"} ·{" "}
-                            {skill.level}
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <>
-                  <h3 className="mt-6 font-display text-sm font-semibold text-yellow">
-                    Projects using {selectedSkill.name}
-                  </h3>
-                  <p className="mt-1 font-mono text-xs text-text-muted">
-                    ↑ ↓ navigate · Enter to open · Backspace to go back
-                  </p>
-                  <ul className="mt-3 space-y-2">
-                    {projects.map((proj, i) => (
-                      <li key={proj.slug}>
-                        <button
-                          type="button"
-                          onClick={() => router.push(`/experience/${proj.slug}`)}
-                          onMouseEnter={() => setProjectIndex(i)}
-                          className={`w-full rounded-lg border px-4 py-3 text-left transition-colors ${
-                            i === projectIndex
-                              ? "border-blue bg-blue/10 text-text-primary"
-                              : "border-silver/20 text-text-muted hover:border-silver/40"
-                          }`}
-                        >
-                          <span className="font-mono text-xs text-blue/80">
-                            [{i + 1}]
-                          </span>
-                          <span className="mt-1 block font-display font-medium">
-                            {shortTitle(proj.title)}
-                          </span>
-                          <span className="mt-1 block text-xs opacity-80">
-                            {proj.summary}
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </div>
-          </>
-        )}
+      <div key={selected?.id??category?.id??"root"} className={css.lines} data-lenis-prevent>
+        <div aria-live="polite"><h2>{selected?.name??category?.name??"Skill categories"}</h2></div>
+        {!cleared && (selected ? <>
+          <p>{selected.meaning}</p>
+          <h3>Projects using this skill</h3>
+          {links.map(p=><Link key={p.slug} href={"/experience/"+p.slug}>{p.title} ↗</Link>)}
+          <button className={css.return} onClick={back}>← All skills in {category.name}</button>
+        </>:rows.map((row,i)=><button type="button" key={row.id}
+            className={css.row} data-lit={active===i} onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(-1)}
+            onFocus={()=>setHover(i)} onBlur={()=>setHover(-1)} onClick={()=>choose(i)}>
+            <span style={{color:color(i)}}>{String(i+1).padStart(2,"0")}</span>
+            <span>{row.name}</span>
+            <span>{"skills" in row?row.skills.length:"↗"}</span>
+          </button>))}
       </div>
-
-      {panelOpen && (
-        <button
-          type="button"
-          className="fixed inset-0 z-40 bg-bg-deep/60 backdrop-blur-[2px]"
-          aria-label="Close skill panel"
-          onClick={closePanel}
-        />
-      )}
-    </div>
-  );
+      <p role="status" className={css.note}>{cleared?"Type ls to restore the list.":notice}</p>
+      <form onSubmit={e=>{e.preventDefault();run()}}>
+        <label htmlFor="skills-cmd">~ $</label>
+        <input ref={input} id="skills-cmd" value={cmd} aria-label="Skill command" placeholder="help" spellCheck={false} autoComplete="off"
+          onChange={e=>setCmd(e.target.value)} onKeyDown={e=>{
+            if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+              e.preventDefault();setCleared(false);setSkill(-1);
+              setCursor(i=>e.key==="ArrowDown"?(i+1)%rows.length:i<=0?rows.length-1:i-1);
+            }
+          }}/>
+        <button type="submit" aria-label="Run command">Enter ↵</button>
+      </form>
+    </section>
+    <section className={css.map} aria-label="Skill wheel">
+      <div className={css.ring}><svg viewBox="0 0 420 420" role="group" aria-label={category?.name??"Skill categories"}>
+        <circle cx="210" cy="210" r="206" stroke="#3b5375" strokeDasharray="1 5" fill="none"/>
+        <g key={category?.id??"root"} className={css.zoom}>
+          {rows.map((row,i)=>{
+            const angle=i*2*Math.PI/rows.length;
+            const [x,y]=xy(angle,146);
+            const lit=i===active;
+            return <g key={row.id} role="button" tabIndex={0} aria-label={row.name} className={css.slice}
+              onFocus={()=>setHover(i)} onBlur={()=>setHover(-1)}
+              onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(-1)}
+              onClick={()=>choose(i)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(i)}}}>
+              <path d={wedge(i,rows.length)} fill={color(i)} fillOpacity={lit ? .44 : .12} stroke={color(i)}/>
+              <text x={x} y={y-(category?0:8)} fill={color(i)} fontSize="19">{String(i+1).padStart(2,"0")}</text>
+              {!category&&<text x={x} y={y+12} fill="#f5faff" fontSize="13">{names[i]}</text>}
+              <title>{row.name}</title>
+            </g>;
+          })}
+        </g>
+      </svg>
+      <button className={css.core} type="button" onClick={category?back:()=>input.current?.focus()}>
+        <span>{category?"← BACK":"SKILLS"}</span>
+        {rows[active]?.name??category?.name??"Choose a field"}
+      </button>
+      </div>
+      {category && <div className={css.key}>{rows.map((row,i)=><button key={row.id} onClick={()=>choose(i)}><span style={{color:color(i)}}>{i+1}</span> {row.name}</button>)}</div>}
+    </section>
+  </div>;
 }

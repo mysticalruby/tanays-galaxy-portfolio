@@ -289,13 +289,17 @@ export function AwardsChessBoard() {
       </AnimatePresence>
 
       <section className={styles.lists} aria-label="All awards by piece">
+        <header style={{gridColumn:"1 / -1"}}>
+          <h2 style={{fontSize:"clamp(1.7rem, 4vw, 2.6rem)"}}>Awards &amp; Honors</h2>
+          <p className="text-text-muted">I started playing chess when I was six or seven. Choose an honor below to find its piece on the board.</p>
+        </header>
         {(["w", "b"] as const).map((color) => (
           <div key={color}>
             <h2>{color === "w" ? "White" : "Black"}: {SIDE_LABEL[color]}</h2>
             <ul>
               {awardList(color).map(({ sq, award, type }) => (
                 <li key={sq}>
-                  <button type="button" onClick={() => { if (mode !== "explore") reset("explore"); setFocus(sq as Square); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                  <button type="button" onClick={() => { if (mode !== "explore") reset("explore"); setFocus(sq as Square); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>
                     <PieceIcon type={type} color={color} className={styles.listIcon} />
                     <span className={styles.listName}>{award!.name}</span>
                     <span className={styles.listMeta}>{[award!.organization, award!.year].filter(Boolean).join(" · ")}</span>

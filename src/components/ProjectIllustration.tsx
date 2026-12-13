@@ -187,8 +187,14 @@ export function ProjectIllustration({slug}:{slug:string}){
   const max=steps[kind]??100;
   const value=position??(kind==="trade"?13:kind==="wrist"||kind==="glasses"?50:kind==="voice"?0:kind==="orbital"?1:Math.round(max*.35));
   const [drawing,caption,reading]=scene(kind,value/max);
-  return <section className={styles.panel} aria-label={title}>
-    <svg className={styles.canvas} role="img" aria-label={title+" · "+reading} viewBox="0 0 520 244">
+  const choices: Record<string,string[]> = {
+    voice:["Original","First model","Revision"], ewaste:["Idea","Outreach","Collection"],
+    route:["Shorter path","More coverage"], park:["Fewer staff","Tech outage"],
+    orbital:["Ground state","n = 1","n = 2"], cash:range(10).map(n=>n+"¢")
+  };
+  const options=choices[kind];
+  return <section data-study={kind} className={styles.panel} aria-label={title}>
+    <svg key={options?value:kind} className={styles.canvas} role="img" aria-label={title+" · "+reading} viewBox="0 0 520 244">
       <defs><pattern id={"grid-"+slug} width="20" height="20" patternUnits="userSpaceOnUse">
         <path d="M20 0H0V20" stroke="#799fc7" opacity=".14" fill="none"/>
       </pattern></defs>
@@ -198,13 +204,15 @@ export function ProjectIllustration({slug}:{slug:string}){
     <div className={styles.copy}>
       <span className={styles.eyebrow}>{kind==="park"?"IMMC · Model results":kind==="orbital"?"Analytical solution":kind==="voice"?"ClaraVox · Test case":"Interactive illustration"}</span>
       <h2>{title}</h2>
-      <p>{caption}</p>
-      <label className={styles.control}>
+      <p aria-live={options?"polite":"off"}>{caption}</p>
+      {options ? <div className={styles.steps} role="group" aria-label={control}>
+        {options.map((option,i)=><button key={option} type="button" aria-pressed={value===i} onClick={()=>setPosition(i)}>{option}</button>)}
+      </div> : <><label className={styles.control}>
         <span>{control} <output>{reading}</output></span>
         <input type="range" min={0} max={max} step={1} value={value} aria-label={control}
           aria-valuetext={reading} onChange={event=>setPosition(event.currentTarget.valueAsNumber)}/>
       </label>
-      <div className={styles.ends}><span>{low}</span><span>{high}</span></div>
+      <div className={styles.ends}><span>{low}</span><span>{high}</span></div></>}
     </div>
   </section>;
 }
