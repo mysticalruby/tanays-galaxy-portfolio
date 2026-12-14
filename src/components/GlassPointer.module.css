@@ -1,0 +1,4 @@
+.pointer{position:fixed;left:0;top:0;width:0;height:0;z-index:9999;pointer-events:none;will-change:transform}
+.pointer::after{content:"";position:absolute;left:0;top:0;width:23px;height:23px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid color-mix(in srgb,var(--blue) 62%,transparent);background:color-mix(in srgb,var(--blue) 5%,transparent);transition:width .18s ease-out,height .18s ease-out,box-shadow .2s ease}
+.pointer[data-mode=glass]::after{width:44px;height:44px;background:radial-gradient(ellipse at 27% 14%,#ffffff9c,transparent 26%),linear-gradient(145deg,#ffffff18,transparent 52%,color-mix(in srgb,var(--blue) 18%,transparent));backdrop-filter:saturate(155%) contrast(108%);box-shadow:inset 1px 2px 3px #ffffff85,inset -2px -3px 6px color-mix(in srgb,var(--blue) 20%,transparent),0 4px 12px #0c235322}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce),(forced-colors:active),print{.pointer{display:none}}

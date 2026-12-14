@@ -1,3 +1,4 @@
+import { GlassPointer } from "@/components/GlassPointer";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
@@ -109,6 +110,7 @@ export default function RootLayout({
           {children}
         </main>
         <CommandPalette />
+        <GlassPointer />
       </body>
     </html>
   );

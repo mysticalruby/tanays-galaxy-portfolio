@@ -1,3 +1,4 @@
+import { Boston, Etosha, Patrol } from "./MiniRun";
 import { PoolComparison } from "./PoolComparison";
 import { Wrist } from "./Devices";
 import { ClaraLab } from "./ClaraLab";
@@ -99,6 +100,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   const gallery = wall ? [] : images.slice(1);
   const papers = resolvePapers(project);
   const collaborators = project.collaborators ?? [];
+  const showDemo=project.slug!=="us-taekwondo-instructor";
   const walkthrough = getWalkthroughBySlug(project.slug);
 
   return (
@@ -243,10 +245,10 @@ export function ProjectDetail({ project }: { project: Project }) {
       </header>
 
       <nav className="case-links" aria-label="In this project">
-        <a href="#explore-model">01 / Explore</a><a href="#process">02 / Approach</a><a href="#outcome">03 / Findings</a>
-        {papers.length>0&&<a href="#documents">04 / Documents</a>}
+        {showDemo&&<a href="#explore-model">Explore</a>}<a href="#process">{showDemo?"Approach":"Choreography & teaching"}</a><a href="#outcome">{showDemo?"Findings":"Competitions"}</a>
+        {papers.length>0&&<a href="#documents">Documents</a>}
       </nav>
-      <div id="explore-model">{project.slug==="claravox"?<ClaraLab/>:project.slug==="ventrilo-wrist"?<Wrist/>:project.slug==="wpi-metal-am-research-intern"?<PoolComparison/>:<ProjectIllustration slug={project.slug}/>}</div>
+      {showDemo&&<div id="explore-model">{project.slug==="autonomous-vehicles-boston-emissions"?<Boston/>:project.slug==="etosha-wildlife-optimization"?<Etosha/>:project.slug==="etosha-rhino-patrol-routing"?<Patrol/>:project.slug==="claravox"?<ClaraLab/>:project.slug==="ventrilo-wrist"?<Wrist/>:project.slug==="wpi-metal-am-research-intern"?<PoolComparison/>:<ProjectIllustration slug={project.slug}/>}</div>}
 
       {project.impact && project.impact.length > 0 && <ImpactLedger stats={project.impact} />}
 
